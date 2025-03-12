@@ -40,10 +40,10 @@ class MOPSO(Optimizer):
                              self.c1 * r1 * (self.pop_local.agents[idx].solution - self.pop.agents[idx].solution) +
                              self.c2 * r2 * (leader.solution - self.pop.agents[idx].solution))
             # Clamp velocities
-            vec = np.clip(vec, -self.vec_bound, self.vec_bound)
+            self.velocities[idx] = np.clip(vec, -self.vec_bound, self.vec_bound)
 
             # Update position
-            pos_new = vec + self.pop.agents[idx].solution
+            pos_new = self.pop.agents[idx].solution + self.velocities[idx]
             agent = Agent(solution=pos_new)
             agent = self.repair_agent(agent)
             agent = self.evaluate_agent(agent)
@@ -56,5 +56,5 @@ class MOPSO(Optimizer):
         self.pop = Population(pop_new)
 
         # Perform non-dominated sorting
-        fronts_idx, fronts_new = self.non_dominated_sorting(pop_new + self.pop.agents)
+        fronts_idx, fronts_new = self.non_dominated_sorting(pop_new + self.pop.agents + self.archive)
         self.archive = fronts_new[0]
