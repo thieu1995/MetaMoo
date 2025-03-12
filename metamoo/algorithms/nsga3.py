@@ -7,6 +7,7 @@
 from metamoo import Optimizer, Population
 from metamoo.utils.ref_point import generate_reference_points
 from metamoo.core.selector import Nsga3Selector
+from metamoo.core.repairer import BoundRepair
 
 
 class NSGA3(Optimizer):
@@ -24,6 +25,8 @@ class NSGA3(Optimizer):
     def initialization(self):
         self.pop = self.problem.generate_population(self.pop_size)
         self.ref_points = generate_reference_points(self.problem.n_objs, self.n_divisions)
+        if self.repairer is None:
+            self.repairer = BoundRepair(lb=self.problem.lb, ub=self.problem.ub)
 
     def evolve(self, epoch):
         pop_new = []
