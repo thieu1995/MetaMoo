@@ -4,26 +4,43 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
+import ast
+import inspect
+import numbers
+import textwrap
 import numpy as np
 from typing import Union, List, Tuple, Dict
 from metamoo.core.prototype import Agent, Population
 from metamoo.core.space import BaseVar, IntegerVar, FloatVar, PermutationVar, StringVar, BinaryVar, BoolVar, MixedSetVar
+from metamoo.utils.functional import ReturnVisitor
 
 
 class Problem:
     SUPPORTED_VARS = (IntegerVar, FloatVar, PermutationVar, StringVar, BinaryVar, BoolVar, MixedSetVar)
     SUPPORTED_ARRAYS = (list, tuple, np.ndarray)
 
-    def __init__(self, objectives, bounds: Union[List, Tuple, np.ndarray, BaseVar], constraints=None, **kwargs):
-        self.objectives = objectives  # List of objective functions
-        self.constraints = constraints or []  # List of constraint functions (optional)
+    def __init__(self, bounds: Union[List, Tuple, np.ndarray, BaseVar], **kwargs):
+        # self.objectives = objectives  # List of objective functions
+        # self.constraints = constraints or []  # List of constraint functions (optional)
         self._bounds, self.lb, self.ub = None, None, None
         self.seed = None
         self.name = "P"
-        self.n_objs = len(objectives)
-        self.n_dims, self.save_population = None, False
+        self.n_objs = None
+        self.n_dims, self.save_history = None, False
+        self.tpf = None     # True pareto front
+        self.visitor = None
         self.__set_keyword_arguments(kwargs)
         self.set_bounds(bounds)
+        self.__set_functions()
+
+    def __set_functions(self):
+        source_code = textwrap.dedent(inspect.getsource(self.objectives))
+        tree = ast.parse(source_code)
+        self.visitor = ReturnVisitor()
+        self.visitor.visit(tree)
+        self.n_objs = self.visitor.return_count
+        if self.n_objs <= 1:
+            raise ValueError(f"objectives function needs to return a tuple or list of values, not a single value.")
 
     @property
     def bounds(self):
@@ -66,6 +83,28 @@ class Problem:
     def get_class_name(self) -> str:
         """Get class name."""
         return self.__class__.__name__
+
+    def objectives(self, x: np.ndarray) -> Union[List, Tuple]:
+        """Objective function
+
+        Args:
+            x (numpy.ndarray): Solution.
+
+        Returns:
+            float: Function value of `x`.
+        """
+        raise NotImplementedError
+
+    def constraints(self, x: np.ndarray, **kwargs) -> Union[List, Tuple]:
+        """Constraint function
+
+        Args:
+            x (numpy.ndarray): Solution.
+
+        Returns:
+            float: Function value of `x`.
+        """
+        pass
 
     @staticmethod
     def encode_solution_with_bounds(x, bounds):
@@ -170,12 +209,15 @@ class Problem:
 
     def evaluate_agent(self, agent: Agent) -> Agent:
         # Evaluate the Agent using all objective functions
-        agent.objectives = np.array([obj(agent.solution) for obj in self.objectives])
+        agent.objectives = np.squeeze(np.array([self.objectives(agent.solution)]))
 
         # Check constraints (returns True if feasible, False if not)
-        agent.feasible = all(constraint(agent.solution) for constraint in self.constraints)
+        # agent.feasible = all(self.constraints(agent.solution))
 
         return agent
+
+    def get_true_pareto_front(self):
+        return self.tpf
 
     # def evaluate(self, agent: Agent, penalty_factor=1.0) -> Agent:
     #     # Evaluate the Agent using all objective functions

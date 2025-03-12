@@ -36,17 +36,32 @@ class Optimizer:
         """Hook after initialization completes and before the main loop starts."""
         pass
 
-    def before_evolution(self, epoch):
+    def pre_evolve_hook(self, epoch):
         """Hook to allow custom logic before each evolution step."""
         pass
 
-    def after_evolution(self, epoch):
+    def post_evolve_hook(self, epoch):
         """Hook to allow custom logic after each evolution step."""
         pass
 
-    def custom_callback(self, epoch):
+    def on_iteration_end(self, epoch):
         """Custom callback function for additional behavior within each epoch."""
         pass
+
+    def evolve(self, epoch):
+        """Abstract method to be implemented by subclasses for evolving the population."""
+        pass
+
+    def callback(self):
+        pass
+
+    def printer(self, epoch, fronts, time_epoch=None, diversity=None, print_best_front=True):
+        if print_best_front:
+            bf = "Best front: \n\t" + "\n\t".join([agent.to_str() for agent in fronts[0]])
+        else:
+            bf = ""
+        print(f"Epoch: {epoch}, Best front size: {len(fronts[0])}, "
+              f"Time: {time_epoch:.4f} seconds, Diversity: {diversity}, {bf}")
 
     def finalize(self):
         """Finalize and process results at the end of the optimization process."""
@@ -66,19 +81,19 @@ class Optimizer:
         for epoch in range(1, self.epoch+1):
             time_epoch = time.perf_counter()
 
-            # Before evolution step
-            self.before_evolution(epoch)
+            # Before evolve step
+            self.pre_evolve_hook(epoch)
 
             self.evolve(epoch)
 
-            # After evolution step
-            self.after_evolution(epoch)
+            # After evolve step
+            self.post_evolve_hook(epoch)
 
             # Update fronts
             self.fronts_indexes, self.fronts_sorted = self.non_dominated_sorting(self.pop.agents)
 
             # Custom callback within the loop
-            self.custom_callback(epoch)
+            self.on_iteration_end(epoch)
 
             time_epoch = time.perf_counter() - time_epoch
             self.printer(epoch, self.fronts_sorted, time_epoch)
@@ -87,21 +102,6 @@ class Optimizer:
         self.finalize()
 
         return self.fronts_sorted
-
-    def evolve(self, epoch):
-        """Abstract method to be implemented by subclasses for evolving the population."""
-        pass
-
-    def callback(self):
-        pass
-
-    def printer(self, epoch, fronts, time_epoch=None, diversity=None, print_best_front=True):
-        if print_best_front:
-            bf = "Best front: \n\t" + "\n\t".join([agent.to_str() for agent in fronts[0]])
-        else:
-            bf = ""
-        print(f"Epoch: {epoch}, Best front size: {len(fronts[0])}, "
-              f"Time: {time_epoch:.4f} seconds, Diversity: {diversity}, {bf}")
 
     @staticmethod
     def non_dominated_sorting(agents: List[Agent]):
@@ -143,6 +143,15 @@ class Optimizer:
         distances = calculate_crowding_distance(pop)
         leader_index = np.argmax(distances)
         return pop[leader_index]
+
+    @staticmethod
+    def sort_pop_by_crowding_distance(pop):
+        """Sort the population based on crowding distance."""
+        if len(pop) == 0:   # Raise ValueError if archive is empty
+            raise ValueError(f"Can not calculate leader for an empty population.")
+        distances = calculate_crowding_distance(pop)
+        sorted_index = np.argsort(distances)[::-1]
+        return [pop[idx] for idx in sorted_index]
 
     @staticmethod
     def dominates(agent_a, agent_b) -> bool:
