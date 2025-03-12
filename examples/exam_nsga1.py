@@ -4,30 +4,13 @@
 #       Github: https://github.com/thieu1995        %                         
 # --------------------------------------------------%
 
-import numpy as np
-from metamoo import Problem, FloatVar
 from metamoo import NSGA1, ArithmeticCrossover, SwapMutator
 from metamoo import ScatterPlot
+from metamoo.core.benchmark import get_simple_problem, get_complex_problem, get_zdt1_problem
 
 
-def objective_function1(X):
-    return np.sum(X ** 2)
-
-def objective_function2(X):
-    return np.sum((X - 1) ** 2 - np.abs(X))
-
-def objective_function3(X):
-    return np.sum(np.sin(X) + X**2 - 5*X)
-
-
-def run_model():
-    # Create a multi-objective problem
-    problem = Problem(
-        objectives=[objective_function1, objective_function2, objective_function3],
-        bounds=FloatVar(lb=(-1.,) * 15, ub=(1.,) * 15)
-    )
+def run_model(problem=None, plot3d=True):
     SEED = 10
-
     # Initialize the NSGA algorithm
     model = NSGA1(epoch=100, pop_size=50,
                  crossover=ArithmeticCrossover(crossover_rate=0.8, seed=SEED),
@@ -45,10 +28,11 @@ def run_model():
     # Plot 2D for best pareto front found
     plotter.plot(model.fronts_sorted[0], objectives=[1, 2], xyz_labels=None, c="r", marker="o")
 
-    # Plot 3D for best pareto front found
-    plotter.plot(model.fronts_sorted[0], objectives=[1, 2, 3], xyz_labels=["obj 1", "obj 2", "obj 3"])
+    if plot3d:
+        # Plot 3D for best pareto front found
+        plotter.plot(model.fronts_sorted[0], objectives=[1, 2, 3], xyz_labels=["obj 1", "obj 2", "obj 3"])
 
 
-# Run the example
-if __name__ == "__main__":
-    run_model()
+run_model(problem=get_simple_problem(), plot3d=True)
+run_model(problem=get_zdt1_problem(), plot3d=False)
+run_model(problem=get_complex_problem(), plot3d=False)
