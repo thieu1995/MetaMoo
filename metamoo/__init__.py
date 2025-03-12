@@ -26,3 +26,5 @@ from metamoo.algorithms.nsga1 import NSGA1
 from metamoo.algorithms.nsga2 import NSGA2
 from metamoo.algorithms.nsga3 import NSGA3
 from metamoo.algorithms.mopso import MOPSO
+from metamoo.algorithms.mogwo import MOGWO
+from metamoo.algorithms.imopso import IMOPSO
