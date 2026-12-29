@@ -37,7 +37,7 @@ class NSGA1(GeneticOptimizer):
     def evolve(self, epoch):
         parents = self.pop.agents
         children = [
-            self.offspring(self.generator.choice(parents, 2, replace=False)) for _ in range(self.pop_size)
+            self.offspring(self.generator.choice(parents, 2, replace=False)) for _ in range(len(parents))
         ]
         pool = children + parents
         fronts, _ = self.non_dominated_sorting(pool)

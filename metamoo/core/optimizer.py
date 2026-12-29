@@ -38,8 +38,12 @@ class Optimizer(ABC):
         """Hook before initialization starts. Subclasses can override."""
         pass
 
+    @property
+    def initial_size(self):
+        return self.pop_size
+
     def initialization(self):
-        self.pop = self.problem.generate_population(self.pop_size)
+        self.pop = self.problem.generate_population(self.initial_size)
         self.nfe_counter += len(self.pop.agents)
         if self._default_repair:
             self.repairer = BoundRepair(lb=self.problem.lb, ub=self.problem.ub)

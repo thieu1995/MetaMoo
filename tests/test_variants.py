@@ -66,3 +66,17 @@ def test_current_recalculates_after_deletion():
     front = [mm.Agent(objectives=[x, 1 - x]) for x in [0, 0.2, 0.21, 0.22, 0.7, 1]]
     selected = mm.CurrentNSGA2(1, 4).selector.truncate(front, 4)
     assert selected == [0, 3, 4, 5]
+
+
+def test_dynamic_phase_boundaries():
+    class Trace(mm.DynamicNSGA2):
+        def on_iteration_end(self, epoch):
+            trace.append((self.nfe_counter, len(self.pop.agents)))
+
+    model = Trace(5, 20, tau=8, seed=42)
+    problem = mm.Problem(mm.FloatVar(), objectives=lambda x: (x[0], x[0]), directions=("min", "max"))
+    for _ in range(2):
+        trace = []
+        model.solve(problem)
+        assert trace == [(8, 4), (12, 8), (20, 16), (36, 20), (56, 20)]
+        assert len(model.best_front) == 20

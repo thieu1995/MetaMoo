@@ -28,7 +28,7 @@ Use distinct names for multiple bounds. Integer, binary, Boolean and categorical
 - `solve(problem, seed=None)` starts afresh and returns lists of agents by rank. `pop.get_solutions()` and `pop.get_objectives()` return matrices in population order.
 - The seed supplied to solve takes precedence over the optimizer seed, followed by the problem seed. With none supplied a fresh entropy source is used. Explicit operator seeds override their derived streams.
 - Use a nonnegative integer and record Python, package versions, objective code, input data, operator settings and the seed. Exact reproducibility assumes the same numerical environment and deterministic user code. Repeat human choices using an IMOPSO callback.
-- `nfe_counter` counts evaluations during solve. With the bundled algorithms the expected count is `pop_size * (epoch + 1)`. `verbose=True` prints one summary per epoch.
+- `nfe_counter` counts evaluations during solve. With fixed-size algorithms the expected count is `pop_size * (epoch + 1)`. `verbose=True` prints one summary per epoch.
 - `fronts_sorted[0]` is the first population front. `best_front` uses the bounded external archive in MOPSO, IMOPSO, MOGWO and MOEAD. SPEA2 uses its survivor population as the mating archive.
 
 ## Many objectives
