@@ -7,3 +7,11 @@ def test_plus_recomputes_dominated_neighborhoods():
     values = np.array([[0, 0], [1, 5], [2, 4], [3, 3], [5, 1], [6, 6]])
     scores, distances = mm.SPEA2Plus.fitness(values)
     assert set(mm.SPEA2Plus.survivors(scores, distances, 3)) == {0, 1, 4}
+
+
+def test_balanced_tie():
+    front = [mm.Agent(objectives=[x, 1 - x]) for x in [0] * 6 + [1] * 6]
+    selector = mm.BalancedNSGA2(1, 6, seed=4).selector
+    survivors = selector.truncate(front, 8)
+    assert len(set(survivors)) == 8
+    assert sum(i < 6 for i in survivors) == 4

@@ -77,12 +77,17 @@ class Nsga2Selector(Selector):
             if len(pop_selected) + len(front) <= n_parents:
                 pop_selected.extend(front)
             else:
-                dist = calculate_crowding_distance([agents[i] for i in front])
-                sorted_front = [front[i] for i in np.argsort(-dist, kind="stable")]
-                remaining_slots = n_parents - len(pop_selected)
-                pop_selected.extend(sorted_front[:remaining_slots])
+                remaining = n_parents - len(pop_selected)
+                if remaining:
+                    chosen = self.truncate([agents[i] for i in front], remaining)
+                    pop_selected.extend(front[i] for i in chosen)
                 break
         return [agents[idx] for idx in pop_selected]
+
+    def truncate(self, front, size):
+        """Return local survivor indices for the splitting front."""
+        dist = calculate_crowding_distance(front)
+        return np.argsort(-dist, kind="stable")[:size]
 
 
 class Nsga3Selector(Selector):
