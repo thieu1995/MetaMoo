@@ -1,6 +1,6 @@
 # Minimize cost and maximize reward
 
-**Development feature for 0.2.0.** With 0.1.0, return negative reward and restore its sign for presentation. In the development version, choose one convention per problem. If you specify directions, return the original reward.
+**Available since 0.2.0.** When upgrading from 0.1.0, choose one convention per problem. If you specify directions, return the original reward.
 
 ```python
 from metamoo import FloatVar, NSGA2, Problem

@@ -1,4 +1,6 @@
-# MetaMoo vs pymoo on ZDT and DTLZ
+# Archived 0.1.0 and preview benchmarks
+
+See the [0.2.0 results](results.md) for updated comparisons, many-objective runs and paired tests.
 
 **The evaluation budget changed which library produced the better front.** At 3,600 evaluations, MetaMoo 0.1.0 had higher median hypervolume (HV) in 28 of 65 comparisons. At 10,800, this fell to 18. At the larger budget pymoo had lower inverted generational distance (IGD) in 49 comparisons. Results describe these implementations and settings on one machine.
 

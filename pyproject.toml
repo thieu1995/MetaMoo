@@ -25,7 +25,7 @@ engineering = ["enoppy"]
 
 [project.urls]
 Homepage = "https://github.com/thieu1995/MetaMoo"
-Documentation = "https://github.com/thieu1995/MetaMoo/tree/main/docs"
+Documentation = "https://metamoo.readthedocs.io/en/latest/"
 Issues = "https://github.com/thieu1995/MetaMoo/issues"
 Changelog = "https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md"
 

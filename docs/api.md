@@ -6,30 +6,31 @@ Import the public classes directly from `metamoo`. All optimizers accept positiv
 
 | Interface | Result |
 | --- | --- |
-| `Problem(bounds, objectives=fn, n_objs=None, tpf=None)` | Problem with one variable or a sequence of bounds and optional reference front |
+| `Problem(bounds, objectives=fn, n_objs=None, tpf=None, directions=None)` | Problem with one variable or a sequence of bounds and optional reference front |
+| `Problem(bounds, objectives_batch=fn)` | Evaluate an (n, d) array and return a finite (n, m) array with m ≥ 2 |
 | `problem.generate_solution(encoded=True)` | Random encoded decision vector or native variables |
 | `problem.decode_solution(x)` | Mapping from variable name to native value |
 | `problem.generate_population(n_agents=100)` | Evaluated Population |
 | `Agent(solution, objectives)` | One decision vector and its objective vector |
-| `Population(agents)` | Group with get_solutions(), get_objectives() and copy() |
+| `Population(agents)` | Group with get_solutions(), get_objectives(), get_costs() and copy() |
 | `model.solve(problem, seed=None)` | List of fronts, starting with the non-dominated population members |
 | `model.best_front` | List of agents from the archive or first population front |
 | `model.history` | List of objective matrices when recording is enabled |
 
 ## Search strategies
 
-Genetic optimizers accept `crossover` and `mutator`. Defaults are `UniformCrossover(crossover_rate=0.8)` and `GaussianFlipMutator(mutation_rate=0.1)`. The Gaussian mutation replaces one coordinate with a normal draw by default. Specify a bounded uniform mutation when this distribution is unsuitable.
+Genetic optimizers accept `crossover` and `mutator`. With only FloatVar bounds and both operators omitted, generational genetic optimizers use bounded `SBXCrossover(lb, ub, crossover_rate=0.9, eta=15)` and `PolynomialMutator(lb, ub, mutation_rate=None, eta=20)`. The default mutation probability is 1/d per variable. MOEAD, mixed or discrete spaces and partially specified pairs keep `UniformCrossover(0.8)` and `GaussianFlipMutator(mutation_rate=0.1)` for missing operators. Changed selection and random draws mean a seed can produce different results across releases.
 
 | Class | Additional settings |
 | --- | --- |
 | NSGA1, NSGA2, SPEA2 | Shared genetic options |
-| NSGA3 | `n_divisions=10` controls simplex resolution |
+| NSGA3, NSDER | `n_divisions=None` adapts simplex resolution. Explicit `ref_dirs` takes precedence |
 | MOEAD | `n_neighbors=None` uses the smaller of 10 and the population size |
 | MOPSO | `inertia_weight=0.5`, `c1=1.5`, `c2=1.5` |
 | IMOPSO | MOPSO settings plus `leader_selector=None` for Tk, or a callable returning a nonempty selection |
 | MOGWO | Shared optimizer options |
 
-For [development algorithms](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
+For [the nine additional algorithms](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
 
 ## Operators
 

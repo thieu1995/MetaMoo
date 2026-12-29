@@ -1,4 +1,4 @@
-# Algorithms in development for 0.2.0
+# Algorithms added in 0.2.0
 
 These are independent implementations of the selection or search mechanisms linked below. They share MetaMoo's initialization, repair and evaluation logic. The genetic variants use MetaMoo's variation defaults unless a different operator is supplied. Paper-specific experiments, mathematical guarantees and their assumptions do not automatically carry over to these settings.
 
@@ -13,7 +13,7 @@ model.solve(problem)
 print(len(model.best_front))
 ```
 
-Install the development checkout and opfunu 1.2.0 to run this example.
+Install MetaMoo 0.2.0 and opfunu 1.2.0 to run this example.
 
 | Class | Selection and source |
 | --- | --- |

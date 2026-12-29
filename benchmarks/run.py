@@ -79,12 +79,17 @@ def case(name):
     return Case(name)
 
 
-def optimize(problem, algorithm, library, seed, generations):
+def optimize(problem, algorithm, library, seed, generations, *, vectorized=False):
     if library == "MetaMoo":
         task = mm.Problem(
-            mm.FloatVar(problem.xl, problem.xu), objectives=problem.single, n_objs=problem.n_obj
+            mm.FloatVar(problem.xl, problem.xu),
+            objectives=problem.single,
+            n_objs=problem.n_obj,
+            **({"objectives_batch": problem.batch} if vectorized and algorithm != "MOEAD" else {}),
         )
         options = {"n_divisions": problem.divisions} if algorithm in ("NSGA3", "NSDER") else {}
+        if options and problem.n_obj > 3:
+            options = {"ref_dirs": problem.directions}
         epochs = generations - 1
         if algorithm == "DynamicNSGA2":
             # With tau=72, four phases use 18*4+9*8+5*16+3*32 offspring.

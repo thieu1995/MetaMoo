@@ -1,4 +1,37 @@
-# Reproduce the 30-seed comparison
+# Reproduce the 0.2.0 study
+
+Use the v0.2.0 checkout with Python 3.12.13. Run from the repository root. Benchmark dependencies are separate from the library.
+
+```bash
+python3.12 -m venv .venv-preview
+.venv-preview/bin/python -m pip install -r benchmarks/requirements.txt numpy==2.5.5 numba==0.68.1 .
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACKEND=Agg
+.venv-preview/bin/python benchmarks/archive_release.py --verify 0
+.venv-preview/bin/python benchmarks/compare.py
+```
+
+Verification replays all 17,700 rows of `docs/data/runs-020.csv` from the concatenated row-major `points` array in `fronts-020.npz`. Each run occupies n_front × objectives numbers. Reference samples are keyed by problem name. Verification needs no remote front download. The comparison script regenerates the detailed tables, figure and `wilcoxon.csv`, using `runs.csv` for historical comparisons. See the [methods](../docs/results.md).
+
+To rerun the solvers, start with a fresh checkout and use Bash. pymoo retrieves three reference fronts on first use. Use the same settings to resume a partial run. Collection replaces the local CSV and NPZ files.
+
+```bash
+set -e
+for group in pymoo MetaMoo many; do
+    workers=()
+    for index in {0..9}; do
+        .venv-preview/bin/python benchmarks/release.py "$group" "$index" &
+        workers+=("$!")
+    done
+    for pid in "${workers[@]}"; do wait "$pid"; done
+done
+.venv-preview/bin/python benchmarks/archive_release.py
+.venv-preview/bin/python benchmarks/archive_release.py --verify 0
+.venv-preview/bin/python benchmarks/compare.py
+```
+
+The original study repeated entire MetaMoo batches for AGEMOEA2 and MOEAD after fixes. The tag already includes those fixes. To reproduce that timing order, run the ten MetaMoo workers again with `--repeat AGEMOEA2` and then `--repeat MOEAD` before collection. If replacement files exist, the collector requires complete replacement coverage.
+
+## Archived 0.1.0 and preview comparison
 
 Run commands from the repository root. This directory is research tooling. It is excluded from the installed MetaMoo library. See the [methods and results](../docs/benchmark.md).
 
@@ -17,7 +50,7 @@ The verifier recalculates all 14,820 sets of HV, IGD and IGD_MEAN from raw front
 
 ## Rerun optimization
 
-The release environment uses the PyPI package. In the preview environment install this checkout. For the exact historical implementation use Git commit `c87365b` for `--preview` and `2ce53e4` for `--extra` in separate installations while keeping these scripts. These two commits differ in the current crowding and dynamic variants. Run the commands below outside an activated environment with no PYTHONPATH pointing at a different checkout.
+The release environment uses the PyPI package. In the preview environment install the historical version from the corresponding Git commit. For the exact historical implementation use Git commit `c87365b` for `--preview` and `2ce53e4` for `--extra` in separate installations while keeping these scripts. These two commits differ in the current crowding and dynamic variants. Run the commands below outside an activated environment with no PYTHONPATH pointing at a different checkout.
 
 ```bash
 python3.12 -m venv .venv-preview

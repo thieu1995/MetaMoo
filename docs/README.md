@@ -1,12 +1,12 @@
 # User guide
 
-[Compare MetaMoo and pymoo](benchmark.md) on ZDT and DTLZ or explore the [nine algorithms in development](variants.md).
+[Compare MetaMoo and pymoo](results.md) on ZDT and DTLZ or explore the [nine algorithms added in 0.2.0](variants.md).
 
 ## Model a problem
 
 Pass a callable to `Problem(bounds, objectives=...)` or subclass `Problem` and override `objectives(self, x)`. It receives a flat encoded NumPy array and must return a finite vector of at least two values. MetaMoo infers its length on the first evaluation. Supply `n_objs` to declare it in advance. Reading an unknown `n_objs` before solving triggers one probe evaluation.
 
-The released 0.1.0 optimizer minimizes every component. With a reward and a cost, return `(-reward, cost)`. For development versions see [mixed objectives](directions.md). Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
+By default MetaMoo minimizes every component. To maximize a reward while minimizing a cost, return `(reward, cost)` and pass `directions=("max", "min")`. See [mixed objectives](directions.md). Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
 
 ```python
 from metamoo import FloatVar, IntegerVar, Problem, NSGA2
@@ -24,6 +24,24 @@ print(problem.decode_solution(model.best_front[0].solution))
 ```
 
 Use distinct names for multiple bounds. Integer, binary, Boolean and categorical decisions should be decoded before use. `StringVar`, `MixedSetVar` and `PermutationVar` encode labels. Transfer variables apply stochastic transfer during repair. Match operators to the representation. For permutations, prefer swap, inversion or scramble mutation.
+
+## Batch evaluation
+
+Supply `objectives_batch` to process a matrix of encoded decisions at once. Each result row must correspond to the input row at the same index. The solver uses this callable whenever supplied, including for single-row probes. MOEA/D updates its neighborhood immediately, so it evaluates one offspring at a time after initialization. Evaluation counts always refer to candidates.
+
+```python
+import numpy as np
+from metamoo import FloatVar, Problem, NSGA2
+
+def batch(x):
+    return np.column_stack([(x**2).sum(axis=1), x.min(axis=1)])
+
+problem = Problem(FloatVar(np.zeros(4), np.ones(4)),
+                  objectives_batch=batch, directions=("min", "max"))
+model = NSGA2(40, 50, seed=42)
+model.solve(problem)
+assert model.nfe_counter == 2050
+```
 
 ## Run and reproduce
 
@@ -46,7 +64,7 @@ ParallelCoordinatePlot(show_plot=False, save_file_path="axes.png").plot(
 )
 ```
 
-For M objectives and H divisions, NSGA3 constructs binomial(M + H − 1, H) directions. Keep H small as M grows. MOEAD uses exactly one weight vector per population member. Set `n_neighbors` between two and the population size. The implementations use dense pairwise matrices and are intended for moderate populations.
+For M objectives and H divisions, NSGA3 constructs binomial(M + H − 1, H) directions. When omitted, H is at most 10 and reduced until the lattice fits max(100, population size) or H reaches one. Pass `ref_dirs` to NSGA3 or NSDER to supply a matrix with one direction per row. MOEAD uses exactly one weight vector per population member. Set `n_neighbors` between two and the population size. The implementations use dense pairwise matrices and are intended for moderate populations.
 
 ## Visualize and evaluate
 
@@ -75,11 +93,11 @@ Plots accept matrices, populations or lists of agents. Use one-based objective i
 | Inspect distributions | HistogramPlot |
 | Plot a function or triangulated front | SurfacePlot, TradeOffPlot |
 
-For decision support, see [nine ranking examples](https://github.com/thieu1995/MetaMoo/blob/main/examples/utils/exam_mcdm.py). Each method returns `((index, row), details)`. Criteria are costs by default. Restore the original reward sign before marking a criterion as a benefit.
+For decision support, see [nine ranking examples](https://github.com/thieu1995/MetaMoo/blob/main/examples/utils/exam_mcdm.py). Each method returns `((index, row), details)`. Criteria are costs by default. Use original objectives for benefit criteria. Restore the sign only if you negated a reward manually.
 
 ## Algorithm conventions and references
 
-The NSGA family uses uniform parent sampling. NSGA1 is an elitist rank variant. NSGA2 and NSGA3 differ in environmental selection. The swarm variants use bounded crowding-based archives and sample archive leaders uniformly. Treat these as implementation choices when reproducing papers.
+NSGA1 samples parents uniformly and uses elitist rank survival. NSGA2 uses binary rank and crowding tournaments. NSGA3 selects parents by rank and uses reference directions for survival. The swarm variants use bounded crowding-based archives and sample archive leaders uniformly. Treat these as implementation choices when reproducing papers.
 
 - [Zitzler, Laumanns and Thiele, SPEA2 (2001)](https://www.research-collection.ethz.ch/entities/publication/f42ec779-578b-4233-82d6-4034fa9a44f4)
 - [Zhang and Li, MOEA/D (2007)](https://doi.org/10.1109/TEVC.2007.892759)

@@ -7,11 +7,11 @@
 
 MetaMoo is a Python library for multi-objective and many-objective optimization. Define a vector of objectives, search for non-dominated solutions and inspect the trade-offs between them.
 
-## 📊 Benchmarks and development
+## 📊 Benchmarks
 
-[Read the 30-seed comparison with pymoo](https://metamoo.readthedocs.io/en/latest/benchmark/). The report covers ZDT1–6 and DTLZ1–7, including hypervolume, IGD, runtime, raw scores and replay instructions.
+[Read the 30-seed comparison with pymoo](https://metamoo.readthedocs.io/en/latest/results/). The report covers ZDT1–6 and DTLZ1–7, plus DTLZ1–4 with 5, 8, 10 and 15 objectives. It includes hypervolume, IGD, runtime, paired Wilcoxon tests and replay instructions.
 
-The [0.2.0 development branch](https://metamoo.readthedocs.io/en/latest/variants/) adds AGE-MOEA-II, SPEA2+, four NSGA-II variants, NSDE, GDE3 and NSDE-R. Install the checkout for these algorithms and mixed objective directions. The published 0.1.0 release contains the eight algorithms below.
+[Version 0.2.0](https://metamoo.readthedocs.io/en/latest/variants/) adds nine algorithms, mixed objective directions and batch evaluation. Pass `objectives_batch` to evaluate a matrix of candidate solutions in one call. See the [batch example](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_batch.py).
 
 ## 📦 Installation
 
@@ -39,7 +39,7 @@ for agent in fronts[0][:3]:
 model.plot_pareto_front(save_file_path="front.png")
 ```
 
-By default all objectives are minimized. The [development branch](https://github.com/thieu1995/MetaMoo/blob/main/docs/directions.md) also supports mixed directions. Negate a quantity to maximize it. Each row of the first front is a trade-off in the final population. Use `model.best_front` for the external archive when the algorithm maintains one.
+By default all objectives are minimized. Use [mixed directions](https://metamoo.readthedocs.io/en/latest/directions/) such as `directions=("min", "max")` to maximize the second objective while preserving its original sign. Each row of the first front is a trade-off in the final population. Use `model.best_front` for the external archive when the algorithm maintains one.
 
 ## 🧭 Algorithms
 
@@ -53,6 +53,11 @@ By default all objectives are minimized. The [development branch](https://github
 | MOPSO | Particle swarm with a bounded non-dominated archive |
 | MOGWO | Grey wolf search guided by archive members |
 | IMOPSO | Interactive or programmatic leader selection |
+| SPEA2Plus | Iterative completion of the SPEA2 archive |
+| BalancedNSGA2, TruthfulNSGA2 | Balanced tie breaking or truthful crowding |
+| CurrentNSGA2, DynamicNSGA2 | Recomputed crowding with fixed or growing population |
+| NSDE, GDE3, NSDER | Differential evolution with three survival rules |
+| AGEMOEA2 | Geometry-based selection on the estimated front |
 
 ## 📈 Inspect convergence
 

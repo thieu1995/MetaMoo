@@ -8,11 +8,16 @@ theme:
 nav:
   - User guide: README.md
   - Benchmarks:
+      - Results for 0.2.0: results.md
+      - Changes from previous runs: changes.md
+      - ZDT and DTLZ: classic.md
+      - Many objectives: many.md
+  - Archived benchmarks:
       - Protocol and findings: benchmark.md
       - Release at 3,600 evaluations: short.md
       - Release at 10,800 evaluations: long.md
       - Development at 3,600 evaluations: preview.md
   - Mixed objectives: directions.md
-  - Algorithms in development: variants.md
+  - New algorithms: variants.md
   - API reference: api.md
   - Development: development.md

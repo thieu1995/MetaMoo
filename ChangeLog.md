@@ -1,11 +1,30 @@
 # ChangeLog
 
-## 0.2.0 — In development
+## 0.2.0 — 2026-12-29
+
+### Evaluation and performance
+
+- Add optional `Problem(objectives_batch=...)` for (candidates, variables) matrices and validate finite, consistent objective rows. The counter still counts individual solutions. MOEA/D keeps its immediate replacement schedule.
+- Sort two-objective fronts with a stable O(n log n) sweep. For higher dimensions, stop ranking survivor pools after the splitting front. Preserve tied objective vectors.
+- Vectorize donor sampling, binomial crossover and GDE3 competition. Reuse MOEA/D neighborhood costs and SPEA2 archive distances. Use round-based reference niching.
+- Guard AGE-MOEA-II against nearly singular intercepts found during DTLZ4 benchmarking.
+
+### Defaults and compatibility
+
+- Use bounded SBX and polynomial mutation on continuous generational genetic searches. Retain the previous operator pair for MOEA/D and non-continuous problems. Explicit operator choices still take precedence.
+- Add rank and crowding tournaments for NSGA-II and rank tournaments for NSGA-III. A fixed seed reproduces a run within the same configuration and environment. Trajectories can change across versions.
+- Accept explicit `ref_dirs` in NSGA3 and NSDER. Automatic lattice resolution now limits the number of default directions for high objective counts. Set `n_divisions=10` to request the old resolution.
+
+### Algorithms and problem modeling
 
 - Add mixed minimization and maximization via `Problem(directions=...)`. Agent objectives and plots retain natural values. Use `Agent.costs` or `Population.get_costs()` for minimization coordinates.
 - Add AGE-MOEA-II, SPEA2+, Balanced NSGA-II, Truthful NSGA-II, current crowding NSGA-II and Dynamic NSGA-II with evaluation-based growth.
 - Add NSDE, GDE3 and NSDE-R for differential evolution with crowding, pairwise competition or reference-direction survival.
+
+### Validation and benchmarks
+
 - Publish 30-seed ZDT and DTLZ comparisons against pymoo, with raw measurements, reference sets, archived fronts and scripts for pfevaluator replay. Benchmark dependencies stay outside the library.
+- Add 17,700 measured runs for the 0.2.0 comparison, including DTLZ1–4 at 5, 8, 10 and 15 objectives. Report exact paired Wilcoxon tests with Holm correction and separate Monte Carlo HV estimates from exact HV. [Read the full report](https://metamoo.readthedocs.io/en/latest/results/).
 - Extend automated checks for geometry, tied objectives, duplicate vectors, phase boundaries, differential donors and equivalence to explicitly negated objectives.
 
 ## 0.1.0 — 2026-12-29
