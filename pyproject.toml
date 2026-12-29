@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metamoo"
+dynamic = ["version"]
+description = "Multi-objective and many-objective optimization with evolutionary and swarm algorithms"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "GPL-3.0-only"
+authors = [{name = "Thieu Nguyen", email = "nguyenthieu2102@gmail.com"}]
+keywords = ["multi-objective", "many-objective", "optimization", "metaheuristics", "pareto"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.21", "scipy>=1.7", "matplotlib>=3.5", "pandas>=1.4", "seaborn>=0.12"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-cov>=4"]
+engineering = ["enoppy"]
+
+[project.urls]
+Homepage = "https://github.com/thieu1995/MetaMoo"
+Documentation = "https://github.com/thieu1995/MetaMoo/tree/main/docs"
+Issues = "https://github.com/thieu1995/MetaMoo/issues"
+Changelog = "https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md"
+
+[tool.hatch.version]
+path = "metamoo/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/metamoo", "/tests", "/examples", "/docs", "/requirements.txt", "/ChangeLog.md", "/CODE_OF_CONDUCT.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["metamoo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py38"
+
+[tool.ruff.lint.per-file-ignores]
+"metamoo/__init__.py" = ["F401"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
