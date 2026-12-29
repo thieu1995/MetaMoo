@@ -22,3 +22,11 @@ def test_truthful_duplicates_and_constant_axis():
 
     values = [[0, 1, 5], [0.5, 0.5, 5], [0.5, 0.5, 5], [1, 0, 5]]
     np.testing.assert_array_equal(truthful_crowding(values), [np.inf, 3, 0, np.inf])
+
+
+def test_differential_trial_forces_one_donor_coordinate():
+    m = mm.NSDE(1, 4, cr=0, scale=0.5, seed=0)
+    values = np.array([[0.0, 0.0], [1.0, 1.0], [3.0, 3.0], [7.0, 7.0]])
+    assert np.count_nonzero(m.trial(values, 0)) == 1
+    with np.testing.assert_raises(ValueError):
+        mm.NSDE(1, 4, cr=2)
