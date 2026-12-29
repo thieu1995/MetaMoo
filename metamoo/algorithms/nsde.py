@@ -5,6 +5,7 @@ import numpy as np
 from metamoo.core.optimizer import Optimizer
 from metamoo.core.prototype import Population
 from metamoo.core.selector import Nsga2Selector
+from metamoo.utils.pareto import front_indices
 
 
 class NSDE(Optimizer):
@@ -35,11 +36,32 @@ class NSDE(Optimizer):
     def survivors(self, pool, fronts):
         return self.selector.do(pool, fronts, self.pop_size)
 
+    def donor_indices(self, n):
+        """Sample ordered triples without replacement in linear memory."""
+        target = np.arange(n)
+        a = self.generator.integers(n - 1, size=n)
+        b = self.generator.integers(n - 2, size=n)
+        b += b >= a
+        c = self.generator.integers(n - 3, size=n)
+        c += c >= np.minimum(a, b)
+        c += c >= np.maximum(a, b)
+        indices = np.stack([a, b, c])
+        return indices + (indices >= target)
+
+    def trials(self, values):
+        if type(self).trial is not NSDE.trial:
+            return np.array([self.trial(values, i) for i in range(len(values))])
+        n, d = values.shape
+        a, b, c = values[self.donor_indices(n)]
+        mask = self.generator.random(values.shape) < self.cr
+        mask[np.arange(n), self.generator.integers(d, size=n)] = True
+        return np.where(mask, a + self.scale * (b - c), values)
+
+    def competition(self, children):
+        return [a for pair in zip(self.pop.agents, children) for a in self.compete(*pair)]
+
     def evolve(self, epoch):
-        values = self.pop.get_solutions()
-        pool = []
-        for i, parent in enumerate(self.pop.agents):
-            child = self.make_agent(self.trial(values, i))
-            pool.extend(self.compete(parent, child))
-        fronts, _ = self.non_dominated_sorting(pool)
+        children = self.make_agents(self.trials(self.pop.get_solutions()))
+        pool = self.competition(children)
+        fronts = front_indices([a.costs for a in pool], limit=self.pop_size)
         self.pop = Population(self.survivors(pool, fronts))

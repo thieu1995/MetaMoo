@@ -4,7 +4,7 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-__version__ = "0.2.0.dev0"
+__version__ = "0.2.0"
 
 from metamoo.algorithms.age2 import AGEMOEA2
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
@@ -28,12 +28,14 @@ from metamoo.core.crossover import (
     Crossover,
     MultiPointsCrossover,
     OnePointCrossover,
+    SBXCrossover,
     UniformCrossover,
 )
 from metamoo.core.mutator import (
     GaussianFlipMutator,
     InversionMutator,
     Mutator,
+    PolynomialMutator,
     ScrambleMutator,
     SwapMutator,
     UniformFlipMutator,

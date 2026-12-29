@@ -32,6 +32,7 @@ class MOGWO(Optimizer):
         for wolf in self.pop.agents:
             leaders = self.generator.choice(self.archive, 3, replace=len(self.archive) < 3)
             position = self.updater(wolf.solution, *(agent.solution for agent in leaders), a)
-            children.append(self.make_agent(position))
+            children.append(position)
+        children = self.make_agents(children)
         self.update_archive(children)
         self.pop = Population(children)

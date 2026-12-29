@@ -23,6 +23,7 @@ from metamoo.core.space import (
 
 
 class Problem:
+    objectives_batch = None
     SUPPORTED_VARS = (IntegerVar, FloatVar, PermutationVar, StringVar, BinaryVar, BoolVar, MixedSetVar)
     SUPPORTED_ARRAYS = (list, tuple, np.ndarray)
 
@@ -221,11 +222,37 @@ class Problem:
         return agent
 
     def generate_population(self, n_agents: int = 100) -> Population:
-        # Generate random variables from space
-        pop = [self.generate_agent() for _ in range(n_agents)]
-        return Population(pop)
+        if self.objectives_batch is None:
+            return Population([self.generate_agent() for _ in range(n_agents)])
+        agents = [self.generate_empty_agent() for _ in range(n_agents)]
+        return Population(self.evaluate_agents(agents))
+
+    def evaluate_agents(self, agents: List[Agent]) -> List[Agent]:
+        """Evaluate a generation using an optional (n, d) -> (n, m) callable."""
+        if not agents:
+            return []
+        if self.objectives_batch is None:
+            return [self.evaluate_agent(agent) for agent in agents]
+        matrix = np.asarray(self.objectives_batch(Population(agents).get_solutions()), dtype=float)
+        if (
+            matrix.ndim != 2
+            or len(matrix) != len(agents)
+            or matrix.shape[1] < 2
+            or not np.isfinite(matrix).all()
+        ):
+            raise ValueError("objectives_batch must return a finite (n_agents, n_objs >= 2) matrix")
+        if self._n_objs is None:
+            self.n_objs = matrix.shape[1]
+        elif matrix.shape[1] != self.n_objs:
+            raise ValueError("Inconsistent number of objectives")
+        for agent, values in zip(agents, matrix.copy()):
+            agent.objectives = values
+            agent.objective_signs = self._signs
+        return agents
 
     def evaluate_agent(self, agent: Agent) -> Agent:
+        if self.objectives_batch is not None:
+            return self.evaluate_agents([agent])[0]
         values = np.asarray(self.objectives(agent.solution), dtype=float)
         if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all():
             raise ValueError("objectives must return a finite vector of at least two values")

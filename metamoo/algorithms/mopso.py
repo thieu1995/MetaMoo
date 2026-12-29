@@ -58,8 +58,9 @@ class MOPSO(Optimizer):
                 + self.c2 * r2 * (leader.solution - particle.solution)
             )
             self.velocities[i] = np.clip(velocity, -self.vec_bound, self.vec_bound)
-            child = self.make_agent(particle.solution + self.velocities[i] + self.perturbation(velocity))
-            children.append(child)
+            children.append(particle.solution + self.velocities[i] + self.perturbation(velocity))
+        children = self.make_agents(children)
+        for i, (best, child) in enumerate(zip(self.pop_local.agents, children)):
             self.pop_local.agents[i] = self.update_personal_best(leaders, best, child)
         self.pop = Population(children)
         self.update_archive(children)

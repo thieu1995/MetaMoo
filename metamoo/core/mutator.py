@@ -111,3 +111,34 @@ class ScrambleMutator(Mutator):
             self.generator.shuffle(temp)
             agent.solution[cut1:cut2] = temp
         return agent
+
+
+class PolynomialMutator(Mutator):
+    """Bounded polynomial mutation with independent per-variable probability (default 1/d)."""
+
+    def __init__(self, lb, ub, mutation_rate=None, eta=20, seed=None):
+        super().__init__("multi", mutation_rate, seed)
+        if (mutation_rate is not None and not 0 <= mutation_rate <= 1) or not np.isfinite(eta) or eta <= 0:
+            raise ValueError("Mutation requires a probability in [0, 1] and positive eta")
+        self.lb, self.ub = np.broadcast_arrays(np.asarray(lb, float), np.asarray(ub, float))
+        if not np.isfinite([self.lb, self.ub]).all() or (self.lb > self.ub).any():
+            raise ValueError("Expected finite ordered bounds")
+        self.eta = eta
+
+    def batch(self, solutions):
+        x = np.clip(np.asarray(solutions, float), self.lb, self.ub)
+        probability = 1 / x.shape[1] if self.mutation_rate is None else self.mutation_rate
+        span = self.ub - self.lb
+        active = (self.generator.random(x.shape) < probability) & (span > 0)
+        width = np.broadcast_to(span, x.shape)[active]
+        position = (x[active] - np.broadcast_to(self.lb, x.shape)[active]) / width
+        u = self.generator.random(len(position))
+        tail = 2 * np.minimum(u, 1 - u)
+        remaining = np.where(u < 0.5, 1 - position, position)
+        delta = 1 - (tail + (1 - tail) * remaining ** (self.eta + 1)) ** (1 / (self.eta + 1))
+        x[active] += width * np.where(u < 0.5, -delta, delta)
+        return np.clip(x, self.lb, self.ub)
+
+    def do(self, agent):
+        agent.solution = self.batch([agent.solution])[0]
+        return agent

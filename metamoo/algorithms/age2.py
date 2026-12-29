@@ -117,5 +117,7 @@ class AGEMOEA2(GeneticOptimizer):
         return self.pop.agents[min(candidates, key=self.ranks.__getitem__)]
 
     def evolve(self, epoch):
-        children = [self.offspring([self.tournament(), self.tournament()]) for _ in range(self.pop_size)]
+        a, b = self.pairs(2 * self.pop_size)
+        winners = np.array([i if self.ranks[i] <= self.ranks[j] else j for i, j in zip(a, b)])
+        children = self.children(*winners.reshape(2, self.pop_size))
         self.select(self.pop.agents + children)

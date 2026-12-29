@@ -9,6 +9,9 @@ from metamoo.algorithms.nsga1 import GeneticOptimizer
 class MOEAD(GeneticOptimizer):
     """Weighted Tchebycheff decomposition with local mating and replacement."""
 
+    # Replacement is immediate, so keep the single-child variation defaults.
+    batch_variation = False
+
     def __init__(
         self,
         epoch,

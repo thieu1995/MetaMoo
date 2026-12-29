@@ -27,12 +27,23 @@ class SPEA2(GeneticOptimizer):
         keep = np.flatnonzero(fitness < 1).tolist()
         if len(keep) <= size:
             return np.argsort(fitness, kind="stable")[:size]
-        while len(keep) > size:
-            # Break nearest-neighbor ties with the second, third, ... distances.
-            ordered = np.sort(distances[np.ix_(keep, keep)], axis=1)
-            remove = min(range(len(keep)), key=lambda i: tuple(ordered[i]))
-            keep.pop(remove)
-        return keep
+        active = np.array(keep)
+        remaining = distances[np.ix_(active, active)]
+        alive = np.ones(len(active), dtype=bool)
+        for _ in range(len(active) - size):
+            # Only endpoints of a globally shortest edge can lose the lexicographic tie.
+            nearest = remaining.min(axis=1)
+            tied = np.flatnonzero(alive & (nearest == nearest.min()))
+            ordered = np.sort(remaining[tied], axis=1)
+            if len(tied) == 2:
+                diff = np.flatnonzero(ordered[0] != ordered[1])
+                pos = int(bool(len(diff)) and ordered[1, diff[0]] < ordered[0, diff[0]])
+            else:
+                pos = np.lexsort(ordered.T[::-1])[0]
+            discard = tied[pos]
+            alive[discard] = False
+            remaining[discard, :] = remaining[:, discard] = np.inf
+        return active[alive].tolist()
 
     def post_initialization_hook(self):
         self.scores, _ = self.fitness(self.pop.get_costs())
@@ -42,7 +53,9 @@ class SPEA2(GeneticOptimizer):
         return self.pop.agents[a if self.scores[a] <= self.scores[b] else b]
 
     def evolve(self, epoch):
-        children = [self.offspring([self.tournament(), self.tournament()]) for _ in range(self.pop_size)]
+        a, b = self.pairs(2 * self.pop_size)
+        winners = np.where(self.scores[a] <= self.scores[b], a, b).reshape(2, self.pop_size)
+        children = self.children(*winners)
         pool = Population(self.pop.agents + children)
         scores, distances = self.fitness(pool.get_costs())
         keep = self.survivors(scores, distances, self.pop_size)

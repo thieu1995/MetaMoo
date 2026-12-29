@@ -122,16 +122,18 @@ class Nsga3Selector(Selector):
                 niches.setdefault(refs[j], []).append((distances[j], i))
             while len(selected) < n_parents:
                 available = np.array(list(niches))
-                r = self.generator.choice(available[counts[available] == counts[available].min()])
-                candidates = niches[r]
-                pos = (
-                    min(range(len(candidates)), key=candidates.__getitem__)
-                    if counts[r] == 0
-                    else self.generator.integers(len(candidates))
-                )
-                selected.append(candidates.pop(pos)[1])
-                counts[r] += 1
-                if not candidates:
-                    del niches[r]
+                least = available[counts[available] == counts[available].min()]
+                # Every least-loaded niche is selected once before it can be revisited.
+                for r in self.generator.permutation(least)[: n_parents - len(selected)]:
+                    candidates = niches[r]
+                    pos = (
+                        min(range(len(candidates)), key=candidates.__getitem__)
+                        if counts[r] == 0
+                        else self.generator.integers(len(candidates))
+                    )
+                    selected.append(candidates.pop(pos)[1])
+                    counts[r] += 1
+                    if not candidates:
+                        del niches[r]
             break
         return [agents[i] for i in selected]

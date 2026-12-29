@@ -10,8 +10,10 @@ from typing import List
 
 import numpy as np
 
+from metamoo.core.problem import Problem
 from metamoo.core.prototype import Agent
 from metamoo.core.repairer import BoundRepair
+from metamoo.core.space import FloatVar
 from metamoo.utils import pareto
 from metamoo.utils.distance import calculate_crowding_distance
 
@@ -163,14 +165,31 @@ class Optimizer(ABC):
     def make_agent(self, solution):
         return self.evaluate_agent(self.repair_agent(Agent(solution=solution)))
 
+    def make_agents(self, solutions):
+        """Repair and evaluate independent offspring. Count candidates, including in batch mode."""
+        if (
+            self._default_repair
+            and all(type(b) is FloatVar for b in self.problem.bounds)
+            and type(self.problem).repair_agent is Problem.repair_agent
+            and type(self).repair_agent is Optimizer.repair_agent
+        ):
+            agents = [Agent(row) for row in np.clip(solutions, self.problem.lb, self.problem.ub)]
+        else:
+            agents = [self.repair_agent(Agent(row)) for row in solutions]
+        if self.problem.objectives_batch is None or type(self).evaluate_agent is not Optimizer.evaluate_agent:
+            return [self.evaluate_agent(a) for a in agents]
+        evaluated = self.problem.evaluate_agents(agents)
+        self.nfe_counter += len(evaluated)
+        return evaluated
+
     @staticmethod
     def non_dominated_sorting(agents: List[Agent]):
         return pareto.non_dominated_sorting(agents=agents)
 
     @staticmethod
     def find_extreme_points(agents: List[Agent]):
-        fronts_indexes, fronts_sorted = pareto.non_dominated_sorting(agents)
-        return fronts_sorted[0]
+        indices = pareto.front_indices([a.costs for a in agents], limit=1)
+        return [agents[i] for i in indices[0]] if indices else []
 
     def repair_agent(self, agent: Agent) -> Agent:
         """

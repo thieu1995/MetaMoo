@@ -90,3 +90,42 @@ class MultiPointsCrossover(Crossover):
         agent1 = Agent(solution=vec1)
         agent2 = Agent(solution=vec2)
         return agent1 if self.generator.random() < 0.5 else agent2
+
+
+class SBXCrossover(Crossover):
+    """Bounded simulated binary crossover. Return one randomly oriented child per pair."""
+
+    def __init__(self, lb, ub, crossover_rate=0.9, eta=15, seed=None):
+        super().__init__(crossover_rate, seed)
+        if not 0 <= crossover_rate <= 1 or not np.isfinite(eta) or eta <= 0:
+            raise ValueError("SBX requires a probability in [0, 1] and positive eta")
+        self.lb, self.ub = np.broadcast_arrays(np.asarray(lb, float), np.asarray(ub, float))
+        if not np.isfinite([self.lb, self.ub]).all() or (self.lb > self.ub).any():
+            raise ValueError("Expected finite ordered bounds")
+        self.eta = eta
+
+    def batch(self, first, second):
+        x, y = np.broadcast_arrays(np.asarray(first, float), np.asarray(second, float))
+        x, y = np.clip(x, self.lb, self.ub), np.clip(y, self.lb, self.ub)
+        rng = self.generator
+        active = (rng.random((len(x), 1)) < self.crossover_rate) & (rng.random(x.shape) < 0.5)
+        rows, cols = np.nonzero(active & (np.abs(x - y) > 1e-14))
+        left = np.minimum(x[rows, cols], y[rows, cols])
+        right = np.maximum(x[rows, cols], y[rows, cols])
+        span = right - left
+        low, high = (
+            np.broadcast_to(self.lb, x.shape)[rows, cols],
+            np.broadcast_to(self.ub, x.shape)[rows, cols],
+        )
+        upper = rng.random(len(rows)) < 0.5
+        # Deb's bounded SBX inverse CDF, evaluated on the chosen side.
+        beta = 1 + 2 * np.where(upper, high - right, left - low) / span
+        alpha = 2 - beta ** (-(self.eta + 1))
+        u = rng.random(len(rows)) * alpha
+        spread = np.where(u <= 1, u, 1 / (2 - u)) ** (1 / (self.eta + 1))
+        result = x.copy()
+        result[rows, cols] = (left + right + np.where(upper, span, -span) * spread) / 2
+        return np.clip(result, self.lb, self.ub)
+
+    def do(self, parents):
+        return Agent(self.batch([parents[0].solution], [parents[1].solution])[0])
