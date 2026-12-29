@@ -30,3 +30,11 @@ def test_differential_trial_forces_one_donor_coordinate():
     assert np.count_nonzero(m.trial(values, 0)) == 1
     with np.testing.assert_raises(ValueError):
         mm.NSDE(1, 4, cr=2)
+
+
+def test_gde3_competition():
+    a, b, c = [mm.Agent(objectives=v) for v in [[1, 2], [0, 1], [2, 0]]]
+    solver = mm.GDE3(1, 4)
+    assert solver.compete(a, b) == [b]
+    assert solver.compete(b, a) == [b]
+    assert solver.compete(b, c) == [b, c]
