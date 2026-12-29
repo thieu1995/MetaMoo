@@ -5,7 +5,8 @@
 # --------------------------------------------------%
 
 import numpy as np
-from metamoo.core.problem import Problem, FloatVar
+
+from metamoo.core.problem import FloatVar, Problem
 
 
 ### Test with a simple problem

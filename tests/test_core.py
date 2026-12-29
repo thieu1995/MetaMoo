@@ -1,8 +1,9 @@
 import numpy as np
 import pytest
+
 import metamoo as mm
 from metamoo.utils.pareto import non_dominated_sorting
-from metamoo.utils.ref_point import generate_reference_points, associate_with_reference_points
+from metamoo.utils.ref_point import associate_with_reference_points, generate_reference_points
 
 
 def test_fronts():
@@ -48,3 +49,36 @@ def test_repairs():
     assert np.array_equal(mm.CircularRepair([0, 0], [0, 0.5]).do(a).solution, [0, 0.5])
     var = mm.PermutationVar(["a", "b", "c"])
     assert var.decode(var.encode(["b", "c", "a"])) == ["b", "c", "a"]
+
+
+@pytest.mark.parametrize(
+    "variable",
+    [
+        mm.FloatVar(),
+        mm.IntegerVar(-2, 6),
+        mm.BinaryVar(8),
+        mm.BoolVar(6),
+        mm.TransferBinaryVar(8, all_zeros=False),
+        mm.TransferBoolVar(8),
+        mm.PermutationVar(["blue", "red", "gold"]),
+        mm.StringVar(["a", "b"]),
+        mm.MixedSetVar([["green", 1], [0, "large"]]),
+    ],
+)
+def test_encoding(variable):
+    variable.seed = 42
+    original = variable.generate()
+    encoded = variable.encode(original)
+    decoded = variable.decode(encoded)
+    np.testing.assert_array_equal(variable.encode(decoded), encoded)
+    variable.seed = 42
+    np.testing.assert_array_equal(variable.encode(variable.generate()), encoded)
+
+
+@pytest.mark.parametrize("mutator", [mm.ScrambleMutator, mm.InversionMutator, mm.SwapMutator])
+def test_permutation_mutation(mutator):
+    agent = mm.Agent(np.arange(8))
+    op = mutator(mutation_rate=1, seed=13)
+    for _ in range(20):
+        op.do(agent)
+        np.testing.assert_array_equal(np.sort(agent.solution), np.arange(8))

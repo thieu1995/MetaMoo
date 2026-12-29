@@ -1,8 +1,9 @@
 """Inspect a five-objective DTLZ2 approximation."""
+
 import numpy as np
+
 from metamoo import MOEAD
 from metamoo.core.benchmark import get_dtlz2_problem
-
 
 if __name__ == "__main__":
     model = MOEAD(epoch=30, pop_size=50, n_neighbors=8, seed=42)

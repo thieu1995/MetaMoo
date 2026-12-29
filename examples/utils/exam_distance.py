@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 01:26, 15/12/2024 ----------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
 import numpy as np
+
 from metamoo.core.prototype import Agent
 from metamoo.utils.distance import calculate_crowding_distance
 
@@ -35,8 +36,8 @@ def calculate_crowding_distance2(population, objectives):
                 norm = sorted_objectives[-1] - sorted_objectives[0]
 
             crowding_distance[sorted_indices[i]] += (
-                    (sorted_objectives[i + 1] - sorted_objectives[i - 1]) / norm
-            )
+                sorted_objectives[i + 1] - sorted_objectives[i - 1]
+            ) / norm
 
     return crowding_distance
 
@@ -44,14 +45,18 @@ def calculate_crowding_distance2(population, objectives):
 # Example usage
 if __name__ == "__main__":
     # Assume 5 individuals with 2 objectives
-    objectives = np.array([[1, 2, 3],
-                           [2, 1.5, 4],
-                           [2.5, 1, 3.5],
-                           [3, 3, 5],
-                           [3.5, 2.5, 2],
-                           [2, 3, 4],
-                           [4, 3, 5],
-                           [1.5, 2.4, 3.4]])
+    objectives = np.array(
+        [
+            [1, 2, 3],
+            [2, 1.5, 4],
+            [2.5, 1, 3.5],
+            [3, 3, 5],
+            [3.5, 2.5, 2],
+            [2, 3, 4],
+            [4, 3, 5],
+            [1.5, 2.4, 3.4],
+        ]
+    )
     population = [0, 1, 2, 3, 4, 5, 6, 7]
 
     distances = calculate_crowding_distance2(population, objectives)

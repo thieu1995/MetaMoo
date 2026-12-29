@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
+
 import metamoo as mm
-from metamoo.core.benchmark import get_zdt1_problem, get_simple_problem
+from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
 
 
 def interactive(**kwargs):
@@ -87,3 +88,15 @@ def test_moead_dtlz2():
     assert np.all(model.ideal <= model.pop.get_objectives())
     with pytest.raises(ValueError):
         mm.MOEAD(5, 20, n_neighbors=21)
+
+
+def test_seed_override_and_reuse_on_different_problem():
+    model = mm.NSGA2(3, 8, seed=4)
+    model.solve(get_zdt1_problem(), seed=17)
+    solutions = model.pop.get_solutions()
+    model.solve(get_simple_problem())
+    model.solve(get_zdt1_problem(), seed=17)
+    np.testing.assert_array_equal(model.pop.get_solutions(), solutions)
+    other = mm.NSGA2(3, 8, seed=17)
+    other.solve(get_zdt1_problem())
+    np.testing.assert_array_equal(other.pop.get_solutions(), solutions)

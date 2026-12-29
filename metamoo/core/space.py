@@ -4,9 +4,11 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-from abc import ABC, abstractmethod
-import numpy as np
 import numbers as nb
+from abc import ABC, abstractmethod
+
+import numpy as np
+
 from metamoo.utils import transfer
 
 
@@ -108,7 +110,7 @@ class BaseVar(ABC):
         if type(n_vars) is int and n_vars > 0:
             self.n_vars = n_vars
         else:
-            raise ValueError(f"Invalid n_vars. It should be integer and > 0.")
+            raise ValueError("Invalid n_vars. It should be integer and > 0.")
 
     @property
     def seed(self):
@@ -157,7 +159,7 @@ class FloatVar(BaseVar):
                 self.lb, self.ub = np.array(lb, dtype=float), np.array(ub, dtype=float)
                 self.n_vars = len(lb)
             else:
-                raise ValueError(f"Invalid lb or ub. Length of lb should equal to length of ub.")
+                raise ValueError("Invalid lb or ub. Length of lb should equal to length of ub.")
         else:
             raise TypeError(f"Invalid lb or ub. It should be one of following: {self.SUPPORTED_ARRAY}")
 
@@ -194,7 +196,7 @@ class IntegerVar(BaseVar):
                 )
                 self.n_vars = len(lb)
             else:
-                raise ValueError(f"Invalid lb or ub. Length of lb should equal to length of ub.")
+                raise ValueError("Invalid lb or ub. Length of lb should equal to length of ub.")
         else:
             raise TypeError(f"Invalid lb or ub. It should be one of following: {self.SUPPORTED_ARRAY}")
 
@@ -281,7 +283,7 @@ class StringVar(BaseVar):
                     self.lb = np.zeros(self.n_vars)
                     self.ub = np.array(ub)
                 else:
-                    raise ValueError(f"Invalid valid_sets. All variables need to have at least 2 values.")
+                    raise ValueError("Invalid valid_sets. All variables need to have at least 2 values.")
         else:
             raise TypeError(f"Invalid valid_sets. It should be {self.SUPPORTED_ARRAY}.")
 

@@ -4,9 +4,11 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-from typing import List
 from abc import ABC, abstractmethod
+from typing import List
+
 import numpy as np
+
 from metamoo.core.prototype import Agent
 
 

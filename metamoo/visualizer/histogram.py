@@ -1,23 +1,34 @@
 #!/usr/bin/env python
-# Created by "Thieu" at 00:48, 24/10/2024 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+# Created by "Thieu" at 00:48, 24/10/2024 ----------%
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-from typing import Union, List
+from typing import List, Union
+
+import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
-import matplotlib.pyplot as plt
+
 from metamoo.core.prototype import Agent
 from metamoo.visualizer.base_drawer import BaseDrawer
 
 
 class HistogramPlot(BaseDrawer):
-    def __init__(self, fig_size=(5, 6), style=None, title=None,
-                 show_plot=True, save_file_path=None, file_exts=(".png", ".pdf"),
-                 list_bins=5, list_colors='skyblue'):
-        super().__init__(fig_size, style, title, show_plot=show_plot,
-                         save_file_path=save_file_path, file_exts=file_exts)
+    def __init__(
+        self,
+        fig_size=(5, 6),
+        style=None,
+        title=None,
+        show_plot=True,
+        save_file_path=None,
+        file_exts=(".png", ".pdf"),
+        list_bins=5,
+        list_colors="skyblue",
+    ):
+        super().__init__(
+            fig_size, style, title, show_plot=show_plot, save_file_path=save_file_path, file_exts=file_exts
+        )
         self.list_bins = list_bins
         self.list_colors = list_colors
 
@@ -26,18 +37,26 @@ class HistogramPlot(BaseDrawer):
             if len(list_values) == n_objs:
                 return list_values
             else:
-                return [list_values[0], ] * n_objs
+                return [
+                    list_values[0],
+                ] * n_objs
+        elif isinstance(list_values, str):
+            return [list_values] * n_objs
         elif isinstance(list_values, (int, float)):
-            return [int(list_values), ] * n_objs
+            return [
+                int(list_values),
+            ] * n_objs
         else:
-            return [default_value, ] * n_objs
+            return [
+                default_value,
+            ] * n_objs
 
     def check_x_labels(self, x_labels, objectives=None):
         if isinstance(x_labels, (list, tuple, np.ndarray)):
             if len(x_labels) == len(objectives):
                 return x_labels
             else:
-                raise ValueError(f"Length of x_labels should equal to number of selected objectives.")
+                raise ValueError("Length of x_labels should equal to number of selected objectives.")
         else:
             return [f"Objective {idx}" for idx in objectives]
 
@@ -58,7 +77,7 @@ class HistogramPlot(BaseDrawer):
 
         # Check list_bins
         list_bins = self.check_list_values(self.list_bins, len(objectives), default_value=5)
-        list_colors = self.check_list_values(self.list_colors, len(objectives), default_value='skyblue')
+        list_colors = self.check_list_values(self.list_colors, len(objectives), default_value="skyblue")
 
         # Create one figure object
         fig, axes = plt.subplots(len(objectives), 1, figsize=self.fig_size, constrained_layout=True)
@@ -71,10 +90,4 @@ class HistogramPlot(BaseDrawer):
         if self.title:
             fig.suptitle(self.title)
 
-        if self.save_file_path:
-            for ext in self.file_exts:
-                plt.savefig(f"{self.save_file_path}.{ext}", bbox_inches='tight')
-
-        if self.show_plot:
-            plt.show()
-        plt.close(fig)
+        return self.finish(fig)

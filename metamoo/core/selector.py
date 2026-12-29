@@ -4,9 +4,11 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-from typing import List
 from abc import ABC, abstractmethod
+from typing import List
+
 import numpy as np
+
 from metamoo.core.prototype import Agent
 from metamoo.utils.distance import calculate_crowding_distance
 from metamoo.utils.ref_point import associate_with_reference_points

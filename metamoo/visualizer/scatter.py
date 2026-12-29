@@ -1,20 +1,31 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 3:14 PM, 22/10/2024 --------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-from typing import Union, List
+from typing import List, Union
+
 import matplotlib.pyplot as plt
 import numpy as np
+
 from metamoo.core.prototype import Agent
 from metamoo.visualizer.base_drawer import BaseDrawer
 
 
 class ScatterPlot(BaseDrawer):
-    def __init__(self, fig_size=(10, 6), style=None, title=None,
-                 show_plot=True, save_file_path=None, file_exts=(".png", ".pdf"),
-                 grid=True, view_angle=(30, 30), legend_name="Pareto Front"):
+    def __init__(
+        self,
+        fig_size=(10, 6),
+        style=None,
+        title=None,
+        show_plot=True,
+        save_file_path=None,
+        file_exts=(".png", ".pdf"),
+        grid=True,
+        view_angle=(30, 30),
+        legend_name="Pareto Front",
+    ):
         super().__init__(fig_size, style, title, show_plot, save_file_path, file_exts)
         self.grid = grid
         self.view_angle = view_angle
@@ -24,9 +35,11 @@ class ScatterPlot(BaseDrawer):
         # Format the data
         data = self.check_data(data)
         # Format the selected objectives
-        objectives = self.check_objectives(objectives, constraint_dim=True)     # [0, 1]
+        objectives = self.check_objectives(objectives, constraint_dim=True)  # [0, 1]
         # Format the xyz_labels
-        xyz_labels = self.check_xyz_labels(xyz_labels, objectives=list(np.array(objectives) + 1))   # [1, 2] for labels
+        xyz_labels = self.check_xyz_labels(
+            xyz_labels, objectives=list(np.array(objectives) + 1)
+        )  # [1, 2] for labels
 
         # Update the front
         front = data[:, objectives]
@@ -40,7 +53,7 @@ class ScatterPlot(BaseDrawer):
                 plt.xlabel(xyz_labels[0])
                 plt.ylabel(xyz_labels[1])
         elif len(objectives) == 3:
-            ax = fig.add_subplot(111, projection='3d')
+            ax = fig.add_subplot(111, projection="3d")
             ax.scatter(front[:, 0], front[:, 1], front[:, 2], label=self.legend_name, **kwargs)
             if self.title:
                 ax.set_title(self.title)
@@ -55,9 +68,4 @@ class ScatterPlot(BaseDrawer):
         if self.grid:
             plt.grid(True)
         plt.legend()
-        if self.save_file_path:
-            for etx in self.file_exts:
-                if etx not in self.save_file_path:
-                    plt.savefig(f"{self.save_file_path}.{etx}", bbox_inches='tight')
-        if self.show_plot:
-            plt.show()
+        return self.finish(fig)

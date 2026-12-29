@@ -5,7 +5,9 @@
 # --------------------------------------------------%
 
 from typing import List
+
 import numpy as np
+
 from metamoo.core.prototype import Agent
 
 

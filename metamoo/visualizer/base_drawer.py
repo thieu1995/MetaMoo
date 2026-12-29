@@ -1,19 +1,29 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 3:13 PM, 22/10/2024 --------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+from pathlib import Path
 from typing import List, Union
+
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D
 import numpy as np
+
 from metamoo.core.prototype import Agent
 
 
 class BaseDrawer:
-    def __init__(self, fig_size=(10, 6), style=None, title=None,
-                 show_plot=False, save_file_path=None, file_exts=(".png", ".pdf"), **kwargs):
+    def __init__(
+        self,
+        fig_size=(10, 6),
+        style=None,
+        title=None,
+        show_plot=False,
+        save_file_path=None,
+        file_exts=(".png", ".pdf"),
+        **kwargs,
+    ):
         self.fig_size = fig_size
         self.style = style
         self.title = title
@@ -30,26 +40,47 @@ class BaseDrawer:
         print(plt.style.available)
 
     def check_data(self, data):
-        if isinstance(data, (np.ndarray, list, tuple)):
-            if isinstance(data[0], Agent):
-                objs = [agent.objectives for agent in data]
-                return np.array(objs)
-            if isinstance(data[0], (list, tuple, np.ndarray)):
-                return np.array(data)
-        raise TypeError("Type of data need to be 2-D matrix (np.ndarray, list, tuple), or list of Agents")
+        if hasattr(data, "get_objectives"):
+            data = data.get_objectives()
+        if len(data) and isinstance(data[0], Agent):
+            data = [a.objectives for a in data]
+        values = np.asarray(data, dtype=float)
+        if values.ndim != 2 or not values.size or not np.isfinite(values).all():
+            raise ValueError("Expected a nonempty finite objective matrix")
+        return values
 
     def check_objectives(self, objectives=None, constraint_dim=True):
-        if isinstance(objectives, (list, tuple, np.ndarray)):
-            if len(objectives) == 2 or len(objectives) == 3:
-                return list(np.array(objectives) - 1)
-            else:
-                raise ValueError("Number of objectives must be 2 or 3")
-        elif objectives is None:
-            if constraint_dim:
-                return [0, 1]
-            return None
-        else:
-            return [0, 1]
+        if objectives is None:
+            return [0, 1] if constraint_dim else None
+        indices = np.asarray(objectives)
+        if (
+            indices.ndim != 1
+            or not len(indices)
+            or indices.dtype.kind not in "iu"
+            or np.any(indices < 1)
+            or len(set(indices)) != len(indices)
+        ):
+            raise ValueError("Use distinct one-based objective indices")
+        if constraint_dim and len(indices) not in (2, 3):
+            raise ValueError("Select two or three objectives")
+        return (indices - 1).tolist()
+
+    def finish(self, fig):
+        """Save each requested format once and return a reusable, detached figure."""
+        try:
+            if self.save_file_path:
+                path = Path(self.save_file_path)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if path.suffix.lower().lstrip(".") in fig.canvas.get_supported_filetypes():
+                    fig.savefig(path, bbox_inches="tight")
+                else:
+                    for ext in self.file_exts:
+                        fig.savefig(f"{path}.{ext.lstrip('.')}", bbox_inches="tight")
+            if self.show_plot and plt.get_backend().lower() != "agg":
+                plt.show()
+            return fig
+        finally:
+            plt.close(fig)
 
     def check_xyz_labels(self, xyz_labels=None, objectives=None):
         if xyz_labels is None:

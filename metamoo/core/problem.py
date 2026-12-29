@@ -5,18 +5,20 @@
 # --------------------------------------------------%
 
 from copy import deepcopy
+from typing import Dict, List, Tuple, Union
+
 import numpy as np
-from typing import Union, List, Tuple, Dict
+
 from metamoo.core.prototype import Agent, Population
 from metamoo.core.space import (
     BaseVar,
-    IntegerVar,
-    FloatVar,
-    PermutationVar,
-    StringVar,
     BinaryVar,
     BoolVar,
+    FloatVar,
+    IntegerVar,
     MixedSetVar,
+    PermutationVar,
+    StringVar,
 )
 
 

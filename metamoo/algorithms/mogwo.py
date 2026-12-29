@@ -5,6 +5,7 @@
 # --------------------------------------------------%
 
 import numpy as np
+
 from metamoo.core.optimizer import Optimizer
 from metamoo.core.prototype import Population
 

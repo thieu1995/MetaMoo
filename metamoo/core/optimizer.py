@@ -4,14 +4,16 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+import time
 from abc import ABC, abstractmethod
 from typing import List
-import time
+
 import numpy as np
-from metamoo.core.repairer import BoundRepair
+
 from metamoo.core.prototype import Agent
-from metamoo.utils.distance import calculate_crowding_distance
+from metamoo.core.repairer import BoundRepair
 from metamoo.utils import pareto
+from metamoo.utils.distance import calculate_crowding_distance
 
 
 class Optimizer(ABC):
@@ -140,6 +142,20 @@ class Optimizer(ABC):
             front = self.sort_pop_by_crowding_distance(front)[: self.pop_size]
         self.archive = front
 
+    def plot_pareto_front(self, objectives=(1, 2), **kwargs):
+        """Plot the best front and, when available, its reference set."""
+        from metamoo.visualizer.progress import ParetoFrontPlot
+
+        return ParetoFrontPlot(**kwargs).plot(self.best_front, self.problem.tpf, objectives)
+
+    def plot_convergence(self, reference=None, **kwargs):
+        """Plot IGD for a run recorded with save_history=True."""
+        from metamoo.visualizer.progress import ConvergencePlot
+
+        if reference is None:
+            reference = self.problem.tpf
+        return ConvergencePlot(**kwargs).plot(self.history, reference)
+
     def make_agent(self, solution):
         return self.evaluate_agent(self.repair_agent(Agent(solution=solution)))
 
@@ -179,7 +195,7 @@ class Optimizer(ABC):
     def select_leader(pop):
         """Select a leader (global best) from the archive based on crowding distance."""
         if len(pop) == 0:  # Raise ValueError if archive is empty
-            raise ValueError(f"Can not calculate leader for an empty population.")
+            raise ValueError("Can not calculate leader for an empty population.")
         distances = calculate_crowding_distance(pop)
         leader_index = np.argmax(distances)
         return pop[leader_index]
@@ -188,7 +204,7 @@ class Optimizer(ABC):
     def sort_pop_by_crowding_distance(pop):
         """Sort the population based on crowding distance."""
         if len(pop) == 0:  # Raise ValueError if archive is empty
-            raise ValueError(f"Can not calculate leader for an empty population.")
+            raise ValueError("Can not calculate leader for an empty population.")
         distances = calculate_crowding_distance(pop)
         sorted_index = np.argsort(distances)[::-1]
         return [pop[idx] for idx in sorted_index]
