@@ -203,6 +203,13 @@ class Optimizer(ABC):
             The agent with correct solution that can be used to calculate objectives
         """
         agent = self.repairer.do(agent)
+        # The default bound repair already applied the exact FloatVar correction.
+        if (
+            self._default_repair
+            and type(self.problem) is Problem
+            and all(type(b) is FloatVar for b in self.problem.bounds)
+        ):
+            return agent
         return self.problem.repair_agent(agent)
 
     def evaluate_agent(self, agent: Agent, counted: bool = True) -> Agent:

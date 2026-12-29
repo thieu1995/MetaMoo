@@ -60,8 +60,12 @@ def geometry(values):
     if len(extremes) == m:
         try:
             inverse = np.linalg.solve(shifted[extremes], np.ones(m))
-            if np.all(inverse > 0) and np.isfinite(inverse).all():
-                scale = 1 / inverse
+            # A nearly singular hyperplane can put an intercept hundreds
+            # of orders of magnitude below the observed range (e.g. DTLZ4).
+            if np.all(inverse >= np.finfo(float).tiny) and np.isfinite(inverse).all():
+                intercepts = 1 / inverse
+                if np.all(intercepts >= scale * 1e-12):
+                    scale = intercepts
         except np.linalg.LinAlgError:
             pass
     scale = np.where(scale > 0, scale, 1)
@@ -79,6 +83,9 @@ class AGEMOEA2(GeneticOptimizer):
         fronts, _ = self.non_dominated_sorting(pool)
         values = Population(pool).get_costs()
         ideal, scale, extremes, p = geometry(values[fronts[0]])
+        # A flat first front may leave a dominated row far outside its scale.
+        span = np.ptp(values, axis=0)
+        scale = np.where(scale < span * 1e-12, span, scale)
         ranks = []
         selected = []
         for rank, front in enumerate(fronts):

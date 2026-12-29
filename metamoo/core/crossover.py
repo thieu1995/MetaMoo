@@ -48,11 +48,9 @@ class UniformCrossover(Crossover):
             return parents[self.generator.integers(2)].copy()
 
         mask = self.generator.integers(0, 2, size=len(parents[0].solution), dtype=bool)
-        vec1 = np.where(mask, parents[0].solution, parents[1].solution)
-        vec2 = np.where(mask, parents[1].solution, parents[0].solution)
-        agent1 = Agent(solution=vec1)
-        agent2 = Agent(solution=vec2)
-        return agent1 if self.generator.random() < 0.5 else agent2
+        if self.generator.random() >= 0.5:
+            mask = ~mask
+        return Agent(solution=np.where(mask, parents[0].solution, parents[1].solution))
 
 
 class OnePointCrossover(Crossover):

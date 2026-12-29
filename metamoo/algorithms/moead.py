@@ -39,23 +39,27 @@ class MOEAD(GeneticOptimizer):
                 self.weights[:m] = np.eye(m)
         distances = cdist(self.weights, self.weights)
         self.neighbors = np.argsort(distances, axis=1, kind="stable")[:, : self.n_neighbors]
+        self._positive_weights = np.maximum(self.weights, 1e-6)
         self.ideal = self.pop.get_costs().min(axis=0)
         self.update_archive(self.pop.agents)
 
     def scalarize(self, values, indices):
         """Evaluate each candidate against its associated subproblem."""
-        return np.max(np.maximum(self.weights[indices], 1e-6) * np.abs(values - self.ideal), axis=-1)
+        return np.max(self._positive_weights[indices] * np.abs(values - self.ideal), axis=-1)
 
     def evolve(self, epoch):
         children = []
+        costs = self.pop.get_costs()
         for i in self.generator.permutation(self.pop_size):
             indices = self.neighbors[i]
             parents = [self.pop.agents[j] for j in self.generator.choice(indices, 2, replace=False)]
             child = self.offspring(parents)
             children.append(child)
-            self.ideal = np.minimum(self.ideal, child.costs)
-            current = np.array([self.pop.agents[j].costs for j in indices])
-            improve = self.scalarize(child.costs, indices) <= self.scalarize(current, indices)
-            for j in indices[improve]:
+            candidate = child.costs
+            self.ideal = np.minimum(self.ideal, candidate)
+            improve = self.scalarize(candidate, indices) <= self.scalarize(costs[indices], indices)
+            replaced = indices[improve]
+            costs[replaced] = candidate
+            for j in replaced:
                 self.pop.agents[j] = child.copy()
         self.update_archive(children)

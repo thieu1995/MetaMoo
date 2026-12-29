@@ -122,3 +122,14 @@ def test_many_directions(algorithm):
     np.testing.assert_array_equal(model.ref_points, np.eye(15))
     with pytest.raises(ValueError):
         algorithm(2, 20, ref_dirs=np.eye(3)).solve(problem)
+
+
+def test_age_nearly_singular_intercepts():
+    from metamoo.algorithms.age2 import geometry
+
+    # Near-axis points on a strongly biased front can produce a 1e-200 intercept.
+    values = np.array([[1e-200, 1e-230, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0.1]])
+    with np.errstate(over="raise", invalid="raise"):
+        _, scale, _, p = geometry(values)
+    np.testing.assert_array_equal(scale, np.ones(3))
+    assert np.isfinite(p)

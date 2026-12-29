@@ -1,7 +1,7 @@
 """Minimize total cost and maximize the weakest output in a batch."""
 import numpy as np
 
-from metamoo import FloatVar, NSGA2, Problem
+from metamoo import NSGA2, FloatVar, Problem
 
 
 def evaluate(x):
