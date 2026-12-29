@@ -1,5 +1,13 @@
 # ChangeLog
 
+## 0.2.0 — In development
+
+- Add mixed minimization and maximization via `Problem(directions=...)`. Agent objectives and plots retain natural values. Use `Agent.costs` or `Population.get_costs()` for minimization coordinates.
+- Add AGE-MOEA-II, SPEA2+, Balanced NSGA-II, Truthful NSGA-II, current crowding NSGA-II and Dynamic NSGA-II with evaluation-based growth.
+- Add NSDE, GDE3 and NSDE-R for differential evolution with crowding, pairwise competition or reference-direction survival.
+- Publish 30-seed ZDT and DTLZ comparisons against pymoo, with raw measurements, reference sets, archived fronts and scripts for pfevaluator replay. Benchmark dependencies stay outside the library.
+- Extend automated checks for geometry, tied objectives, duplicate vectors, phase boundaries, differential donors and equivalence to explicitly negated objectives.
+
 ## 0.1.0 — 2026-12-29
 
 First packaged release of MetaMoo for Python 3.8 and newer.

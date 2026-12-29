@@ -29,6 +29,8 @@ Genetic optimizers accept `crossover` and `mutator`. Defaults are `UniformCrosso
 | IMOPSO | MOPSO settings plus `leader_selector=None` for Tk, or a callable returning a nonempty selection |
 | MOGWO | Shared optimizer options |
 
+For [development algorithms](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
+
 ## Operators
 
 - Crossover classes include UniformCrossover, ArithmeticCrossover, OnePointCrossover and MultiPointsCrossover. Call `do([parent1, parent2])` to create an independent child.

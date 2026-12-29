@@ -1,5 +1,7 @@
 # User guide
 
+[Compare MetaMoo and pymoo](benchmark.md) on ZDT and DTLZ or explore the [nine algorithms in development](variants.md).
+
 ## Model a problem
 
 Pass a callable to `Problem(bounds, objectives=...)` or subclass `Problem` and override `objectives(self, x)`. It receives a flat encoded NumPy array and must return a finite vector of at least two values. MetaMoo infers its length on the first evaluation. Supply `n_objs` to declare it in advance. Reading an unknown `n_objs` before solving triggers one probe evaluation.

@@ -112,3 +112,6 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+/benchmarks/output/
+.venv-release/
+.venv-preview/

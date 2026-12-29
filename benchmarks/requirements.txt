@@ -1,0 +1,8 @@
+# Python 3.12, shared benchmark dependencies
+pymoo==0.6.2.1
+opfunu==1.2.0
+pfevaluator==1.2.0
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.1.2
+moocore==0.3.2
