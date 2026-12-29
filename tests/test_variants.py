@@ -60,3 +60,9 @@ def test_age_geometry():
     m = mm.AGEMOEA2(2, 6, seed=0)
     m.solve(mm.Problem(mm.FloatVar(), objectives=lambda x: (0, 0, 0)))
     assert len(m.best_front) == 6
+
+
+def test_current_recalculates_after_deletion():
+    front = [mm.Agent(objectives=[x, 1 - x]) for x in [0, 0.2, 0.21, 0.22, 0.7, 1]]
+    selected = mm.CurrentNSGA2(1, 4).selector.truncate(front, 4)
+    assert selected == [0, 3, 4, 5]

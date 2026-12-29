@@ -8,6 +8,7 @@ __version__ = "0.1.0"
 
 from metamoo.algorithms.age2 import AGEMOEA2
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
+from metamoo.algorithms.current_nsga2 import CurrentNSGA2
 from metamoo.algorithms.gde3 import GDE3
 from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.moead import MOEAD
