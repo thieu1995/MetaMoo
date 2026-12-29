@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 10:51 AM, 10/10/2024 -------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
 from abc import ABC, abstractmethod
@@ -144,13 +144,13 @@ class BaseVar(ABC):
 
 
 class FloatVar(BaseVar):
-    def __init__(self, lb=-10., ub=10., name="float"):
+    def __init__(self, lb=-10.0, ub=10.0, name="float"):
         super().__init__(name)
         self._set_bounds(lb, ub)
 
     def _set_bounds(self, lb, ub):
         if isinstance(lb, nb.Number) and isinstance(ub, nb.Number):
-            self.lb, self.ub = np.array((lb, ), dtype=float), np.array((ub,), dtype=float)
+            self.lb, self.ub = np.array((lb,), dtype=float), np.array((ub,), dtype=float)
             self.n_vars = 1
         elif type(lb) in self.SUPPORTED_ARRAY and type(ub) in self.SUPPORTED_ARRAY:
             if len(lb) == len(ub):
@@ -184,11 +184,14 @@ class IntegerVar(BaseVar):
     def _set_bounds(self, lb, ub):
         if isinstance(lb, nb.Number) and isinstance(ub, nb.Number):
             lb, ub = int(lb) - 0.5, int(ub) + 0.5 - self.eps
-            self.lb, self.ub = np.array((lb, ), dtype=float), np.array((ub, ), dtype=float)
+            self.lb, self.ub = np.array((lb,), dtype=float), np.array((ub,), dtype=float)
             self.n_vars = 1
         elif type(lb) in self.SUPPORTED_ARRAY and type(ub) in self.SUPPORTED_ARRAY:
             if len(lb) == len(ub):
-                self.lb, self.ub = np.array(lb, dtype=float) - 0.5, np.array(ub, dtype=float) + (0.5 - self.eps)
+                self.lb, self.ub = (
+                    np.array(lb, dtype=float) - 0.5,
+                    np.array(ub, dtype=float) + (0.5 - self.eps),
+                )
                 self.n_vars = len(lb)
             else:
                 raise ValueError(f"Invalid lb or ub. Length of lb should equal to length of ub.")
@@ -207,7 +210,7 @@ class IntegerVar(BaseVar):
         return np.clip(x, self.lb, self.ub)
 
     def generate(self):
-        return self.generator.integers(self.lb+0.5, self.ub+0.5+self.eps)
+        return self.generator.integers(self.lb + 0.5, self.ub + 0.5 + self.eps)
 
 
 class PermutationVar(BaseVar):
@@ -224,7 +227,9 @@ class PermutationVar(BaseVar):
             self.lb = np.zeros(self.n_vars)
             self.ub = (self.n_vars - self.eps) * np.ones(self.n_vars)
         else:
-            raise TypeError(f"Invalid valid_set. It should be {self.SUPPORTED_ARRAY} and contains at least 2 variables")
+            raise TypeError(
+                f"Invalid valid_set. It should be {self.SUPPORTED_ARRAY} and contains at least 2 variables"
+            )
 
     def encode(self, x):
         return np.array(self.le.transform(x), dtype=float)
@@ -234,7 +239,7 @@ class PermutationVar(BaseVar):
         return self.le.inverse_transform(x)
 
     def correct(self, x):
-        return np.argsort(x)
+        return np.argsort(np.argsort(x, kind="stable"))
 
     def generate(self):
         return self.generator.permutation(self.valid_set)
@@ -253,8 +258,16 @@ class StringVar(BaseVar):
                 self.valid_sets = (tuple(valid_sets),)
                 le = LabelEncoder().fit(valid_sets)
                 self.list_le = (le,)
-                self.lb = np.array([0, ])
-                self.ub = np.array([len(valid_sets) - self.eps, ])
+                self.lb = np.array(
+                    [
+                        0,
+                    ]
+                )
+                self.ub = np.array(
+                    [
+                        len(valid_sets) - self.eps,
+                    ]
+                )
             else:
                 self.n_vars = len(valid_sets)
                 if all(len(item) > 1 for item in valid_sets):
@@ -273,6 +286,7 @@ class StringVar(BaseVar):
             raise TypeError(f"Invalid valid_sets. It should be {self.SUPPORTED_ARRAY}.")
 
     def encode(self, x):
+        x = np.atleast_1d(x) if np.isscalar(x) else x
         return np.array([le.transform(val)[0] for (le, val) in zip(self.list_le, x)], dtype=float)
 
     def decode(self, x):
@@ -320,16 +334,29 @@ class BinaryVar(BaseVar):
 
 
 class TransferBinaryVar(BinaryVar):
+    def decode(self, x):
+        return np.asarray(x, dtype=int)
 
-    SUPPORTED_TF_FUNCS = ["vstf_01", "vstf_02", "vstf_03", "vstf_04", "sstf_01", "sstf_02", "sstf_03", "sstf_04"]
+    SUPPORTED_TF_FUNCS = [
+        "vstf_01",
+        "vstf_02",
+        "vstf_03",
+        "vstf_04",
+        "sstf_01",
+        "sstf_02",
+        "sstf_03",
+        "sstf_04",
+    ]
 
-    def __init__(self, n_vars=1, name="tf-binary", tf_func="vstf_01", lb=-8., ub=8., all_zeros=True):
+    def __init__(self, n_vars=1, name="tf-binary", tf_func="vstf_01", lb=-8.0, ub=8.0, all_zeros=True):
         super().__init__(n_vars, name)
         if tf_func in self.SUPPORTED_TF_FUNCS:
             self.tf_name = tf_func
             self.tf_func = getattr(transfer, tf_func)
         else:
-            raise ValueError(f"Invalid transfer function! The supported TF funcs are: {self.SUPPORTED_TF_FUNCS}")
+            raise ValueError(
+                f"Invalid transfer function! The supported TF funcs are: {self.SUPPORTED_TF_FUNCS}"
+            )
         self.lb = lb * np.ones(self.n_vars)
         self.ub = ub * np.ones(self.n_vars)
         self.all_zeros = all_zeros
@@ -378,16 +405,29 @@ class BoolVar(BaseVar):
 
 
 class TransferBoolVar(BoolVar):
+    def decode(self, x):
+        return np.asarray(x, dtype=bool)
 
-    SUPPORTED_TF_FUNCS = ["vstf_01", "vstf_02", "vstf_03", "vstf_04", "sstf_01", "sstf_02", "sstf_03", "sstf_04"]
+    SUPPORTED_TF_FUNCS = [
+        "vstf_01",
+        "vstf_02",
+        "vstf_03",
+        "vstf_04",
+        "sstf_01",
+        "sstf_02",
+        "sstf_03",
+        "sstf_04",
+    ]
 
-    def __init__(self, n_vars=1, name="boolean", tf_func="vstf_01", lb=-8., ub=8.):
+    def __init__(self, n_vars=1, name="boolean", tf_func="vstf_01", lb=-8.0, ub=8.0):
         super().__init__(n_vars, name)
         if tf_func in self.SUPPORTED_TF_FUNCS:
             self.tf_name = tf_func
             self.tf_func = getattr(transfer, tf_func)
         else:
-            raise ValueError(f"Invalid transfer function! The supported TF funcs are: {self.SUPPORTED_TF_FUNCS}")
+            raise ValueError(
+                f"Invalid transfer function! The supported TF funcs are: {self.SUPPORTED_TF_FUNCS}"
+            )
         self.lb = lb * np.ones(self.n_vars)
         self.ub = ub * np.ones(self.n_vars)
 

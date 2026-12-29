@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 9:08 AM, 16/10/2024 --------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+from abc import ABC, abstractmethod
 from typing import List
 import time
 import numpy as np
@@ -13,11 +14,19 @@ from metamoo.utils.distance import calculate_crowding_distance
 from metamoo.utils import pareto
 
 
-class Optimizer:
-    def __init__(self, seed=None, repairer=None, *args, **kwargs):
+class Optimizer(ABC):
+    """Template for population-based multi-objective minimization."""
+
+    min_population = 2
+
+    def __init__(self, seed=None, repairer=None, *, verbose=False, save_history=False):
         self.seed = seed
         self.generator = np.random.default_rng(self.seed)
         self.repairer = repairer
+        self._default_repair = repairer is None
+        self.verbose = verbose
+        self.save_history = save_history
+        self.history = []
         self.epoch, self.pop_size = None, None
         self.problem, self.pop = None, None
         self.fronts_indexes, self.fronts_sorted, self.archive = None, None, None
@@ -29,7 +38,8 @@ class Optimizer:
 
     def initialization(self):
         self.pop = self.problem.generate_population(self.pop_size)
-        if self.repairer is None:
+        self.nfe_counter += len(self.pop.agents)
+        if self._default_repair:
             self.repairer = BoundRepair(lb=self.problem.lb, ub=self.problem.ub)
 
     def post_initialization_hook(self):
@@ -48,6 +58,7 @@ class Optimizer:
         """Custom callback function for additional behavior within each epoch."""
         pass
 
+    @abstractmethod
     def evolve(self, epoch):
         """Abstract method to be implemented by subclasses for evolving the population."""
         pass
@@ -60,48 +71,77 @@ class Optimizer:
             bf = "Best front: \n\t" + "\n\t".join([agent.to_str() for agent in fronts[0]])
         else:
             bf = ""
-        print(f"Epoch: {epoch}, Best front size: {len(fronts[0])}, "
-              f"Time: {time_epoch:.4f} seconds, Diversity: {diversity}, {bf}")
+        print(
+            f"Epoch: {epoch}, Best front size: {len(fronts[0])}, "
+            f"Time: {time_epoch:.4f} seconds, Diversity: {diversity}, {bf}"
+        )
 
     def finalize(self):
         """Finalize and process results at the end of the optimization process."""
         pass
 
-    def solve(self, problem):
+    def _reset_random_state(self, seed):
+        root = np.random.SeedSequence(seed)
+        optimizer, problem, *streams = root.spawn(6)
+        self.generator = np.random.default_rng(optimizer)
+        self.problem.set_seed(int(problem.generate_state(1, dtype=np.uint64)[0]))
+        for name, stream in zip(("crossover", "mutator", "selector", "repairer"), streams):
+            operator = getattr(self, name, None)
+            if hasattr(operator, "generator"):
+                explicit = getattr(operator, "seed", None)
+                operator.generator = np.random.default_rng(stream if explicit is None else explicit)
+
+    def solve(self, problem, seed=None):
+        """Run from scratch and return fronts of agents ordered by Pareto rank."""
+        for name, minimum in (("epoch", 1), ("pop_size", self.min_population)):
+            value = getattr(self, name)
+            if not isinstance(value, (int, np.integer)) or value < minimum:
+                raise ValueError(f"{name} must be an integer >= {minimum}")
         self.problem = problem
-
-        # Pre-initialization hook
+        self.history = []
+        self.archive = self.fronts_indexes = self.fronts_sorted = None
+        self.nfe_counter = self.nfe_per_epoch = 0
+        if seed is None:
+            seed = self.seed
+        # Preserve a problem's own seed as a fallback between solves.
+        problem_seed = problem.seed
+        self._reset_random_state(problem_seed if seed is None else seed)
+        problem.seed = problem_seed
         self.pre_initialization_hook()
-
         self.initialization()
-
-        # Post-initialization hook
         self.post_initialization_hook()
-
-        for epoch in range(1, self.epoch+1):
-            time_epoch = time.perf_counter()
-
-            # Before evolve step
+        for epoch in range(1, self.epoch + 1):
+            start = time.perf_counter()
+            previous = self.nfe_counter
             self.pre_evolve_hook(epoch)
-
             self.evolve(epoch)
-
-            # After evolve step
             self.post_evolve_hook(epoch)
-
-            # Update fronts
+            self.nfe_per_epoch = self.nfe_counter - previous
             self.fronts_indexes, self.fronts_sorted = self.non_dominated_sorting(self.pop.agents)
-
-            # Custom callback within the loop
+            if self.save_history or problem.save_history:
+                self.history.append(np.array([a.objectives for a in self.best_front]))
             self.on_iteration_end(epoch)
-
-            time_epoch = time.perf_counter() - time_epoch
-            self.printer(epoch, self.fronts_sorted, time_epoch)
-
-        # Finalize after all epochs
+            if self.verbose:
+                self.printer(epoch, self.fronts_sorted, time.perf_counter() - start, print_best_front=False)
         self.finalize()
-
         return self.fronts_sorted
+
+    @property
+    def best_front(self):
+        """Use the external archive when maintained by the optimizer."""
+        return self.archive if self.archive is not None else self.fronts_sorted[0]
+
+    def update_archive(self, candidates):
+        """Keep unique non-dominated objective vectors within the population budget."""
+        pool = (self.archive or []) + list(candidates)
+        unique = {tuple(a.objectives): a for a in pool}
+        front = self.find_extreme_points(list(unique.values()))
+        if len(front) > self.pop_size:
+            front = self.sort_pop_by_crowding_distance(front)[: self.pop_size]
+        self.archive = front
+
+    def make_agent(self, solution):
+        return self.evaluate_agent(self.repair_agent(Agent(solution=solution)))
 
     @staticmethod
     def non_dominated_sorting(agents: List[Agent]):
@@ -138,7 +178,7 @@ class Optimizer:
     @staticmethod
     def select_leader(pop):
         """Select a leader (global best) from the archive based on crowding distance."""
-        if len(pop) == 0:   # Raise ValueError if archive is empty
+        if len(pop) == 0:  # Raise ValueError if archive is empty
             raise ValueError(f"Can not calculate leader for an empty population.")
         distances = calculate_crowding_distance(pop)
         leader_index = np.argmax(distances)
@@ -147,7 +187,7 @@ class Optimizer:
     @staticmethod
     def sort_pop_by_crowding_distance(pop):
         """Sort the population based on crowding distance."""
-        if len(pop) == 0:   # Raise ValueError if archive is empty
+        if len(pop) == 0:  # Raise ValueError if archive is empty
             raise ValueError(f"Can not calculate leader for an empty population.")
         distances = calculate_crowding_distance(pop)
         sorted_index = np.argsort(distances)[::-1]

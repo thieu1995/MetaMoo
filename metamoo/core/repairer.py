@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # Created by "Thieu" at 2:41 PM, 16/10/2024 --------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
 from abc import ABC, abstractmethod
@@ -10,7 +10,6 @@ from metamoo.core.prototype import Agent
 
 
 class Repairer(ABC):
-
     @abstractmethod
     def do(self, agent: Agent) -> Agent:
         pass
@@ -18,8 +17,8 @@ class Repairer(ABC):
 
 class BoundRepair(Repairer):
     def __init__(self, lb=None, ub=None):
-        self.lb = lb
-        self.ub = ub
+        self.lb = np.asarray(lb)
+        self.ub = np.asarray(ub)
 
     def do(self, agent: Agent) -> Agent:
         sol = np.clip(agent.solution, self.lb, self.ub)
@@ -29,14 +28,17 @@ class BoundRepair(Repairer):
 
 class UniformRandomRepair(Repairer):
     def __init__(self, lb=None, ub=None, seed=None):
-        self.lb = lb
-        self.ub = ub
+        self.lb = np.asarray(lb)
+        self.ub = np.asarray(ub)
+        self.seed = seed
         self.generator = np.random.default_rng(seed)
 
     def do(self, agent: Agent) -> Agent:
         sol = agent.solution
         mask = (sol < self.lb) | (sol > self.ub)
-        sol[mask] = self.generator.uniform(self.lb[mask], self.ub[mask])
+        sol[mask] = self.generator.uniform(
+            np.broadcast_to(self.lb, sol.shape)[mask], np.broadcast_to(self.ub, sol.shape)[mask]
+        )
         agent.solution = sol
         return agent
 
@@ -49,14 +51,17 @@ class GaussianRandomRepair(Repairer):
             self.loc = np.zeros(len(lb))
         if scale is None:
             self.scale = np.ones(len(lb))
-        self.lb = lb
-        self.ub = ub
+        self.lb = np.asarray(lb)
+        self.ub = np.asarray(ub)
+        self.seed = seed
         self.generator = np.random.default_rng(seed)
 
     def do(self, agent: Agent) -> Agent:
         sol = agent.solution
         mask = (sol < self.lb) | (sol > self.ub)
-        sol[mask] = self.generator.normal(self.loc[mask], self.ub[mask])
+        sol[mask] = self.generator.normal(
+            np.broadcast_to(self.loc, sol.shape)[mask], np.broadcast_to(self.scale, sol.shape)[mask]
+        )
         sol = np.clip(sol, self.lb, self.ub)
         agent.solution = sol
         return agent
@@ -64,51 +69,12 @@ class GaussianRandomRepair(Repairer):
 
 class CircularRepair(Repairer):
     def __init__(self, lb=None, ub=None):
-        self.lb = lb
-        self.ub = ub
+        self.lb = np.asarray(lb)
+        self.ub = np.asarray(ub)
 
     def do(self, agent: Agent) -> Agent:
         range_size = self.ub - self.lb
-        repaired_solution = self.lb + (agent.solution - self.lb) % range_size
-        agent.solution = repaired_solution
+        wrapped = self.lb + (agent.solution - self.lb) % np.where(range_size, range_size, 1)
+        outside = (agent.solution < self.lb) | (agent.solution > self.ub)
+        agent.solution = np.where(range_size == 0, self.lb, np.where(outside, wrapped, agent.solution))
         return agent
-
-
-# class ReverseRepair(Repairer):
-#     def __init__(self, lb=None, ub=None):
-#         self.lb = lb
-#         self.ub = ub
-#
-#     def repair(self, offspring):
-#         for i in range(len(offspring)):
-#             for j in range(len(offspring[i])):
-#                 if offspring[i][j] > self.ub[j]:
-#                     offspring[i][j] = self.ub[j]
-#                 if offspring[i][j] < self.lb[j]:
-#                     offspring[i][j] = self.lb[j]
-#                 return offspring
-#
-#
-# class RoundRepair(Repairer):
-#
-#     def __init__(self, step=1.0):
-#         self.step = step
-#
-#     def repair(self, offspring):
-#         return np.round(offspring / self.step) * self.step
-#
-#
-# class EvenOddRepair(Repairer):
-#
-#     def __init__(self, even=True):
-#         self.even = even
-#
-#     def repair(self, offspring):
-#         for i in range(len(offspring)):
-#             for j in range(len(offspring[i])):
-#                 if self.even and offspring[i][j] % 2 != 0:
-#                     offspring[i][j] += 1
-#                 elif not self.even and offspring[i][j] % 2 == 0:
-#                     offspring[i][j] += 1
-#         return offspring
-

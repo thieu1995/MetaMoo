@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# Created by "Thieu" at 16:29, 11/03/2025 ----------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+# Created by "Thieu" at 16:29, 11/03/2025 ----------%
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
 import numpy as np
@@ -66,8 +66,9 @@ def select_leaders_by_human_interaction(swarm):
     y_labels = df_vars["Index"].astype(str).to_list()
 
     # **Tạo Figure cho heatmaps**
-    fig, (ax_selected, ax_vars, ax_objs) = plt.subplots(1, 3, figsize=(15, 6),
-                                                        gridspec_kw={'width_ratios': [1, 7, 2]})
+    fig, (ax_selected, ax_vars, ax_objs) = plt.subplots(
+        1, 3, figsize=(15, 6), gridspec_kw={"width_ratios": [1, 7, 2]}
+    )
 
     # **Tạo Tkinter main window**
     root = tk.Tk()
@@ -109,7 +110,7 @@ def select_leaders_by_human_interaction(swarm):
 
     # Function để cập nhật heatmaps khi chọn solutions
     def update_heatmap():
-        """ Refresh heatmaps khi có sự thay đổi lựa chọn mà không làm mất colorbar """
+        """Refresh heatmaps khi có sự thay đổi lựa chọn mà không làm mất colorbar"""
         global colorbar_vars, colorbar_objs
         ax_vars.clear()
         ax_objs.clear()
@@ -138,7 +139,9 @@ def select_leaders_by_human_interaction(swarm):
         colorbar_objs.ax.set_position([0.95, 0.1, 0.02, 0.8])  # Cố định vị trí
 
         # **Vẽ cột Selected**
-        ax_selected.matshow(df_vars.iloc[:, [0]].to_numpy(), cmap=ListedColormap(["white", "yellow"]), aspect="auto")
+        ax_selected.matshow(
+            df_vars.iloc[:, [0]].to_numpy(), cmap=ListedColormap(["white", "yellow"]), aspect="auto"
+        )
 
         # **Cập nhật trục Oy với thứ tự index mới**
         ax_selected.set_yticks(range(len(df_vars)))

@@ -1,24 +1,28 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 02:01, 15/12/2024 ----------%
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
-# --------------------------------------------------%
+"""Simplex directions and perpendicular-distance association."""
+
+from itertools import combinations
 
 import numpy as np
 
 
-# Generate reference points
 def generate_reference_points(n_objs, n_divisions):
-    ref_points = []
-    for point in np.ndindex(*(n_divisions + 1 for _ in range(n_objs))):
-        if sum(point) <= n_divisions:
-            ref_points.append(np.array(point) / n_divisions)
-    return np.array(ref_points)
+    """Enumerate weak compositions of the division count by stars and bars."""
+    if n_objs < 2 or n_divisions < 1:
+        raise ValueError("Need at least two objectives and one division")
+    end = n_divisions + n_objs - 1
+    return (
+        np.array([np.diff((-1,) + cuts + (end,)) - 1 for cuts in combinations(range(end), n_objs - 1)])
+        / n_divisions
+    )
 
 
-# Associate solutions to reference points
 def associate_with_reference_points(pop_objs, ref_points):
-    normalized_objs = pop_objs / np.linalg.norm(pop_objs, axis=1, keepdims=True)
-    distances = np.linalg.norm(normalized_objs[:, np.newaxis, :] - ref_points[np.newaxis, :, :], axis=2)
-    closest_points = np.argmin(distances, axis=1)
-    return closest_points, distances[np.arange(len(distances)), closest_points]
+    """Associate translated, scaled objectives with their nearest reference lines."""
+    sizes = np.linalg.norm(ref_points, axis=1)
+    if np.any(sizes == 0):
+        raise ValueError("Reference directions must be nonzero")
+    directions = ref_points / sizes[:, None]
+    projections = pop_objs @ directions.T
+    closest = np.argmax(np.abs(projections), axis=1)
+    residual = pop_objs - projections[np.arange(len(closest)), closest, None] * directions[closest]
+    return closest, np.linalg.norm(residual, axis=1)

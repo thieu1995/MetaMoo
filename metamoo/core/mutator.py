@@ -1,16 +1,15 @@
 #!/usr/bin/env python
-# Created by "Thieu" at 11:01 AM, 16/10/2024 -------%                                                                               
-#       Email: nguyenthieu2102@gmail.com            %                                                    
-#       Github: https://github.com/thieu1995        %                         
+# Created by "Thieu" at 11:01 AM, 16/10/2024 -------%
+#       Email: nguyenthieu2102@gmail.com            %
+#       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
 from abc import ABC, abstractmethod
 import numpy as np
-from metamoo import Agent
+from metamoo.core.prototype import Agent
 
 
 class Mutator(ABC):
-
     def __init__(self, kind="single", mutation_rate=0.05, seed=None, **kwargs):
         self.kind = kind
         self.mutation_rate = mutation_rate
@@ -27,16 +26,21 @@ class SwapMutator(Mutator):
         super().__init__(kind, mutation_rate, seed, **kwargs)
 
     def do(self, agent: Agent) -> Agent:
+        if len(agent.solution) < 2:
+            return agent
         if self.kind == "single":
             if self.generator.random() < self.mutation_rate:
                 j1, j2 = self.generator.choice(range(0, len(agent.solution)), 2, replace=False)
                 agent.solution[j1], agent.solution[j2] = agent.solution[j2], agent.solution[j1]
             return agent
-        else:   # multi-point
+        else:  # multi-point
             for idx in range(len(agent.solution)):
                 if self.generator.random() < self.mutation_rate:
                     idx_swap = self.generator.choice(list(set(range(0, len(agent.solution))) - {idx}))
-                    agent.solution[idx], agent.solution[idx_swap] = agent.solution[idx_swap], agent.solution[idx]
+                    agent.solution[idx], agent.solution[idx_swap] = (
+                        agent.solution[idx_swap],
+                        agent.solution[idx],
+                    )
             return agent
 
 
@@ -52,7 +56,7 @@ class UniformFlipMutator(Mutator):
                 idx = self.generator.integers(0, len(agent.solution))
                 agent.solution[idx] = self.generator.uniform(self.lb[idx], self.ub[idx])
             return agent
-        else:   # multi-point
+        else:  # multi-point
             mutation_child = self.generator.uniform(self.lb, self.ub)
             flag_child = self.generator.uniform(0, 1, len(agent.solution)) < self.mutation_rate
             vec = np.where(flag_child, mutation_child, agent.solution)
@@ -67,15 +71,15 @@ class GaussianFlipMutator(Mutator):
         self.scale = 1 if scale is None else scale
 
     def do(self, agent: Agent) -> Agent:
-        self.loc = self.loc * np.ones(len(agent.solution))
-        self.scale = self.scale * np.ones(len(agent.solution))
+        loc = np.broadcast_to(self.loc, agent.solution.shape)
+        scale = np.broadcast_to(self.scale, agent.solution.shape)
         if self.kind == "single":
             if self.generator.random() < self.mutation_rate:
                 idx = self.generator.integers(0, len(agent.solution))
-                agent.solution[idx] = self.generator.normal(self.loc[idx], self.scale[idx])
+                agent.solution[idx] = self.generator.normal(loc[idx], scale[idx])
             return agent
-        else:   # multi-point
-            mutation_child = self.generator.normal(self.loc, self.scale)
+        else:  # multi-point
+            mutation_child = self.generator.normal(loc, scale)
             flag_child = self.generator.uniform(0, 1, len(agent.solution)) < self.mutation_rate
             vec = np.where(flag_child, mutation_child, agent.solution)
             agent.solution = vec
@@ -88,7 +92,7 @@ class InversionMutator(Mutator):
 
     def do(self, agent: Agent) -> Agent:
         if self.generator.random() < self.mutation_rate:
-            cut1, cut2 = self.generator.choice(range(0, len(agent.solution)), 2, replace=False)
+            cut1, cut2 = sorted(self.generator.choice(len(agent.solution) + 1, 2, replace=False))
             temp = agent.solution[cut1:cut2]
             agent.solution[cut1:cut2] = temp[::-1]
         return agent
@@ -100,7 +104,7 @@ class ScrambleMutator(Mutator):
 
     def do(self, agent: Agent) -> Agent:
         if self.generator.random() < self.mutation_rate:
-            cut1, cut2 = self.generator.choice(range(0, len(agent.solution)), 2, replace=False)
+            cut1, cut2 = sorted(self.generator.choice(len(agent.solution) + 1, 2, replace=False))
             temp = agent.solution[cut1:cut2]
             self.generator.shuffle(temp)
             agent.solution[cut1:cut2] = temp
