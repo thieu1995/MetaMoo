@@ -69,3 +69,18 @@ def get_zdt2_problem():
         objectives=objectives, bounds=FloatVar(lb=(0.0,) * 30, ub=(1.0,) * 30), tpf=tpf(n_points=100)
     )
     return problem
+
+
+def get_dtlz2_problem(n_objs=3, k=10):
+    """DTLZ2 with n_objs + k - 1 variables and a unit-sphere Pareto front."""
+    if n_objs < 2 or k < 1:
+        raise ValueError("DTLZ2 requires n_objs >= 2 and k >= 1")
+
+    def objectives(x):
+        angles = x[: n_objs - 1] * (np.pi / 2)
+        radius = 1 + np.sum((x[n_objs - 1 :] - 0.5) ** 2)
+        products = np.cumprod(np.r_[1, np.cos(angles)])
+        return radius * products[::-1] * np.r_[1, np.sin(angles[::-1])]
+
+    n = n_objs + k - 1
+    return Problem(FloatVar(np.zeros(n), np.ones(n)), objectives=objectives, n_objs=n_objs, name="DTLZ2")

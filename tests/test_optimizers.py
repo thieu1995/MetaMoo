@@ -8,7 +8,7 @@ def interactive(**kwargs):
     return mm.IMOPSO(leader_selector=lambda agents: agents[:2], **kwargs)
 
 
-ALGORITHMS = [mm.SPEA2, mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
+ALGORITHMS = [mm.MOEAD, mm.SPEA2, mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS)
@@ -73,3 +73,17 @@ def test_spea2_strength_and_truncation():
     scores, distances = mm.SPEA2.fitness(np.array([[0, 3], [1, 2], [1, 2], [3, 0]]))
     keep = mm.SPEA2.survivors(scores, distances, 3)
     assert 0 in keep and 3 in keep and len(set(keep) & {1, 2}) == 1
+
+
+def test_moead_dtlz2():
+    from metamoo.core.benchmark import get_dtlz2_problem
+
+    p = get_dtlz2_problem(5)
+    assert np.linalg.norm(p.objectives(np.full(14, 0.5))) == pytest.approx(1)
+    model = mm.MOEAD(5, 20, n_neighbors=4, seed=7)
+    model.solve(p)
+    np.testing.assert_allclose(model.weights.sum(axis=1), 1)
+    np.testing.assert_array_equal(model.neighbors[:, 0], np.arange(20))
+    assert np.all(model.ideal <= model.pop.get_objectives())
+    with pytest.raises(ValueError):
+        mm.MOEAD(5, 20, n_neighbors=21)

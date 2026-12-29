@@ -29,3 +29,4 @@ from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.spea2 import SPEA2
+from metamoo.algorithms.moead import MOEAD

@@ -1,0 +1,58 @@
+"""Multiobjective evolutionary algorithm based on decomposition (Zhang and Li, 2007)."""
+
+import numpy as np
+from scipy.spatial.distance import cdist
+
+from metamoo.algorithms.nsga1 import GeneticOptimizer
+
+
+class MOEAD(GeneticOptimizer):
+    """Weighted Tchebycheff decomposition with local mating and replacement."""
+
+    def __init__(
+        self,
+        epoch,
+        pop_size,
+        crossover=None,
+        mutator=None,
+        n_neighbors=None,
+        seed=None,
+        repairer=None,
+        **kwargs,
+    ):
+        super().__init__(epoch, pop_size, crossover, mutator, seed, repairer, **kwargs)
+        self.n_neighbors = min(10, pop_size) if n_neighbors is None else n_neighbors
+        if not isinstance(self.n_neighbors, int) or not 2 <= self.n_neighbors <= pop_size:
+            raise ValueError("n_neighbors must be between 2 and pop_size")
+
+    def post_initialization_hook(self):
+        m = self.problem.n_objs
+        if m == 2:
+            x = np.linspace(0, 1, self.pop_size)
+            self.weights = np.column_stack([x, 1 - x])
+        else:
+            self.weights = self.generator.dirichlet(np.ones(m), self.pop_size)
+            if self.pop_size >= m:
+                self.weights[:m] = np.eye(m)
+        distances = cdist(self.weights, self.weights)
+        self.neighbors = np.argsort(distances, axis=1, kind="stable")[:, : self.n_neighbors]
+        self.ideal = self.pop.get_objectives().min(axis=0)
+        self.update_archive(self.pop.agents)
+
+    def scalarize(self, values, indices):
+        """Evaluate each candidate against its associated subproblem."""
+        return np.max(np.maximum(self.weights[indices], 1e-6) * np.abs(values - self.ideal), axis=-1)
+
+    def evolve(self, epoch):
+        children = []
+        for i in self.generator.permutation(self.pop_size):
+            indices = self.neighbors[i]
+            parents = [self.pop.agents[j] for j in self.generator.choice(indices, 2, replace=False)]
+            child = self.offspring(parents)
+            children.append(child)
+            self.ideal = np.minimum(self.ideal, child.objectives)
+            current = np.array([self.pop.agents[j].objectives for j in indices])
+            improve = self.scalarize(child.objectives, indices) <= self.scalarize(current, indices)
+            for j in indices[improve]:
+                self.pop.agents[j] = child.copy()
+        self.update_archive(children)
