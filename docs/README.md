@@ -73,7 +73,7 @@ Plots accept matrices, populations or lists of agents. Use one-based objective i
 | Inspect distributions | HistogramPlot |
 | Plot a function or triangulated front | SurfacePlot, TradeOffPlot |
 
-For decision support, see [nine ranking examples](../examples/utils/exam_mcdm.py). Each method returns `((index, row), details)`. Criteria are costs by default. Restore the original reward sign before marking a criterion as a benefit.
+For decision support, see [nine ranking examples](https://github.com/thieu1995/MetaMoo/blob/main/examples/utils/exam_mcdm.py). Each method returns `((index, row), details)`. Criteria are costs by default. Restore the original reward sign before marking a criterion as a benefit.
 
 ## Algorithm conventions and references
 
@@ -81,4 +81,4 @@ The NSGA family uses uniform parent sampling. NSGA1 is an elitist rank variant. 
 
 - [Zitzler, Laumanns and Thiele, SPEA2 (2001)](https://www.research-collection.ethz.ch/entities/publication/f42ec779-578b-4233-82d6-4034fa9a44f4)
 - [Zhang and Li, MOEA/D (2007)](https://doi.org/10.1109/TEVC.2007.892759)
-- [Examples](../examples) · [Development](development.md) · [ChangeLog](../ChangeLog.md)
+- [Examples](https://github.com/thieu1995/MetaMoo/tree/main/examples) · [Development](development.md) · [ChangeLog](https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md)

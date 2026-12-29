@@ -1,0 +1,11 @@
+site_name: MetaMoo
+site_description: Multi-objective and many-objective optimization in Python
+repo_url: https://github.com/thieu1995/MetaMoo
+edit_uri: edit/main/docs/
+theme:
+  name: readthedocs
+  highlightjs: true
+nav:
+  - User guide: README.md
+  - API reference: api.md
+  - Development: development.md

@@ -29,3 +29,5 @@ jobs:
         run: |
           python -m pip install ruff
           ruff check metamoo examples tests
+          python -m pip install -r docs/requirements.txt
+          mkdocs build --strict

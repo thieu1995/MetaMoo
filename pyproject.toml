@@ -33,7 +33,7 @@ Changelog = "https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md"
 path = "metamoo/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["/metamoo", "/tests", "/examples", "/docs", "/requirements.txt", "/ChangeLog.md", "/CODE_OF_CONDUCT.md"]
+include = ["/mkdocs.yml", "/metamoo", "/tests", "/examples", "/docs", "/requirements.txt", "/ChangeLog.md", "/CODE_OF_CONDUCT.md"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["metamoo"]

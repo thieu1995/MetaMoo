@@ -18,4 +18,8 @@ Subclass `Optimizer`, set `epoch` and `pop_size`, and implement `evolve(epoch)`.
 
 ## Release
 
-Update the version in `metamoo/__init__.py` and the ChangeLog. Verify the CI matrix and inspect both distributions. A matching `vX.Y.Z` tag runs [release.yml](../.github/workflows/release.yml). The build feeds separate GitHub and PyPI jobs. PyPI uses [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) for the workflow in the `pypi` environment. If authorization is configured after the first attempt, rerun only the failed job for the original tag.
+Update the version in `metamoo/__init__.py` and the ChangeLog. Verify the CI matrix and inspect both distributions. A matching `vX.Y.Z` tag runs [release.yml](https://github.com/thieu1995/MetaMoo/blob/main/.github/workflows/release.yml). The build feeds separate GitHub and PyPI jobs. PyPI uses [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) for the workflow in the `pypi` environment. If authorization is configured after the first attempt, rerun only the failed job for the original tag.
+
+## Documentation
+
+Use Python 3.12 for the documentation tools. Run `python -m pip install -r docs/requirements.txt` followed by `mkdocs build --strict` or `mkdocs serve`. The CI and Read the Docs builds share the same configuration.
