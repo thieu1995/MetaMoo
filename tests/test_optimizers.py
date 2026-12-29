@@ -100,3 +100,23 @@ def test_seed_override_and_reuse_on_different_problem():
     other = mm.NSGA2(3, 8, seed=17)
     other.solve(get_zdt1_problem())
     np.testing.assert_array_equal(other.pop.get_solutions(), solutions)
+
+
+@pytest.mark.parametrize("algorithm", ALGORITHMS)
+def test_mixed_directions_match_negation(algorithm):
+    mixed = mm.Problem(mm.FloatVar(), directions=("min", "max"), objectives=lambda x: (x[0] ** 2, x[0]))
+    manual = mm.Problem(mm.FloatVar(), objectives=lambda x: (x[0] ** 2, -x[0]))
+    left, right = [algorithm(epoch=3, pop_size=12, seed=17, save_history=True) for _ in range(2)]
+    left.solve(mixed)
+    right.solve(manual)
+    np.testing.assert_array_equal(left.pop.get_solutions(), right.pop.get_solutions())
+    np.testing.assert_array_equal(left.pop.get_costs(), right.pop.get_objectives())
+    np.testing.assert_array_equal(left.history[-1] * [1, -1], right.history[-1])
+    for a in left.best_front:
+        np.testing.assert_array_equal(a.objectives, mixed.objectives(a.solution))
+
+
+@pytest.mark.parametrize("directions", [("min",), ("min", "bad"), ("min", "min", "max")])
+def test_invalid_directions(directions):
+    with pytest.raises(ValueError):
+        mm.Problem(mm.FloatVar(), directions=directions, n_objs=2)

@@ -10,11 +10,19 @@ import numpy as np
 
 
 class Agent:
-    def __init__(self, solution=None, objectives=None, violations=None, feasible=None):
+    def __init__(self, solution=None, objectives=None, violations=None, feasible=None, objective_signs=None):
+        self.objective_signs = objective_signs
         self.solution = solution  # The solution (variables) representing the Agent
         self.objectives = objectives  # Objective values after evaluation
         self.violations = violations  # Amount of violation for each constraint
         self.feasible = feasible  # Feasibility status (True/False)
+
+    @property
+    def costs(self):
+        """Minimization coordinates for selection. Public objectives retain their natural units."""
+        if self.objective_signs is None:
+            return self.objectives
+        return self.objectives * self.objective_signs
 
     def __repr__(self):
         return (
@@ -32,6 +40,7 @@ class Agent:
             objectives=None if self.objectives is None else self.objectives.copy(),
             violations=None if self.violations is None else self.violations.copy(),
             feasible=self.feasible,
+            objective_signs=self.objective_signs,
         )
 
 
@@ -56,6 +65,9 @@ class Population:
 
     def get_solutions(self):
         return np.array([agent.solution for agent in self.agents])
+
+    def get_costs(self):
+        return np.array([a.costs for a in self.agents])
 
     def get_objectives(self):
         return np.array([agent.objectives for agent in self.agents])

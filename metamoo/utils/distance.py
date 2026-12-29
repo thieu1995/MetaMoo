@@ -8,7 +8,7 @@ def calculate_crowding_distance(list_agents):
     if len(list_agents) == 0:
         return np.empty(0)
     if isinstance(list_agents[0], Agent):
-        list_agents = [a.objectives for a in list_agents]
+        list_agents = [a.costs for a in list_agents]
     values = np.asarray(list_agents, dtype=float)
     if values.ndim != 2:
         raise ValueError("Expected a matrix of objectives")

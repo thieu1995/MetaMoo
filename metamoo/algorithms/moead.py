@@ -36,7 +36,7 @@ class MOEAD(GeneticOptimizer):
                 self.weights[:m] = np.eye(m)
         distances = cdist(self.weights, self.weights)
         self.neighbors = np.argsort(distances, axis=1, kind="stable")[:, : self.n_neighbors]
-        self.ideal = self.pop.get_objectives().min(axis=0)
+        self.ideal = self.pop.get_costs().min(axis=0)
         self.update_archive(self.pop.agents)
 
     def scalarize(self, values, indices):
@@ -50,9 +50,9 @@ class MOEAD(GeneticOptimizer):
             parents = [self.pop.agents[j] for j in self.generator.choice(indices, 2, replace=False)]
             child = self.offspring(parents)
             children.append(child)
-            self.ideal = np.minimum(self.ideal, child.objectives)
-            current = np.array([self.pop.agents[j].objectives for j in indices])
-            improve = self.scalarize(child.objectives, indices) <= self.scalarize(current, indices)
+            self.ideal = np.minimum(self.ideal, child.costs)
+            current = np.array([self.pop.agents[j].costs for j in indices])
+            improve = self.scalarize(child.costs, indices) <= self.scalarize(current, indices)
             for j in indices[improve]:
                 self.pop.agents[j] = child.copy()
         self.update_archive(children)

@@ -26,7 +26,7 @@ class Problem:
     SUPPORTED_VARS = (IntegerVar, FloatVar, PermutationVar, StringVar, BinaryVar, BoolVar, MixedSetVar)
     SUPPORTED_ARRAYS = (list, tuple, np.ndarray)
 
-    def __init__(self, bounds: Union[List, Tuple, np.ndarray, BaseVar], **kwargs):
+    def __init__(self, bounds: Union[List, Tuple, np.ndarray, BaseVar], *, directions=None, **kwargs):
         self._bounds, self.lb, self.ub = None, None, None
         self.seed = None
         self.name = "P"
@@ -34,6 +34,18 @@ class Problem:
         self.n_dims, self.save_history = None, False
         self.tpf = None  # True pareto front
         self.__set_keyword_arguments(kwargs)
+        self.directions = None
+        self._signs = None
+        if directions is not None:
+            directions = tuple(directions)
+            if any(d not in ("min", "max") for d in directions):
+                raise ValueError("Use 'min' or 'max' for each objective")
+            if self._n_objs is not None and self.n_objs != len(directions):
+                raise ValueError("directions must match n_objs")
+            self.n_objs = len(directions)
+            self.directions = directions
+            self._signs = np.array([1 if d == "min" else -1 for d in directions])
+            self._signs.setflags(write=False)
         self.set_bounds(bounds)
 
     @property
@@ -222,6 +234,7 @@ class Problem:
         elif values.size != self.n_objs:
             raise ValueError("Inconsistent number of objectives")
         agent.objectives = values
+        agent.objective_signs = self._signs
         return agent
 
     def get_true_pareto_front(self):

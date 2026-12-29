@@ -33,7 +33,7 @@ for agent in fronts[0][:3]:
 model.plot_pareto_front(save_file_path="front.png")
 ```
 
-All objectives are minimized. Negate a quantity to maximize it. Each row of the first front is a trade-off in the final population. Use `model.best_front` for the external archive when the algorithm maintains one.
+By default all objectives are minimized. The [development branch](https://github.com/thieu1995/MetaMoo/blob/main/docs/directions.md) also supports mixed directions. Negate a quantity to maximize it. Each row of the first front is a trade-off in the final population. Use `model.best_front` for the external archive when the algorithm maintains one.
 
 ## 🧭 Algorithms
 

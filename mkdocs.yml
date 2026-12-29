@@ -7,5 +7,6 @@ theme:
   highlightjs: true
 nav:
   - User guide: README.md
+  - Mixed objectives: directions.md
   - API reference: api.md
   - Development: development.md

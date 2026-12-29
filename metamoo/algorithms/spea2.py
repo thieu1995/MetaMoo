@@ -35,7 +35,7 @@ class SPEA2(GeneticOptimizer):
         return keep
 
     def post_initialization_hook(self):
-        self.scores, _ = self.fitness(self.pop.get_objectives())
+        self.scores, _ = self.fitness(self.pop.get_costs())
 
     def tournament(self):
         a, b = self.generator.choice(self.pop_size, 2, replace=False)
@@ -44,7 +44,7 @@ class SPEA2(GeneticOptimizer):
     def evolve(self, epoch):
         children = [self.offspring([self.tournament(), self.tournament()]) for _ in range(self.pop_size)]
         pool = Population(self.pop.agents + children)
-        scores, distances = self.fitness(pool.get_objectives())
+        scores, distances = self.fitness(pool.get_costs())
         keep = self.survivors(scores, distances, self.pop_size)
         self.pop = Population([pool.agents[i] for i in keep])
         self.scores = scores[keep]

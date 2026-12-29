@@ -17,8 +17,8 @@ def dominates(agent1: Agent, agent2: Agent):
 
     obj1 and obj2 are arrays (or lists) of objective values.
     """
-    obj1 = np.array(agent1.objectives)
-    obj2 = np.array(agent2.objectives)
+    obj1 = np.array(agent1.costs)
+    obj2 = np.array(agent2.costs)
     # Check if obj1 is better or equal in all objectives
     better_or_equal = np.all(obj1 <= obj2)
     # Check if obj1 is strictly better in at least one objective
@@ -54,7 +54,7 @@ def dominance_matrix(values):
 
 def non_dominated_sorting(agents: List[Agent]):
     """Return population indices and agents grouped by Pareto rank."""
-    dominates_other = dominance_matrix([agent.objectives for agent in agents])
+    dominates_other = dominance_matrix([agent.costs for agent in agents])
     counts = dominates_other.sum(axis=0)
     fronts = []
     while np.any(counts == 0):

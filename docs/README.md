@@ -4,7 +4,7 @@
 
 Pass a callable to `Problem(bounds, objectives=...)` or subclass `Problem` and override `objectives(self, x)`. It receives a flat encoded NumPy array and must return a finite vector of at least two values. MetaMoo infers its length on the first evaluation. Supply `n_objs` to declare it in advance. Reading an unknown `n_objs` before solving triggers one probe evaluation.
 
-The optimizer minimizes every component. With a reward and a cost, return `(-reward, cost)`. Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
+The released 0.1.0 optimizer minimizes every component. With a reward and a cost, return `(-reward, cost)`. For development versions see [mixed objectives](directions.md). Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
 
 ```python
 from metamoo import FloatVar, IntegerVar, Problem, NSGA2

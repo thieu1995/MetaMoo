@@ -98,7 +98,7 @@ class Nsga3Selector(Selector):
             if len(selected) + len(front) <= n_parents:
                 selected.extend(front)
                 continue
-            values = np.array([agents[i].objectives for i in selected + list(front)], dtype=float)
+            values = np.array([agents[i].costs for i in selected + list(front)], dtype=float)
             values -= values.min(axis=0)
             # Estimate intercepts from achievement-scalarizing extreme points.
             weights = np.maximum(np.eye(values.shape[1]), 1e-6)
