@@ -47,3 +47,16 @@ def test_nsder_reference_directions():
     model.solve(get_simple_problem())
     assert model.ref_points.shape == (10, 3)
     np.testing.assert_allclose(model.ref_points.sum(axis=1), 1)
+
+
+def test_age_geometry():
+    from metamoo.algorithms.age2 import curvature, geodesics
+
+    np.testing.assert_allclose(curvature(np.array([2**-0.5] * 2)), 2, atol=1e-6)
+    np.testing.assert_allclose(curvature(np.array([0.5, 0.5])), 1)
+    distances = geodesics(np.eye(2), 2.0)
+    np.testing.assert_allclose(distances[0, 1], 2 * np.sqrt(2 - np.sqrt(2)))
+    np.testing.assert_allclose(distances, distances.T)
+    m = mm.AGEMOEA2(2, 6, seed=0)
+    m.solve(mm.Problem(mm.FloatVar(), objectives=lambda x: (0, 0, 0)))
+    assert len(m.best_front) == 6
