@@ -19,3 +19,4 @@ Install the development checkout and opfunu 1.2.0 to run this example.
 | --- | --- |
 | `SPEA2Plus` | [SPEA2+ (2026 preprint)](https://arxiv.org/abs/2606.12382) removes dominated candidates by worst raw strength fitness, then by their sorted distances within the remaining dominated set. It retains SPEA2 tournaments and non-dominated truncation. |
 | `BalancedNSGA2` | [Balanced NSGA-II (AAAI 2025)](https://arxiv.org/abs/2412.11931) splits a crowding tie at the cutoff by exact objective vector, allocates equal quotas, then samples residual slots without replacement. |
+| `TruthfulNSGA2` | [Truthful NSGA-II (2024)](https://arxiv.org/abs/2407.17687) uses normalized Manhattan distance to earlier individuals in each stable objective ordering. Equal vectors have correlated tie order. |

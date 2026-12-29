@@ -15,3 +15,10 @@ def test_balanced_tie():
     survivors = selector.truncate(front, 8)
     assert len(set(survivors)) == 8
     assert sum(i < 6 for i in survivors) == 4
+
+
+def test_truthful_duplicates_and_constant_axis():
+    from metamoo.algorithms.truthful_nsga2 import truthful_crowding
+
+    values = [[0, 1, 5], [0.5, 0.5, 5], [0.5, 0.5, 5], [1, 0, 5]]
+    np.testing.assert_array_equal(truthful_crowding(values), [np.inf, 3, 0, np.inf])
