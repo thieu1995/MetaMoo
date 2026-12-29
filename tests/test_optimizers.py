@@ -10,6 +10,7 @@ def interactive(**kwargs):
 
 
 ALGORITHMS = [
+    mm.NSDER,
     mm.GDE3,
     mm.NSDE,
     mm.TruthfulNSGA2,

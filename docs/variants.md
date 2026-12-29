@@ -22,3 +22,4 @@ Install the development checkout and opfunu 1.2.0 to run this example.
 | `TruthfulNSGA2` | [Truthful NSGA-II (2024)](https://arxiv.org/abs/2407.17687) uses normalized Manhattan distance to earlier individuals in each stable objective ordering. Equal vectors have correlated tie order. |
 | `NSDE` | [NSDE](https://pymoo.org/algorithms/list.html) combines DE/rand/1/bin with rank and crowding survival. Set `scale` (default 0.5), `cr` (0.7) and use at least four individuals. |
 | `GDE3` | [GDE3](https://pymoo.org/algorithms/moo/gde3.html) compares each trial with its target and retains both for global truncation if neither dominates. The default crossover rate is 0.5. |
+| `NSDER` | [NSDE-R](https://doi.org/10.1007/s00158-019-02272-0) replaces NSDE crowding with NSGA-III reference-direction survival. Set `n_divisions` as for NSGA3. |

@@ -38,3 +38,12 @@ def test_gde3_competition():
     assert solver.compete(a, b) == [b]
     assert solver.compete(b, a) == [b]
     assert solver.compete(b, c) == [b, c]
+
+
+def test_nsder_reference_directions():
+    from metamoo.core.benchmark import get_simple_problem
+
+    model = mm.NSDER(1, 10, n_divisions=3, seed=0)
+    model.solve(get_simple_problem())
+    assert model.ref_points.shape == (10, 3)
+    np.testing.assert_allclose(model.ref_points.sum(axis=1), 1)
