@@ -28,3 +28,4 @@ from metamoo.algorithms.nsga3 import NSGA3
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.imopso import IMOPSO
+from metamoo.algorithms.spea2 import SPEA2

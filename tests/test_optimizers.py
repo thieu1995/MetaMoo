@@ -8,7 +8,7 @@ def interactive(**kwargs):
     return mm.IMOPSO(leader_selector=lambda agents: agents[:2], **kwargs)
 
 
-ALGORITHMS = [mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
+ALGORITHMS = [mm.SPEA2, mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS)
@@ -65,3 +65,11 @@ def test_small_archive():
     m = mm.MOGWO(3, 2)
     m.solve(p)
     assert len(m.archive) == 1
+
+
+def test_spea2_strength_and_truncation():
+    scores, _ = mm.SPEA2.fitness(np.array([[0, 0], [1, 1], [2, 2]]))
+    np.testing.assert_array_equal(np.floor(scores), [0, 2, 3])
+    scores, distances = mm.SPEA2.fitness(np.array([[0, 3], [1, 2], [1, 2], [3, 0]]))
+    keep = mm.SPEA2.survivors(scores, distances, 3)
+    assert 0 in keep and 3 in keep and len(set(keep) & {1, 2}) == 1
