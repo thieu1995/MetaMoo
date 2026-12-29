@@ -9,7 +9,7 @@ def interactive(**kwargs):
     return mm.IMOPSO(leader_selector=lambda agents: agents[:2], **kwargs)
 
 
-ALGORITHMS = [mm.MOEAD, mm.SPEA2, mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
+ALGORITHMS = [mm.SPEA2Plus, mm.MOEAD, mm.SPEA2, mm.NSGA1, mm.NSGA2, mm.NSGA3, mm.MOPSO, mm.MOGWO, interactive]
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS)

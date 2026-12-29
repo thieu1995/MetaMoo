@@ -1,0 +1,20 @@
+# Algorithms in development for 0.2.0
+
+These are independent implementations of the selection or search mechanisms linked below. They share MetaMoo's initialization, repair and evaluation logic. The genetic variants use MetaMoo's variation defaults unless a different operator is supplied. Paper-specific experiments, mathematical guarantees and their assumptions do not automatically carry over to these settings.
+
+```python
+from metamoo import SPEA2Plus, FloatVar, Problem
+from opfunu.multi_objective import DTLZ2
+
+benchmark = DTLZ2(n_obj=5)
+problem = Problem(FloatVar(benchmark.lb, benchmark.ub), objectives=benchmark.evaluate)
+model = SPEA2Plus(epoch=50, pop_size=50, seed=42)
+model.solve(problem)
+print(len(model.best_front))
+```
+
+Install the development checkout and opfunu 1.2.0 to run this example.
+
+| Class | Selection and source |
+| --- | --- |
+| `SPEA2Plus` | [SPEA2+ (2026 preprint)](https://arxiv.org/abs/2606.12382) removes dominated candidates by worst raw strength fitness, then by their sorted distances within the remaining dominated set. It retains SPEA2 tournaments and non-dominated truncation. |

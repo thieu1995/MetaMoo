@@ -8,5 +8,6 @@ theme:
 nav:
   - User guide: README.md
   - Mixed objectives: directions.md
+  - Algorithms in development: variants.md
   - API reference: api.md
   - Development: development.md
