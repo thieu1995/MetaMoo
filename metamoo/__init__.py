@@ -153,6 +153,7 @@ from metamoo.algorithms.secso import SECSO
 from metamoo.algorithms.sgea import SGEA
 from metamoo.algorithms.sibea import SIBEA
 from metamoo.algorithms.sibea_kemoss import SIBEAkEMOSS
+from metamoo.algorithms.smoa import SMOA
 from metamoo.algorithms.smpso import SMPSO
 from metamoo.algorithms.smsego import SMSEGO
 from metamoo.algorithms.smsemoa import SMSEMOA
