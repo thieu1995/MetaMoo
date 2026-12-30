@@ -171,6 +171,7 @@ from metamoo.algorithms.rgam12 import RGAM12
 from metamoo.algorithms.rgam22 import RGAM22
 from metamoo.algorithms.ringpsoscd import RingPSOSCD
 from metamoo.algorithms.rmmeda import RMMEDA
+from metamoo.algorithms.rmoeadva import RMOEADVA
 from metamoo.algorithms.rnsga2 import RNSGA2
 from metamoo.algorithms.rpdnsga2 import RPDNSGA2
 from metamoo.algorithms.rpea import RPEA

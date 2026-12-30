@@ -171,6 +171,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RGA-M1-2 | [`RGAM12`](rgam12.md) | Model objectives and individual constraint violations with Kriging |
 | RGA-M2-2 | [`RGAM22`](rgam22.md) | Combine normalized violations into one Kriging response |
 | RM-MEDA | [`RMMEDA`](rmmeda.md) | Sample locally linear models of the Pareto set |
+| RMOEA-DVA | [`RMOEADVA`](rmoeadva.md) | Separate coordinates by sensitivity to perturbation ranks |
 | RPD-NSGA-II | [`RPDNSGA2`](rpdnsga2.md) | Refine nondominated layers by PBI competition within reference directions |
 | RPEA | [`RPEA`](rpea.md) | Shift sparsely populated front points and match survivors to the resulting targets |
 | RSEA | [`RSEA`](rsea.md) | Balance convergence and diversity on a two-dimensional radial grid |
