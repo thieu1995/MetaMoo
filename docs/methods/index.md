@@ -97,6 +97,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MCCMO | [`MCCMO`](mccmo.md) | Merge cooperating constraint populations as their searches stabilize |
 | MMEA-WI | [`MMEAWI`](mmeawi.md) | Weight the additive epsilon indicator by decision-space proximity |
 | MMOPSO | [`MMOPSO`](mmopso.md) | Alternate decomposition guides and random archive guides with genetic search |
+| MO-CMA | [`MOCMA`](mocma.md) | Adapt one Gaussian mutation distribution per survivor |
 | MO-EGS | [`MOEGS`](moegs.md) | Estimate descent directions from Gaussian probes and adapt the exploration scale |
 | MO-MFEA | [`MOMFEA`](momfea.md) | Share a normalized decision space across multiple optimization tasks |
 | MO-MFEA-II | [`MOMFEAII`](momfeaii.md) | Learn a symmetric matrix of task transfer probabilities |

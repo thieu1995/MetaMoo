@@ -96,6 +96,7 @@ from metamoo.algorithms.mmeawi import MMEAWI
 from metamoo.algorithms.mmopso import MMOPSO
 from metamoo.algorithms.mocell import MOCell
 from metamoo.algorithms.mocgde import MOCGDE
+from metamoo.algorithms.mocma import MOCMA
 from metamoo.algorithms.moead import MOEAD
 from metamoo.algorithms.moead_awa import MOEADAWA
 from metamoo.algorithms.moead_dae import MOEADDAE
