@@ -35,6 +35,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-M2M | [`MOEADM2M`](moead_m2m.md) | Solve angular subregions as cooperating multiobjective problems |
 | MOEA-D-MRDL | [`MOEADMRDL`](moead_mrdl.md) | Gate neighborhood replacements by maximum relative diversity loss |
 | MOEA-D-PaS | [`MOEADPaS`](moead_pas.md) | Choose an Lp scalarization separately for each direction |
+| MOEA-D-PFE | [`MOEADPFE`](moead_pfe.md) | Estimate radial front shape and filter directions by an alpha shape |
 | MOEA-D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
 | MOEA-D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
 | MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |

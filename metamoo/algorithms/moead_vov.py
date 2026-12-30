@@ -90,17 +90,23 @@ class MOEADVOV(MOEAD):
         grid = generate_reference_points(m, h)
         return grid[np.linspace(0, len(grid) - 1, self.rays, dtype=int)]
 
+    def estimate(self, normalized):
+        return virtual_vectors(normalized, self.grid, self.threshold)
+
     def adapt(self):
         values = np.array([p.costs for p in self.external])
         normalized = normalize(values)
         if self.grid is None:
             self.grid = self.ray_grid()
-        extra = virtual_vectors(normalized, self.grid, self.threshold)
+        extra = self.estimate(normalized)
         pool = np.unique(np.vstack((normalized, extra)), axis=0)
         pool = pool[pool.sum(axis=1) > 0]
         if not len(pool):
             return
         w = representatives(pool, self.pop_size) * np.ptp(values, axis=0)
+        w = w[w.sum(axis=1) > 0]
+        if not len(w):
+            return
         w = w / w.sum(axis=1, keepdims=True)
         if len(w) < self.pop_size:
             w = np.vstack((w, self.weights[: self.pop_size - len(w)]))
