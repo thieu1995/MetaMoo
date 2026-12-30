@@ -37,6 +37,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
 | MOEA-D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
 | MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
+| MOEA-D-VOV | [`MOEADVOV`](moead_vov.md) | Estimate front coverage with projected virtual objective vectors |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
