@@ -19,6 +19,7 @@ from metamoo.algorithms.bce_ibea import BCEIBEA
 from metamoo.algorithms.bce_moead import BCEMOEAD
 from metamoo.algorithms.bico import BiCo
 from metamoo.algorithms.bige import BiGE
+from metamoo.algorithms.c3m import C3M
 from metamoo.algorithms.caead import CAEAD
 from metamoo.algorithms.camoea import CAMOEA
 from metamoo.algorithms.ccgde3 import CCGDE3
