@@ -77,6 +77,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | g-NSGA-II | [`GNSGA2`](gnsga2.md) | Prioritize solutions Pareto-comparable to an aspiration point |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | GFM-MOEA | [`GFMMOEA`](gfmmoea.md) | Guide selection by a fitted power surface |
+| GLMO | [`GLMO`](glmo.md) | Grouped and linked polynomial mutation |
 | GPSO-M | [`GPSOM`](gpsom.md) | Refine weighted sub-swarm guides with bounded gradient steps |
 | GrEA | [`GrEA`](grea.md) | Use grid dominance, neighborhood crowding and cell position for selection |
 | HEA | [`HEA`](hea.md) | Hyper-dominance degree with direction coverage |

@@ -72,6 +72,7 @@ from metamoo.algorithms.flea import FLEA
 from metamoo.algorithms.frcgm import FRCGM
 from metamoo.algorithms.gde3 import GDE3
 from metamoo.algorithms.gfmmoea import GFMMOEA
+from metamoo.algorithms.glmo import GLMO
 from metamoo.algorithms.gnsga2 import GNSGA2
 from metamoo.algorithms.gpsom import GPSOM
 from metamoo.algorithms.grea import GrEA
