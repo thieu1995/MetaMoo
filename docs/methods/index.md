@@ -102,6 +102,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
 | r-NSGA-II | [`RNSGA2`](rnsga2.md) | Refine Pareto ties by weighted distance to aspiration points |
 | RPD-NSGA-II | [`RPDNSGA2`](rpdnsga2.md) | Refine nondominated layers by PBI competition within reference directions |
+| RPEA | [`RPEA`](rpea.md) | Shift sparsely populated front points and match survivors to the resulting targets |
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | S-CDAS | [`SCDAS`](scdas.md) | Refine each Pareto layer using self-controlled dominance areas |
