@@ -22,6 +22,7 @@ from metamoo.algorithms.cmocso import CMOCSO
 from metamoo.algorithms.cmoea_ms import CMOEA_MS
 from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.cmopso import CMOPSO
+from metamoo.algorithms.conflictnsga2 import ConflictNSGA2
 from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
 from metamoo.algorithms.dcnsga3 import DCNSGA3

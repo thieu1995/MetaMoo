@@ -69,6 +69,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MPSO-D | [`MPSOD`](mpsod.md) | Combine swarm and differential moves within decomposed objective regions |
 | NMPSO | [`NMPSO`](nmpso.md) | Balance convergence and shifted density in a hybrid particle and genetic search |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
+| NSGA-II-conflict | [`ConflictNSGA2`](conflictnsga2.md) | Cycle between global selection and objective subspaces formed by correlation conflict |
 | NSGA-II-DTI | [`NSGA2DTI`](nsga2dti.md) | Optimize mean effective objectives over perturbations of each design |
 | NSGA-II-SDR | [`NSGA2SDR`](nsga2sdr.md) | Strengthen dominance by comparing convergence within adaptive angular niches |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
