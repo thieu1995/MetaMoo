@@ -61,6 +61,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | GPSO-M | [`GPSOM`](gpsom.md) | Refine weighted sub-swarm guides with bounded gradient steps |
 | GrEA | [`GrEA`](grea.md) | Use grid dominance, neighborhood crowding and cell position for selection |
 | HEA | [`HEA`](hea.md) | Hyper-dominance degree with direction coverage |
+| hpaEA | [`HpaEA`](hpaea.md) | Identify promising points using local hyperplanes |
 | HREA | [`HREA`](hrea.md) | Preserve separated local Pareto fronts according to a hierarchy of trade-offs |
 | HypE | [`HypE`](hype.md) | Estimate shared hypervolume for mating and iterative front deletion |
 | I-DBEA | [`IDBEA`](idbea.md) | Replace one direction at a time using intercepts and adaptive feasibility tolerance |
