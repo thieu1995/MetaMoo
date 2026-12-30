@@ -184,6 +184,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SGEA | [`SGEA`](sgea.md) | Combine steady-state updates and generational elitism in changing environments |
 | SIBEA | [`SIBEA`](sibea.md) | Iteratively remove the least valuable indicator contributor at the worst dominance rank |
 | SIBEA-kEMOSS | [`SIBEAkEMOSS`](sibea_kemoss.md) | Periodically select a small objective subset for SIBEA |
+| SMEA | [`SMEA`](smea.md) | Learn neighbourhoods in decision space with a self-organizing map |
 | SMOA | [`SMOA`](smoa.md) | Infer missing designs from a sampled front |
 | SMPSO | [`SMPSO`](smpso.md) | Constrict particle speeds and limit each component to half its search range |
 | SMS-EGO | [`SMSEGO`](smsego.md) | Use optimistic Kriging predictions to maximize S-metric improvement |
