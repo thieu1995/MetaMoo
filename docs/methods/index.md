@@ -28,6 +28,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
 | MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
 | MOEA-D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
+| MOEA-D-FRRMAB | [`MOEADFRRMAB`](moead_frrmab.md) | Select four differential operators by recent fitness-rate rank |
 | MOEA-D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
 | MOEA-D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
 | MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
