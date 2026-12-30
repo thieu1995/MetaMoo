@@ -29,6 +29,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
+| K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
 | MOEA-D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |

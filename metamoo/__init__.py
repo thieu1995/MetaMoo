@@ -26,6 +26,7 @@ from metamoo.algorithms.ens_moead import ENSMOEAD
 from metamoo.algorithms.gde3 import GDE3
 from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.imopso import IMOPSO
+from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.moead import MOEAD
 from metamoo.algorithms.moead_awa import MOEADAWA
 from metamoo.algorithms.moead_dae import MOEADDAE
