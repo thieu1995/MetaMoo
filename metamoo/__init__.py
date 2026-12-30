@@ -93,6 +93,7 @@ from metamoo.algorithms.mombi2 import MOMBI2
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
 from metamoo.algorithms.mpaes import MPAES
+from metamoo.algorithms.mpmmea import MPMMEA
 from metamoo.algorithms.mpsod import MPSOD
 from metamoo.algorithms.msea import MSEA
 from metamoo.algorithms.msops2 import MSOPS2

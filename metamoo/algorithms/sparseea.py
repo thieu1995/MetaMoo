@@ -49,7 +49,7 @@ class SparseEA(RankedGA):
             self.fitness[front] += rank
         return agents
 
-    def initialization(self):
+    def setup_sparse(self):
         lb, ub = self.problem.lb, self.problem.ub
         if any(type(b) not in (FloatVar, BinaryVar) for b in self.problem.bounds) or np.any(
             (lb > 0) | (ub < 0)
@@ -61,6 +61,10 @@ class SparseEA(RankedGA):
         self.crossover = SBXCrossover(lb, ub, crossover_rate=1, eta=20)
         self.mutator = PolynomialMutator(lb, ub)
         self.crossover.generator = self.mutator.generator = self.generator
+
+    def initialization(self):
+        self.setup_sparse()
+        lb = self.problem.lb
         self.fitness = np.zeros(len(lb))
         self.single = {}
         trials = []
