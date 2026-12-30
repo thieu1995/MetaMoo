@@ -48,6 +48,21 @@ def spread(points, seeds, count):
     return keep
 
 
+def enhanced_survivors(pool, size, distances):
+    fronts = rank_agents(pool, size)
+    keep = [i for group in fronts[:-1] for i in group]
+    last = np.asarray(fronts[-1])
+    need = size - len(keep)
+    if len(last) > need and pool[last[0]].cv == 0:
+        points = np.array([pool[i].costs for i in last])
+        d = distances(points)
+        while len(last) > need:
+            drop = removal_delta(d).argmin()
+            last = np.delete(last, drop)
+            d = np.delete(d, drop, axis=0)
+    return Population([pool[i] for i in keep + last[:need].tolist()])
+
+
 class ARMOEA(GeneticOptimizer):
     """Reference point adaptation driven by enhanced IGD."""
 
@@ -98,18 +113,9 @@ class ARMOEA(GeneticOptimizer):
         return np.split(np.where((cv[a] < cv[b]) | ((cv[a] == cv[b]) & (scores[a] >= scores[b])), a, b), 2)
 
     def select(self, pool):
-        fronts = rank_agents(pool, self.pop_size)
-        keep = [i for group in fronts[:-1] for i in group]
-        last = np.asarray(fronts[-1])
-        need = self.pop_size - len(keep)
-        if len(last) > need and pool[last[0]].cv == 0:
-            points = np.array([pool[i].costs for i in last])
-            d = projected_distances(points - self.ideal, self.references)
-            while len(last) > need:
-                drop = removal_delta(d).argmin()
-                last = np.delete(last, drop)
-                d = np.delete(d, drop, axis=0)
-        self.pop = Population([pool[i] for i in keep + last[:need].tolist()])
+        self.pop = enhanced_survivors(
+            pool, self.pop_size, lambda f: projected_distances(f - self.ideal, self.references)
+        )
         if np.all(self.pop.get_cv() == 0):
             self.nadir = self.pop.get_costs().max(axis=0)
 
