@@ -5,7 +5,7 @@ import numpy as np
 from metamoo.core.optimizer import Optimizer
 from metamoo.core.prototype import Population
 from metamoo.core.selector import Nsga2Selector
-from metamoo.utils.pareto import front_indices
+from metamoo.utils.pareto import rank_agents
 
 
 class NSDE(Optimizer):
@@ -60,8 +60,10 @@ class NSDE(Optimizer):
     def competition(self, children):
         return [a for pair in zip(self.pop.agents, children) for a in self.compete(*pair)]
 
+    def reduce(self, pool):
+        return self.survivors(pool, rank_agents(pool, limit=self.pop_size))
+
     def evolve(self, epoch):
         children = self.make_agents(self.trials(self.pop.get_solutions()))
         pool = self.competition(children)
-        fronts = front_indices([a.costs for a in pool], limit=self.pop_size)
-        self.pop = Population(self.survivors(pool, fronts))
+        self.pop = Population(self.reduce(pool))
