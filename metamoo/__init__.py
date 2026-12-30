@@ -17,6 +17,7 @@ from metamoo.algorithms.ccmo import CCMO
 from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
+from metamoo.algorithms.dcnsga3 import DCNSGA3
 from metamoo.algorithms.dynamic_nsga2 import DynamicNSGA2
 from metamoo.algorithms.eag_moead import EAGMOEAD
 from metamoo.algorithms.ens_moead import ENSMOEAD
