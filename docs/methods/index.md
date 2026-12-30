@@ -46,6 +46,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
 | DN-NSGA-II | [`DNNSGA2`](dnnsga2.md) | Compete against nearby decisions and preserve separated designs during survival |
 | DNSGA-II | [`DNSGA2`](dnsga2.md) | Detect environmental changes and restart a fraction of NSGA-II |
+| DWU | [`DWU`](dwu.md) | Spread solutions in decision space using dominance weights |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
 | EDN-ARMOEA | [`EDNARMOEA`](ednarmoea.md) | Select expensive evaluations using dropout uncertainty and adaptive reference coverage |
