@@ -49,6 +49,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | I-SIBEA | [`ISIBEA`](isibea.md) | Steer hypervolume selection with accepted and rejected trade-offs |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
+| KnEA | [`KnEA`](knea.md) | Prefer knees of each nondominated front within adaptive neighborhoods |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
 | M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
 | MaOEA-CSS | [`MaOEACSS`](maoeacss.md) | Coordinate angular diversity and scalar convergence in both selection stages |
