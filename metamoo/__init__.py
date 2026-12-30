@@ -71,6 +71,7 @@ from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
 from metamoo.algorithms.mpaes import MPAES
 from metamoo.algorithms.mpsod import MPSOD
+from metamoo.algorithms.multiobjectiveego import MultiObjectiveEGO
 from metamoo.algorithms.nmpso import NMPSO
 from metamoo.algorithms.nnia import NNIA
 from metamoo.algorithms.nsde import NSDE
