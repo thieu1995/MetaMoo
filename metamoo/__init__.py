@@ -79,6 +79,7 @@ from metamoo.algorithms.grea import GrEA
 from metamoo.algorithms.gridmopso import GridMOPSO
 from metamoo.algorithms.hea import HEA
 from metamoo.algorithms.heemoea import HeEMOEA
+from metamoo.algorithms.hhcmmea import HHCMMEA
 from metamoo.algorithms.hpaea import HpaEA
 from metamoo.algorithms.hrea import HREA
 from metamoo.algorithms.hype import HypE
