@@ -25,6 +25,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CMOEA-MS | [`CMOEA_MS`](cmoea_ms.md) | Switch between joint density–violation ranking and constraint priority |
 | DCNSGA-III | [`DCNSGA3`](dcnsga3.md) | Tighten a separate dynamic boundary for each constraint |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
+| EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
