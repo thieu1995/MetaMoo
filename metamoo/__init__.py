@@ -6,6 +6,7 @@
 
 __version__ = "0.3.0.dev0"
 
+from metamoo.algorithms.absaea import ABSAEA
 from metamoo.algorithms.adaw import AdaW
 from metamoo.algorithms.adsapso import ADSAPSO
 from metamoo.algorithms.age2 import AGEMOEA2

@@ -15,6 +15,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MATLAB method | Python class | Main mechanism |
 |---|---|---|
 | A-NSGA-III | [`ANSGA3`](ansga3.md) | Adaptive simplex directions for crowded NSGA-III niches |
+| AB-SAEA | [`ABSAEA`](absaea.md) | Switch from angle-only selection to angle-penalized surrogate infill |
 | AdaW | [`AdaW`](adaw.md) | Generate weights from archive points in uncovered niches |
 | ADSAPSO | [`ADSAPSO`](adsapso.md) | Select informative variables and run a surrogate swarm in the reduced space |
 | AGE-II | [`AGEII`](ageii.md) | Minimize the worst additive approximation errors to an epsilon archive |
