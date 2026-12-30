@@ -36,6 +36,7 @@ from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
 from metamoo.algorithms.daea import DAEA
 from metamoo.algorithms.dcnsga3 import DCNSGA3
+from metamoo.algorithms.dmoeaec import DMOEAeC
 from metamoo.algorithms.dmopso import DMOPSO
 from metamoo.algorithms.dnnsga2 import DNNSGA2
 from metamoo.algorithms.dnsga2 import DNSGA2
