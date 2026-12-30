@@ -11,12 +11,25 @@ from metamoo.utils.pareto import dominance_matrix
 class SPEA2(GeneticOptimizer):
     """Use the fixed-size survivor population as the SPEA2 mating archive."""
 
+    def __init__(self, *args, archive_size=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if archive_size is not None and (not isinstance(archive_size, (int, np.integer)) or archive_size < 2):
+            raise ValueError("archive_size must be an integer >= 2")
+        self.archive_size = self.pop_size if archive_size is None else archive_size
+
     @staticmethod
-    def fitness(values):
+    def distances(values):
+        return cdist(values, values)
+
+    @classmethod
+    def fitness(cls, values, cv=None):
         """Sum the strength of dominators and add k-nearest-neighbor density."""
         dominance = dominance_matrix(values)
+        if cv is not None:
+            cv = np.asarray(cv)
+            dominance = np.where(cv[:, None] == cv, dominance, cv[:, None] < cv)
         raw = dominance.T @ dominance.sum(axis=1)
-        distances = cdist(values, values)
+        distances = cls.distances(values)
         np.fill_diagonal(distances, np.inf)
         k = max(1, int(np.sqrt(len(values))))
         density = 1 / (2 + np.partition(distances, k - 1, axis=1)[:, k - 1])
@@ -45,19 +58,25 @@ class SPEA2(GeneticOptimizer):
             remaining[discard, :] = remaining[:, discard] = np.inf
         return active[alive].tolist()
 
+    def select_archive(self, pool):
+        """Retain fitness values from the union for the next mating tournament."""
+        scores, distances = self.fitness(pool.get_costs())
+        if len(scores) <= self.archive_size:
+            self.pop, self.scores = pool, scores
+        else:
+            keep = self.survivors(scores, distances, self.archive_size)
+            self.pop = Population([pool.agents[i] for i in keep])
+            self.scores = scores[keep]
+
     def post_initialization_hook(self):
-        self.scores, _ = self.fitness(self.pop.get_costs())
+        self.select_archive(self.pop)
 
     def tournament(self):
-        a, b = self.generator.choice(self.pop_size, 2, replace=False)
+        a, b = self.generator.integers(len(self.scores), size=2)
         return self.pop.agents[a if self.scores[a] <= self.scores[b] else b]
 
     def evolve(self, epoch):
-        a, b = self.pairs(2 * self.pop_size)
+        a, b = self.generator.integers(len(self.scores), size=(2, 2 * self.pop_size))
         winners = np.where(self.scores[a] <= self.scores[b], a, b).reshape(2, self.pop_size)
         children = self.children(*winners)
-        pool = Population(self.pop.agents + children)
-        scores, distances = self.fitness(pool.get_costs())
-        keep = self.survivors(scores, distances, self.pop_size)
-        self.pop = Population([pool.agents[i] for i in keep])
-        self.scores = scores[keep]
+        self.select_archive(Population(self.pop.agents + children))

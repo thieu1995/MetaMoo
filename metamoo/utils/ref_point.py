@@ -48,3 +48,59 @@ def reference_directions(n_objs, n_divisions, ref_dirs, pop_size):
     ):
         raise ValueError("ref_dirs must have one nonnegative, nonzero direction per row and n_objs columns")
     return points / points.sum(axis=1, keepdims=True)
+
+
+def intercept_scale(costs, ideal=None, previous=None):
+    """Fit the hyperplane through ASF extremes and return positive axis scales."""
+    costs = np.asarray(costs, dtype=float)
+    origin = costs.min(axis=0) if ideal is None else ideal
+    shifted = costs - origin
+    m = costs.shape[1]
+    weights = np.maximum(np.eye(m), 1e-6)
+    search = shifted if previous is None else shifted / np.where(previous > 0, previous, 1)
+    extremes = shifted[[np.argmin(np.max(search / w, axis=1)) for w in weights]]
+    span = np.abs(shifted).max(axis=0)
+    scale = span
+    try:
+        inverse = np.linalg.solve(extremes, np.ones(m))
+        if np.isfinite(inverse).all() and (inverse >= np.finfo(float).tiny).all():
+            intercepts = 1 / inverse
+            if (intercepts >= span * 1e-12).all():
+                scale = intercepts
+    except np.linalg.LinAlgError:
+        pass
+    return np.where(scale > 0, scale, 1)
+
+
+def normalized_intercepts(costs, ideal=None):
+    """Translate to the ideal and scale by fitted axis intercepts."""
+    costs = np.asarray(costs, dtype=float)
+    origin = costs.min(axis=0) if ideal is None else ideal
+    return (costs - origin) / intercept_scale(costs, origin)
+
+
+def simplex_design(n_objs, size, ref_dirs=None):
+    """An exact-size lattice, thinned by greedy maximin distance when necessary."""
+    if ref_dirs is not None:
+        points = reference_directions(n_objs, None, ref_dirs, size)
+        if len(points) != size:
+            raise ValueError("Direction count must equal the requested size")
+        return points
+    if size < 1:
+        raise ValueError("At least one direction is required")
+    if size == 1:
+        return np.full((1, n_objs), 1 / n_objs)
+    if size <= n_objs:
+        return np.eye(size, n_objs)
+    h = 1
+    while comb(h + n_objs - 1, n_objs - 1) < size:
+        h += 1
+    points = generate_reference_points(n_objs, h)
+    if len(points) == size:
+        return points
+    keep = [0]
+    distances = np.full(len(points), np.inf)
+    while len(keep) < size:
+        distances = np.minimum(distances, np.sum((points - points[keep[-1]]) ** 2, axis=1))
+        keep.append(distances.argmax())
+    return points[keep]

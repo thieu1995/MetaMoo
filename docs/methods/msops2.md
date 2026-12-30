@@ -1,0 +1,46 @@
+# MSOPS-II
+
+**Generate target directions and compare solutions with their best valid competitors.** MSOPS-II combines weighted min–max and vector-angle distance scaling. Increase `power` to penalize angular errors more strongly. The mating archive `guides` is maintained separately from the returned population.
+
+## Example
+
+Run `python examples/algorithms/exam_msops2.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+
+```python
+import numpy as np
+
+from metamoo import MSOPS2
+from metamoo.core.benchmark import get_dtlz2_problem
+
+
+def build():
+    """Return the problem and a seeded optimizer without running the search."""
+    # DTLZ2 minimizes all objectives. Increase n_objs to study more trade-offs.
+    problem = get_dtlz2_problem(n_objs=3)
+
+    # power=100 is the usual angular exponent. Try a smaller value to make target alignment less
+    # strict.
+    model = MSOPS2(epoch=5, pop_size=24, seed=42, power=100)
+    return problem, model
+
+
+if __name__ == "__main__":
+    task, solver = build()
+    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
+    solver.solve(task)
+    front = solver.best_front
+    print("Objective evaluations", solver.nfe_counter)
+    print("Returned trade-offs", len(front))
+    # DTLZ2 has a unit-sphere front. A smaller radial gap means closer convergence.
+    radii = np.linalg.norm([a.objectives for a in front], axis=1)
+    print("Mean radial gap", np.mean(np.abs(radii - 1)))
+    print("One objective vector", front[0].objectives)
+```
+
+## Reference and implementation review
+
+[E. J. Hughes, MSOPS-II: A general-purpose many-objective optimiser, Proceedings of the IEEE Congress on Evolutionary Computation, 2007, 3944-3951](https://doi.org/10.1109/CEC.2007.4424985).
+
+The supplied VADS expression takes a dot product with unnormalized reciprocal weights and scales using infeasible competitors too. Equations 3 and 5 require valid competitors and a unit target. MetaMoo evaluates the ratios in log space, keeps the archive tournament aligned to the corresponding parent and penalizes positive residuals only. A least-violating guide supports an initially infeasible run.
+
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/msops2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_msops2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_msops2.py) · [Catalogue](index.md)

@@ -24,6 +24,7 @@ from metamoo.core.space import (
 
 class Problem:
     objectives_batch = None
+    constraints_batch = None
     SUPPORTED_VARS = (IntegerVar, FloatVar, PermutationVar, StringVar, BinaryVar, BoolVar, MixedSetVar)
     SUPPORTED_ARRAYS = (list, tuple, np.ndarray)
 
@@ -33,6 +34,7 @@ class Problem:
         self.name = "P"
         self.n_objs = None
         self.n_dims, self.save_history = None, False
+        self._n_constraints = None
         self.tpf = None  # True pareto front
         self.__set_keyword_arguments(kwargs)
         self.directions = None
@@ -125,15 +127,33 @@ class Problem:
         raise NotImplementedError
 
     def constraints(self, x: np.ndarray, **kwargs) -> Union[List, Tuple]:
-        """Constraint function
+        """Return signed residuals g(x) <= 0. The default problem is unconstrained."""
+        return None
 
-        Args:
-            x (numpy.ndarray): Solution.
+    @property
+    def constrained(self):
+        return self.constraints_batch is not None or (
+            self.constraints is not None
+            and getattr(self.constraints, "__func__", None) is not Problem.constraints
+        )
 
-        Returns:
-            Sequence of objective values.
-        """
-        pass
+    def _evaluate_constraints(self, agents):
+        if not self.constrained:
+            return
+        if self.constraints_batch is not None:
+            g = np.asarray(self.constraints_batch(Population(agents).get_solutions()), dtype=float)
+            if g.ndim == 1:
+                g = g[:, None]
+        else:
+            g = np.asarray([np.atleast_1d(self.constraints(a.solution)) for a in agents], dtype=float)
+        if g.ndim != 2 or len(g) != len(agents) or not g.shape[1] or not np.isfinite(g).all():
+            raise ValueError("Expected a finite constraint matrix with one row per candidate")
+        if self._n_constraints is not None and g.shape[1] != self._n_constraints:
+            raise ValueError("Inconsistent number of constraints")
+        self._n_constraints = g.shape[1]
+        for agent, residuals in zip(agents, g.copy()):
+            agent.violations = residuals
+            agent.feasible = bool((residuals <= 0).all())
 
     @staticmethod
     def encode_solution_with_bounds(x, bounds):
@@ -222,7 +242,7 @@ class Problem:
         return agent
 
     def generate_population(self, n_agents: int = 100) -> Population:
-        if self.objectives_batch is None:
+        if self.objectives_batch is None and self.constraints_batch is None:
             return Population([self.generate_agent() for _ in range(n_agents)])
         agents = [self.generate_empty_agent() for _ in range(n_agents)]
         return Population(self.evaluate_agents(agents))
@@ -232,8 +252,11 @@ class Problem:
         if not agents:
             return []
         if self.objectives_batch is None:
-            return [self.evaluate_agent(agent) for agent in agents]
-        matrix = np.asarray(self.objectives_batch(Population(agents).get_solutions()), dtype=float)
+            if self.constraints_batch is None:
+                return [self.evaluate_agent(agent) for agent in agents]
+            matrix = np.asarray([self.objectives(a.solution) for a in agents], dtype=float)
+        else:
+            matrix = np.asarray(self.objectives_batch(Population(agents).get_solutions()), dtype=float)
         if (
             matrix.ndim != 2
             or len(matrix) != len(agents)
@@ -248,10 +271,11 @@ class Problem:
         for agent, values in zip(agents, matrix.copy()):
             agent.objectives = values
             agent.objective_signs = self._signs
+        self._evaluate_constraints(agents)
         return agents
 
     def evaluate_agent(self, agent: Agent) -> Agent:
-        if self.objectives_batch is not None:
+        if self.objectives_batch is not None or self.constraints_batch is not None:
             return self.evaluate_agents([agent])[0]
         values = np.asarray(self.objectives(agent.solution), dtype=float)
         if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all():
@@ -262,6 +286,7 @@ class Problem:
             raise ValueError("Inconsistent number of objectives")
         agent.objectives = values
         agent.objective_signs = self._signs
+        self._evaluate_constraints([agent])
         return agent
 
     def get_true_pareto_front(self):

@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Triangulate a front to explore trade-offs among three selected objectives.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_tradeoff.py
+"""
+
 import numpy as np
 
 from metamoo import TradeOffPlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,6 +28,7 @@ def main():
         ]
     )
 
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = TradeOffPlot(
         fig_size=(10, 6),
         style=None,
@@ -36,6 +42,7 @@ def main():
         alpha=0.8,
     )
 
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 4, 5], xyz_labels=None)
     plotter.plot(pareto_front, objectives=[2, 3, 4], xyz_labels=["obj 2", "obj 3", "obj 4"])
     plotter.plot(pareto_front, objectives=[1, 2, 5], xyz_labels="default")

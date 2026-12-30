@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Compare objective values across solutions using cell colors.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_heatmap.py
+"""
+
 import numpy as np
 
 from metamoo import HeatmapPlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,7 +28,7 @@ def main():
         ]
     )
 
-    # Create instance of HeatmapPlot
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = HeatmapPlot(
         fig_size=(10, 6),
         style=None,
@@ -36,6 +41,7 @@ def main():
         line_widths=0.5,
     )
 
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 4], x_labels=None, y_label="PF solution")
 
     plotter.plot(pareto_front, objectives=[1, 3, 4], x_labels=["Obj 1", "Obj 3", "Obj 4"], y_label=None)

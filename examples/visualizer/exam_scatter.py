@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Select two or three objective columns for a scatter plot.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_scatter.py
+"""
+
 import numpy as np
 
 from metamoo import ScatterPlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,6 +28,7 @@ def main():
         ]
     )
 
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = ScatterPlot(
         fig_size=(10, 6),
         style=None,
@@ -35,6 +41,7 @@ def main():
         legend_name="Pareto Front",
     )
 
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 4], xyz_labels=None)
     plotter.plot(pareto_front, objectives=[2, 5], xyz_labels=["obj 2", "obj 5"])
 

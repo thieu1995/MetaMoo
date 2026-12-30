@@ -31,14 +31,24 @@ class NSGA3(NSGA1):
             self.problem.n_objs, self.n_divisions, self.ref_dirs, self.pop_size
         )
 
+        self.ideal = None
+        self.update_ideal(self.pop.agents)
+
+    def update_ideal(self, agents):
+        feasible = [a.costs for a in agents if not a.cv]
+        if feasible:
+            best = np.min(feasible, axis=0)
+            self.ideal = best if self.ideal is None else np.minimum(self.ideal, best)
+
     def mating(self):
-        """Prefer lower Pareto rank, leaving diversity selection to reference niching."""
-        fronts = self.fronts_indexes or self.non_dominated_sorting(self.pop.agents)[0]
-        rank = np.empty(self.pop_size, int)
-        for k, front in enumerate(fronts):
-            rank[front] = k
-        a, b = self.pairs(2 * self.pop_size)
-        return np.where(rank[a] <= rank[b], a, b).reshape(2, self.pop_size)
+        """Random mating on box problems. Prefer lower constraint violation otherwise."""
+        n = len(self.pop.agents)
+        if not self.problem.constrained:
+            return self.pairs(n)
+        a, b = self.pairs(2 * n)
+        cv = self.pop.get_cv()
+        return np.where(cv[a] <= cv[b], a, b).reshape(2, n)
 
     def survivors(self, pool, fronts):
-        return self.selector.do(pool, fronts, self.pop_size, self.ref_points)
+        self.update_ideal(pool)
+        return self.selector.do(pool, fronts, self.pop_size, self.ref_points, self.ideal)

@@ -18,6 +18,10 @@ def dominates(agent1: Agent, agent2: Agent):
 
     obj1 and obj2 are arrays (or lists) of objective values.
     """
+    if agent1.violations is not None or agent2.violations is not None:
+        left, right = agent1.cv, agent2.cv
+        if left or right:
+            return left < right
     obj1 = np.array(agent1.costs)
     obj2 = np.array(agent2.costs)
     # Check if obj1 is better or equal in all objectives
@@ -29,7 +33,7 @@ def dominates(agent1: Agent, agent2: Agent):
 
 def classify_agents(agents: List[Agent]):
     """Classify solutions into non-dominated and dominated sets"""
-    first = front_indices([a.costs for a in agents], limit=1)
+    first = rank_agents(agents, limit=1)
     keep = set(first[0]) if first else set()
     groups = ([], [])
     for i, agent in enumerate(agents):
@@ -94,7 +98,33 @@ def front_indices(values, limit=None):
     return fronts
 
 
+def constrained_fronts(values, cv, limit=None):
+    """Feasible Pareto fronts followed by equal-violation groups, in stable order."""
+    values, cv = np.asarray(values), np.asarray(cv)
+    feasible = np.flatnonzero(cv <= 0)
+    fronts = [feasible[f].tolist() for f in front_indices(values[feasible], limit)]
+    if limit is None or limit > len(feasible):
+        rest = np.flatnonzero(cv > 0)
+        ordered = rest[cv[rest].argsort(kind="stable")]
+        start = 0
+        for end in np.flatnonzero(np.diff(cv[ordered])) + 1:
+            fronts.append(ordered[start:end].tolist())
+            if limit is not None and len(feasible) + end >= limit:
+                return fronts
+            start = end
+        if len(ordered):
+            fronts.append(ordered[start:].tolist())
+    return fronts
+
+
+def rank_agents(agents, limit=None):
+    values = [a.costs for a in agents]
+    if any(a.violations is not None for a in agents):
+        return constrained_fronts(values, [a.cv for a in agents], limit)
+    return front_indices(values, limit)
+
+
 def non_dominated_sorting(agents: List[Agent]):
     """Return population indices and agents grouped by Pareto rank."""
-    fronts = front_indices([a.costs for a in agents])
+    fronts = rank_agents(agents)
     return fronts, [[agents[i] for i in front] for front in fronts]

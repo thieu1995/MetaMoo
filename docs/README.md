@@ -1,12 +1,12 @@
 # User guide
 
-[Compare MetaMoo and pymoo](results.md) on ZDT and DTLZ or explore the [nine algorithms added in 0.2.0](variants.md).
+Start with the [algorithm catalogue](methods/index.md) for working examples and implementation notes in MetaMoo 0.3.0. [Compare MetaMoo and pymoo](results.md) on ZDT and DTLZ or explore the [nine algorithms added in 0.2.0](variants.md).
 
 ## Model a problem
 
 Pass a callable to `Problem(bounds, objectives=...)` or subclass `Problem` and override `objectives(self, x)`. It receives a flat encoded NumPy array and must return a finite vector of at least two values. MetaMoo infers its length on the first evaluation. Supply `n_objs` to declare it in advance. Reading an unknown `n_objs` before solving triggers one probe evaluation.
 
-By default MetaMoo minimizes every component. To maximize a reward while minimizing a cost, return `(reward, cost)` and pass `directions=("max", "min")`. See [mixed objectives](directions.md). Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
+By default MetaMoo minimizes every component. To maximize a reward while minimizing a cost, return `(reward, cost)` and pass `directions=("max", "min")`. See [mixed objectives](directions.md). Bounds are enforced. For constrained NSGA-II pass `constraints` or `constraints_batch` with signed residuals g ≤ 0. See [NSGA-II](methods/nsga2.md). Check each method’s selection rule before using constraints.
 
 ```python
 from metamoo import FloatVar, IntegerVar, Problem, NSGA2
@@ -48,8 +48,19 @@ assert model.nfe_counter == 2050
 - `solve(problem, seed=None)` starts afresh and returns lists of agents by rank. `pop.get_solutions()` and `pop.get_objectives()` return matrices in population order.
 - The seed supplied to solve takes precedence over the optimizer seed, followed by the problem seed. With none supplied a fresh entropy source is used. Explicit operator seeds override their derived streams.
 - Use a nonnegative integer and record Python, package versions, objective code, input data, operator settings and the seed. Exact reproducibility assumes the same numerical environment and deterministic user code. Repeat human choices using an IMOPSO callback.
-- `nfe_counter` counts evaluations during solve. With fixed-size algorithms the expected count is `pop_size * (epoch + 1)`. `verbose=True` prints one summary per epoch.
+- `nfe_counter` counts evaluations during solve. For standard generational NSGA-II the expected count is `pop_size * (epoch + 1)`. `verbose=True` prints one summary per epoch.
 - `fronts_sorted[0]` is the first population front. `best_front` uses the bounded external archive in MOPSO, IMOPSO, MOGWO and MOEAD. SPEA2 uses its survivor population as the mating archive.
+
+## Similar names in the NSGA-II family
+
+| Class | What changes | Where to start |
+| --- | --- | --- |
+| `NSGA2` | A fixed population evolves under fixed objectives and constraints. | [Constrained design](methods/nsga2.md) |
+| `DynamicNSGA2` | The population starts at four and grows after each phase of at least `tau` offspring evaluations. | [Population growth](variants.md) |
+| `DNSGA2` | Objective or constraint values can change during a run. The solver introduces new or mutated designs after detection. | [Tracking a moving target](methods/dnsga2.md) |
+| `DNNSGA2` | Nearby decisions compete. Distinct designs can lead to the same trade-off. | [Sensor placement](methods/dnnsga2.md) |
+
+For a changing environment, define `advance(problem, epoch)`. Set the starting conditions at epoch zero so repeated calls to `solve` replay the same sequence. Both `DNSGA2` and [SGEA](methods/sgea.md) sample the current population at epoch boundaries. A change that affects only unsampled designs can go undetected. Use `probe=1` to check all individuals. Inspect `changes` and `snapshots` to see when an update was detected and which designs preceded it. Compare the final front with a reference from the same environment.
 
 ## Many objectives
 
@@ -97,8 +108,8 @@ For decision support, see [nine ranking examples](https://github.com/thieu1995/M
 
 ## Algorithm conventions and references
 
-NSGA1 samples parents uniformly and uses elitist rank survival. NSGA2 uses binary rank and crowding tournaments. NSGA3 selects parents by rank and uses reference directions for survival. The swarm variants use bounded crowding-based archives and sample archive leaders uniformly. Treat these as implementation choices when reproducing papers.
+NSGA1 samples parents uniformly and uses elitist rank survival. NSGA2 uses binary rank and crowding tournaments. NSGA3 uses random mating on box problems and violation tournaments on constrained problems, followed by reference-direction survival. MOPSO samples archive members uniformly. [GridMOPSO](methods/gridmopso.md) weights cells by inverse occupancy and [SMPSO](methods/smpso.md) runs crowding tournaments. Treat these as implementation choices when reproducing papers.
 
 - [Zitzler, Laumanns and Thiele, SPEA2 (2001)](https://www.research-collection.ethz.ch/entities/publication/f42ec779-578b-4233-82d6-4034fa9a44f4)
 - [Zhang and Li, MOEA/D (2007)](https://doi.org/10.1109/TEVC.2007.892759)
-- [Examples](https://github.com/thieu1995/MetaMoo/tree/main/examples) · [Development](development.md) · [ChangeLog](https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md)
+- [Examples](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/examples) · [Development](development.md) · [ChangeLog](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/ChangeLog.md)
