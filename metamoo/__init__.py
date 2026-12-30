@@ -83,6 +83,7 @@ from metamoo.algorithms.izui import Izui
 from metamoo.algorithms.knea import KnEA
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lcsa import LCSA
+from metamoo.algorithms.lmea import LMEA
 from metamoo.algorithms.lmocso import LMOCSO
 from metamoo.algorithms.lmpfe import LMPFE
 from metamoo.algorithms.lsmof import LSMOF

@@ -85,6 +85,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | KnEA | [`KnEA`](knea.md) | Prefer knees of each nondominated front within adaptive neighborhoods |
 | LCSA | [`LCSA`](lcsa.md) | Alternate decision-space evolution with a search over linear combinations of the population |
+| LMEA | [`LMEA`](lmea.md) | Cluster decision variables by their effect on objective vectors |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
 | LMPFE | [`LMPFE`](lmpfe.md) | Fit separate power surfaces to different parts of the evolving Pareto front |
 | LSMOF | [`LSMOF`](lsmof.md) | Optimize distances along paired decision rays using set hypervolume |
