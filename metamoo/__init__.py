@@ -77,6 +77,7 @@ from metamoo.algorithms.moead_vov import MOEADVOV
 from metamoo.algorithms.moeadd import MOEADD
 from metamoo.algorithms.moeadego import MOEADEGO
 from metamoo.algorithms.moeaigdns import MOEAIGDNS
+from metamoo.algorithms.moeapc import MOEAPC
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
