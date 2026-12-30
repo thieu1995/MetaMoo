@@ -83,6 +83,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-IGD-NS | [`MOEAIGDNS`](moeaigdns.md) | Truncate the splitting front by enhanced IGD against a diverse archive |
 | MOEA-PC | [`MOEAPC`](moeapc.md) | Assign steady-state differential evolution trials to polar grid cells |
 | MOEA-RE | [`MOEARE`](moeare.md) | Reevaluate perturbed decisions and select robust archive representatives |
+| MOMBI-II | [`MOMBI2`](mombi2.md) | Rank by the best R2 scalarization position and adapt normalization from nadir history |
 | MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
 | MOPSO-CD | [`MOPSOCD`](mopsocd.md) | Use opposite tails of the crowding distribution for guidance and deletion |
 | MPSO-D | [`MPSOD`](mpsod.md) | Combine swarm and differential moves within decomposed objective regions |
