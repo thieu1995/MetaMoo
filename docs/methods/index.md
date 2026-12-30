@@ -58,6 +58,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | SMS-EGO | [`SMSEGO`](smsego.md) | Use optimistic Kriging predictions to maximize S-metric improvement |
+| SMS-EMOA | [`SMSEMOA`](smsemoa.md) | Delete the smallest exclusive hypervolume contributor on the worst front |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
 | SPEA2 | [`SPEA2`](spea2.md) | Strength fitness and lexicographic archive truncation |
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |

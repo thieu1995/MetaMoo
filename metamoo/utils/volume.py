@@ -35,3 +35,20 @@ def improvement(point, values, ref, samples=None):
             novel &= ~(row <= sites).all(axis=1)
         return volume * novel.mean()
     return max(0.0, volume - hypervolume(np.maximum(values, point), ref))
+
+
+def exclusive_contributions(values, ref, rng, samples=10000):
+    """Volume covered by exactly one point. Use common samples above 3D."""
+    if values.shape[1] <= 3:
+        return np.asarray([improvement(p, np.delete(values, i, axis=0), ref) for i, p in enumerate(values)])
+    lower = values.min(axis=0)
+    if np.any(ref <= lower):
+        return np.zeros(len(values))
+    count = np.zeros(len(values), int)
+    for start in range(0, samples, 1024):
+        points = rng.uniform(lower, ref, size=(min(samples - start, 1024), len(ref)))
+        covered = np.ones((len(values), len(points)), bool)
+        for j, col in enumerate(values.T):
+            covered &= col[:, None] <= points[:, j]
+        count += covered[:, covered.sum(axis=0) == 1].sum(axis=1)
+    return count * np.prod(ref - lower) / samples
