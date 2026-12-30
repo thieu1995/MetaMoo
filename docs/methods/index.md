@@ -84,6 +84,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RPD-NSGA-II | [`RPDNSGA2`](rpdnsga2.md) | Refine nondominated layers by PBI competition within reference directions |
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
+| S-CDAS | [`SCDAS`](scdas.md) | Refine each Pareto layer using self-controlled dominance areas |
 | S-ECSO | [`SECSO`](secso.md) | Promote sparse decisions before competitions among three sub-swarms |
 | S-NSGA-II | [`SNSGA2`](snsga2.md) | Sample sparse stripes and vary values separately from zero patterns |
 | SIBEA | [`SIBEA`](sibea.md) | Iteratively remove the least valuable indicator contributor at the worst dominance rank |

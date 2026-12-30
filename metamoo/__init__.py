@@ -85,6 +85,7 @@ from metamoo.algorithms.rnsga2 import RNSGA2
 from metamoo.algorithms.rpdnsga2 import RPDNSGA2
 from metamoo.algorithms.rvea import RVEA
 from metamoo.algorithms.rveaa import RVEAa
+from metamoo.algorithms.scdas import SCDAS
 from metamoo.algorithms.secso import SECSO
 from metamoo.algorithms.sibea import SIBEA
 from metamoo.algorithms.sibea_kemoss import SIBEAkEMOSS
