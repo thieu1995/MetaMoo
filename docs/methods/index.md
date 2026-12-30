@@ -53,6 +53,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-VOV | [`MOEADVOV`](moead_vov.md) | Estimate front coverage with projected virtual objective vectors |
 | MOEA-DD | [`MOEADD`](moeadd.md) | Balance dominance ranks with decomposition and isolated regions |
 | MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
+| MOPSO-CD | [`MOPSOCD`](mopsocd.md) | Use opposite tails of the crowding distribution for guidance and deletion |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | one-by-one EA | [`OneByOneEA`](onebyoneea.md) | Select one point at a time and defer neighbors and dominated points |
