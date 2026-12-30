@@ -7,6 +7,10 @@
 
 MetaMoo is a Python library for multi-objective and many-objective optimization. Define a vector of objectives, search for non-dominated solutions and inspect the trade-offs between them.
 
+## 🧪 Development for 0.3.0
+
+The [algorithm catalogue](docs/methods/index.md) links each method to its paper, implementation notes, tests and a runnable example. Install this checkout to try the development API.
+
 ## 📊 Benchmarks
 
 [Read the 30-seed comparison with pymoo](https://metamoo.readthedocs.io/en/latest/results/). The report covers ZDT1–6 and DTLZ1–7, plus DTLZ1–4 with 5, 8, 10 and 15 objectives. It includes hypervolume, IGD, runtime, paired Wilcoxon tests and replay instructions.

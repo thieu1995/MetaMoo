@@ -1,0 +1,16 @@
+# Algorithm catalogue
+
+This catalogue tracks the 0.3.0 review of 221 multi-objective methods. Entries link to runnable examples, targeted tests and primary publications. Each page distinguishes the algorithm in the paper from implementation choices in MetaMoo. Install the development checkout with `python -m pip install -e .`.
+
+## Reading the comparisons
+
+The reference for the MATLAB review is the 2023 PlatEMO snapshot. We read the algorithms and their helpers, and implement their mathematical mechanisms in MetaMoo's Python API. The examples and tests run without MATLAB or access to the snapshot. A comparison of source and equations does not imply identical stochastic trajectories or a reproduction of a paper's experiments. Where only part of a paper is accessible, the method page describes the scope of the check.
+
+Unless a method says otherwise, decision vectors use MetaMoo's encoded space. Selection minimizes internal costs. Reported objectives retain their original signs. A run starts with the initialization evaluations, then performs `epoch` updates. Use `model.nfe_counter` when comparing algorithms whose update sizes differ. Set a seed for repeatable runs within the same software environment.
+
+Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLAB platform for evolutionary multi-objective optimization](https://doi.org/10.1109/MCI.2017.2742868), IEEE Computational Intelligence Magazine 12(4), 2017, pp. 73–87.
+
+## Methods
+
+| MATLAB method | Python class | Main mechanism |
+|---|---|---|

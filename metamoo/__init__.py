@@ -4,7 +4,7 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-__version__ = "0.2.0"
+__version__ = "0.3.0.dev0"
 
 from metamoo.algorithms.age2 import AGEMOEA2
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2

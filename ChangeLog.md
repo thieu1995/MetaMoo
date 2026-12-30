@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 0.3.0.dev0 — In development
+
+- Add a [method catalogue](docs/methods/index.md) with references, comparison notes and runnable examples for the algorithm review.
+
 ## 0.2.0 — 2026-12-29
 
 ### Evaluation and performance
