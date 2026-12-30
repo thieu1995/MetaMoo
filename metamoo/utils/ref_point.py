@@ -50,14 +50,15 @@ def reference_directions(n_objs, n_divisions, ref_dirs, pop_size):
     return points / points.sum(axis=1, keepdims=True)
 
 
-def normalized_intercepts(costs, ideal=None):
-    """Translate to the ideal and fit axis intercepts through ASF extremes."""
+def intercept_scale(costs, ideal=None, previous=None):
+    """Fit the hyperplane through ASF extremes and return positive axis scales."""
     costs = np.asarray(costs, dtype=float)
     origin = costs.min(axis=0) if ideal is None else ideal
     shifted = costs - origin
     m = costs.shape[1]
     weights = np.maximum(np.eye(m), 1e-6)
-    extremes = shifted[[np.argmin(np.max(shifted / w, axis=1)) for w in weights]]
+    search = shifted if previous is None else shifted / np.where(previous > 0, previous, 1)
+    extremes = shifted[[np.argmin(np.max(search / w, axis=1)) for w in weights]]
     span = np.abs(shifted).max(axis=0)
     scale = span
     try:
@@ -68,4 +69,11 @@ def normalized_intercepts(costs, ideal=None):
                 scale = intercepts
     except np.linalg.LinAlgError:
         pass
-    return shifted / np.where(scale > 0, scale, 1)
+    return np.where(scale > 0, scale, 1)
+
+
+def normalized_intercepts(costs, ideal=None):
+    """Translate to the ideal and scale by fitted axis intercepts."""
+    costs = np.asarray(costs, dtype=float)
+    origin = costs.min(axis=0) if ideal is None else ideal
+    return (costs - origin) / intercept_scale(costs, origin)

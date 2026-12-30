@@ -19,6 +19,7 @@ from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.moead import MOEAD
 from metamoo.algorithms.moead_de import MOEADDE
 from metamoo.algorithms.moead_dra import MOEADDRA
+from metamoo.algorithms.moead_du import MOEADDU
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.nsde import NSDE
