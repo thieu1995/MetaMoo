@@ -72,6 +72,7 @@ from metamoo.algorithms.spear import SPEAR
 from metamoo.algorithms.sra import SRA
 from metamoo.algorithms.theta_dea import ThetaDEA
 from metamoo.algorithms.truthful_nsga2 import TruthfulNSGA2
+from metamoo.algorithms.vaea import VaEA
 from metamoo.core.crossover import (
     ArithmeticCrossover,
     Crossover,

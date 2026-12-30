@@ -68,3 +68,4 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |
 | SRA | [`SRA`](sra.md) | Stochastically rank solutions by additive epsilon and shift-based density |
 | t-DEA | [`ThetaDEA`](theta_dea.md) | Rank candidates within reference clusters using theta dominance |
+| VaEA | [`VaEA`](vaea.md) | Fill angular gaps and replace near-collinear points by better converged neighbors |
