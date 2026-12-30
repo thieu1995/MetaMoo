@@ -45,8 +45,11 @@ class MOEADDRA(MOEADDE):
             chosen = self.allocate()
             self.visits[chosen] += 1
             yield from chosen
-            self.tick += 1
-            if self.tick % self.utility_period == 0:
-                current = self.scalarize(self.costs, np.arange(self.pop_size))
-                self.utility = updated_utility(self.utility, self.previous, current)
-                self.previous = current
+            self.refresh_utility()
+
+    def refresh_utility(self):
+        self.tick += 1
+        if self.tick % self.utility_period == 0:
+            current = self.scalarize(self.costs, np.arange(self.pop_size))
+            self.utility = updated_utility(self.utility, self.previous, current)
+            self.previous = current
