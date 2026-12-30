@@ -76,6 +76,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | PESA-II | [`PESA2`](pesa2.md) | Choose occupied objective cells before choosing parents |
 | POCEA | [`POCEA`](pocea.md) | Generate paired offspring from reference-vector neighborhoods |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
+| r-NSGA-II | [`RNSGA2`](rnsga2.md) | Refine Pareto ties by weighted distance to aspiration points |
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | S-ECSO | [`SECSO`](secso.md) | Promote sparse decisions before competitions among three sub-swarms |

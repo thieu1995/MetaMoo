@@ -56,3 +56,23 @@ class RankedGA(GeneticOptimizer):
 
     def evolve(self, epoch):
         self.select(self.pop.agents + self.children(*self.mating()), epoch)
+
+
+def peel(relation, choose=None):
+    """Extract fronts, optionally deferring some current nondominated candidates."""
+    incoming = relation.sum(axis=0)
+    ranks = np.full(len(relation), -1)
+    for layer in range(len(ranks)):
+        eligible = np.flatnonzero((ranks < 0) & (incoming == 0))
+        if not len(eligible):
+            if (ranks < 0).any():
+                raise ValueError("Cyclic dominance relation")
+            break
+        ids = eligible if choose is None else choose(eligible)
+        ranks[ids] = layer
+        incoming -= relation[ids].sum(axis=0)
+    return ranks
+
+
+def crowding_by_rank(f, ranks):
+    return scores_from_fronts(f, [np.flatnonzero(ranks == i) for i in np.unique(ranks)])
