@@ -36,6 +36,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
+| EDN-ARMOEA | [`EDNARMOEA`](ednarmoea.md) | Select expensive evaluations using dropout uncertainty and adaptive reference coverage |
 | EIM-EGO | [`EIMEGO`](eimego.md) | Evaluate the expected improvement matrix against every current Pareto point |
 | EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |

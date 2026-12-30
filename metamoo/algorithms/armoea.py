@@ -61,6 +61,7 @@ class ARMOEA(GeneticOptimizer):
         points = pop.get_costs()[pop.get_cv() == 0]
         archive = np.unique(np.vstack((self.samples, points)), axis=0)
         self.references = self.weights
+        self.coverage = 0.0
         if not len(archive):
             return
         self.samples = archive[front_indices(archive, 1)[0]]
@@ -79,6 +80,7 @@ class ARMOEA(GeneticOptimizer):
         d = projected_distances(f, rays)
         winners = np.unique(d.argmin(axis=0))
         valid = rays[np.unique(d[winners].argmin(axis=1))]
+        self.coverage = len(valid) / len(rays)
         keep = spread(f, winners, 3 * len(rays))
         self.samples = self.samples[keep]
         pool = np.vstack((valid, f[keep]))
