@@ -42,6 +42,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | DAEA | [`DAEA`](daea.md) | Select binary feature subsets while limiting duplicate objective pairs |
 | DCNSGA-III | [`DCNSGA3`](dcnsga3.md) | Tighten a separate dynamic boundary for each constraint |
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
+| DN-NSGA-II | [`DNNSGA2`](dnnsga2.md) | Compete against nearby decisions and preserve separated designs during survival |
 | DNSGA-II | [`DNSGA2`](dnsga2.md) | Detect environmental changes and restart a fraction of NSGA-II |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
