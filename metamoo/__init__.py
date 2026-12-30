@@ -171,6 +171,7 @@ from metamoo.algorithms.tsnsga2 import TSNSGA2
 from metamoo.algorithms.twoarch2 import TwoArch2
 from metamoo.algorithms.vaea import VaEA
 from metamoo.algorithms.wof import WOF
+from metamoo.algorithms.wvmoeap import WVMOEAP
 from metamoo.core.crossover import (
     ArithmeticCrossover,
     Crossover,
