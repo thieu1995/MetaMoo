@@ -122,6 +122,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | NSGA-II-DTI | [`NSGA2DTI`](nsga2dti.md) | Optimize mean effective objectives over perturbations of each design |
 | NSGA-II-SDR | [`NSGA2SDR`](nsga2sdr.md) | Strengthen dominance by comparing convergence within adaptive angular niches |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
+| NSLS | [`NSLS`](nsls.md) | Search in opposite coordinate directions and keep distant trade-offs |
 | one-by-one EA | [`OneByOneEA`](onebyoneea.md) | Select one point at a time and defer neighbors and dominated points |
 | ParEGO | [`ParEGO`](parego.md) | Search for expected improvement under random augmented Chebyshev weights |
 | PB-NSGA-III | [`PBNSGA3`](pbnsga3.md) | Use a Pareto front of convergence and novelty to select expensive evaluations |

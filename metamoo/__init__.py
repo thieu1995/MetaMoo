@@ -122,6 +122,7 @@ from metamoo.algorithms.nsga2arsbx import NSGA2ARSBX
 from metamoo.algorithms.nsga2dti import NSGA2DTI
 from metamoo.algorithms.nsga2sdr import NSGA2SDR
 from metamoo.algorithms.nsga3 import NSGA3
+from metamoo.algorithms.nsls import NSLS
 from metamoo.algorithms.onebyoneea import OneByOneEA
 from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbnsga3 import PBNSGA3
