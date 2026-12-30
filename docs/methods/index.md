@@ -77,6 +77,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | I-SIBEA | [`ISIBEA`](isibea.md) | Steer hypervolume selection with accepted and rejected trade-offs |
 | I-SMOA | [`ISMOA`](ismoa.md) | Iteratively refine a supervised front one sample at a time |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
+| ICMA | [`ICMA`](icma.md) | Use a constraint-aware ratio indicator and a second mating archive |
 | IMTCMO | [`IMTCMO`](imtcmo.md) | Mix angular neighbours and elite differential trials in two tasks |
 | Izui | [`Izui`](izui.md) | Infer scalarization weights by linear programming and take bounded gradient steps |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
