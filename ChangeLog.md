@@ -36,6 +36,15 @@
 - **Sparsity and feature selection** · MPMMEA splits and merges mask populations. PMMOEA mines containment patterns. MSKEA combines probes with cumulative elite votes. [DAEA](docs/methods/daea.md) balances feature counts and validation error using a fixed train and validation split.
 - **Selection** · CAEAD alternates relaxed and tightening phases. CMME combines constraint handling with theta ranking. CAMOEA clusters front points. LMPFE fits local surfaces. EFRRR restricts scalar competitions and DMOEAeC rotates the primary objective.
 
+### 🧮 Local search, models and shared decisions
+
+- **Differentiable problems** · [FRCGM](docs/methods/frcgm.md) runs parallel scalarizations. Izui infers weights and MOSD searches for a common descent direction. MOEGS estimates directions by sampling. MOCGDE treats aligned and conflicting coordinates separately.
+- **Local improvement and variation** · [MTS](docs/methods/mts.md) grades three searches per trajectory. NSLS uses two-sided steps. CCGDE3, MyODEMR and EMyOC offer differential search with different selection policies. CPSMOEA classifies several trials before evaluating one per parent.
+- **Decision and objective geometry** · DWU weights decision distances by dominance. RMMEDA learns local principal subspaces. [GFMMOEA](docs/methods/gfmmoea.md) fits a power surface, HEA measures hyper-dominance and HpaEA estimates local hyperplanes. WVMOEAP supports multiple preference regions.
+- **Evaluation budgets** · [SMOA](docs/methods/smoa.md) predicts a batch and ISMOA updates after each observation. EMMOEA models expected improvement of an indicator. RGAM12 and RGAM22 distinguish individual constraint models from one aggregate response.
+- **Large designs** · DGEA separates directional offspring generation from survivor selection. FLEA samples directions in two kinds of neighborhoods. [FDV](docs/methods/fdv.md) supports five base optimizers and gradually restores full precision.
+- **Multitasking** · [MOMFEA](docs/methods/momfea.md) uses a fixed transfer rate. MOMFEAII estimates one per pair. Both return separate fronts and count evaluations across tasks. C3M handles constraints in stages. MTCMO and IMTCMO use a dynamic auxiliary population for one constrained problem.
+
 ### ⚙️ Problem definition and evaluation accounting
 
 - Pass `constraints` or `constraints_batch` for inequalities expressed as signed residuals. A value at or below zero satisfies a constraint. Inspect `agent.violations`, `agent.cv` and `agent.feasible` before selecting a solution. The [NSGA-II example](examples/algorithms/exam_nsga2.py) combines constraints with a maximized objective.

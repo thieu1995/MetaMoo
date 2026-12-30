@@ -28,6 +28,11 @@ python examples/algorithms/exam_nsga2.py
 | Track a moving target | [DNSGA2](algorithms/exam_dnsga2.py) and [SGEA](algorithms/exam_sgea.py) | Reset the environment at epoch zero and check `solver.changes` |
 | Keep alternatives at equal cost | [CMMO](algorithms/exam_cmmo.py) and [HREA](algorithms/exam_hrea.py) | Count designs on both sides of the origin |
 | Search in fewer dimensions | [LCSA](algorithms/exam_lcsa.py) and [WOF](algorithms/exam_wof.py) | Include evaluations in the reduced space in the budget |
+| Reuse an existing decision matrix | [SMOA](algorithms/exam_smoa.py) and [I-SMOA](algorithms/exam_ismoa.py) | Initial designs are evaluated again. Compare the sorted decisions after batch or sequential infill |
+| Solve two tasks at once | [MO-MFEA-II](algorithms/exam_momfeaii.py) | Read one front per task and inspect the final transfer matrix |
+| Model constraint violations | [RGA-M1-2](algorithms/exam_rgam12.py) and [RGA-M2-2](algorithms/exam_rgam22.py) | Hold the seed and budget fixed to compare separate and aggregate models |
+| Try local search | [MTS](algorithms/exam_mts.py) and [NSLS](algorithms/exam_nsls.py) | Compare actual evaluations. A single grid search may perform many calls |
+| Specify regions of interest | [WV-MOEA-P](algorithms/exam_wvmoeap.py) | Give each group its own row of weights in objective order |
 
 See the [full catalogue](../docs/methods/index.md) for citations and per-method parameters.
 

@@ -81,6 +81,11 @@ Here the exact Pareto set is the interval [0, 1]. Moving along it improves one o
 | Distinct decisions with similar objectives | `CMMO`, `CoMMEA`, `HREA`, `DNNSGA2` | [Sensor placement](docs/methods/commea.md) |
 | Changing objectives or constraints | `DNSGA2`, `SGEA` | [A moving target](docs/methods/dnsga2.md) |
 | Feature count versus prediction error | `DAEA` | [Binary feature selection](docs/methods/daea.md) |
+| Previously evaluated designs | `SMOA`, `ISMOA` | [Fill gaps one design at a time](docs/methods/ismoa.md) |
+| Multiple related tasks | `MOMFEA`, `MOMFEAII` | [Learn when to share information](docs/methods/momfeaii.md) |
+| Many real variables | `DGEA`, `FLEA`, `FDV` | [Adjust decision precision](docs/methods/fdv.md) |
+| Expensive constraints | `RGAM12`, `RGAM22` | [Model violation separately](docs/methods/rgam12.md) |
+| Smooth objectives | `FRCGM`, `MOSD`, `Izui` | [Find a common descent direction](docs/methods/mosd.md) |
 
 See the [NSGA-II family guide](docs/README.md#similar-names-in-the-nsga-ii-family) for the differences between dynamic population growth, environmental change detection and decision-space niching.
 
@@ -149,7 +154,7 @@ if feasible:
 
 All objectives default to minimization. Use `directions` to keep rewards positive in results and plots. Return a vector of signed residuals from `constraints` or one row per candidate from `constraints_batch`. Check the method page for constraint support.
 
-### Limit expensive evaluations
+### Add one expensive observation per round
 
 ```python
 from metamoo import ParEGO
@@ -163,6 +168,26 @@ print("Observed trade-offs", len(solver.best_front))
 ```
 
 Here `inner` controls the genetic search on the model. Each predicted candidate costs no additional call to the real objective. For a vectorized objective see the [batch evaluation example](examples/exam_batch.py).
+
+### Solve two related tasks in one run
+
+Use a separate `Problem` for each task. They can have different numbers of variables and different bounds. The solver shares information through normalized decision coordinates, so put corresponding variables in the same order.
+
+```python
+from metamoo import FloatVar, MOMFEAII, Problem
+
+main = Problem(FloatVar([0, 0], [1, 1]), objectives=lambda x: (x.sum(), (1 - x) @ (1 - x)))
+extra = Problem(FloatVar([0] * 3, [1] * 3), objectives=lambda x: (x.sum(), abs(2 - x.sum())))
+# The two tasks share 24 individuals. Every trial is evaluated on just one task.
+solver = MOMFEAII(epoch=6, pop_size=24, tasks=[extra], seed=42)
+solver.solve(main)
+assert solver.nfe_counter == 24 * 7
+for task, front in zip(("main", "extra"), solver.task_fronts):
+    print(task, "first trade-off", front[0].objectives)
+print("Last transfer probability", solver.transfer[0, 1])
+```
+
+Use [MOMFEA](docs/methods/momfea.md) with `rmp=0.3` for a fixed transfer probability. To handle several constraints on one problem, see [MTCMO](docs/methods/mtcmo.md). It builds its own auxiliary task.
 
 ## 📈 Plot the front and inspect progress
 
