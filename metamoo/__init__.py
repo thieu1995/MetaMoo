@@ -54,6 +54,7 @@ from metamoo.algorithms.emmoea import EMMOEA
 from metamoo.algorithms.emyoc import EMyOC
 from metamoo.algorithms.ens_moead import ENSMOEAD
 from metamoo.algorithms.epsilonmoea import EpsilonMOEA
+from metamoo.algorithms.fdv import FDV
 from metamoo.algorithms.flea import FLEA
 from metamoo.algorithms.frcgm import FRCGM
 from metamoo.algorithms.gde3 import GDE3

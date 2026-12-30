@@ -58,6 +58,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | EMMOEA | [`EMMOEA`](emmoea.md) | Select expensive evaluations by expected indicator improvement |
 | EMyO-C | [`EMyOC`](emyoc.md) | Cluster normalized objective directions and keep the nearest design to the ideal per cluster |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
+| FDV | [`FDV`](fdv.md) | Refine a fuzzy grid before switching to full precision |
 | FLEA | [`FLEA`](flea.md) | Sample large decision spaces along reference directions |
 | FRCG-M | [`FRCGM`](frcgm.md) | Run Fletcher–Reeves conjugate gradients on parallel weighted sums |
 | g-NSGA-II | [`GNSGA2`](gnsga2.md) | Prioritize solutions Pareto-comparable to an aspiration point |
