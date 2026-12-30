@@ -206,6 +206,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | S-NSGA-II | [`SNSGA2`](snsga2.md) | Sample sparse stripes and vary values separately from zero patterns |
 | S3-CMA-ES | [`S3CMAES`](s3cmaes.md) | Optimize interaction groups with small covariance-adapting subpopulations |
 | SGEA | [`SGEA`](sgea.md) | Combine steady-state updates and generational elitism in changing environments |
+| SGECF | [`SGECF`](sgecf.md) | Sparsity-guided elitist coevolution |
 | SIBEA | [`SIBEA`](sibea.md) | Iteratively remove the least valuable indicator contributor at the worst dominance rank |
 | SIBEA-kEMOSS | [`SIBEAkEMOSS`](sibea_kemoss.md) | Periodically select a small objective subset for SIBEA |
 | SLMEA | [`SLMEA`](slmea.md) | Cluster sparse decision masks by activation patterns |

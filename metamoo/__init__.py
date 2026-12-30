@@ -206,6 +206,7 @@ from metamoo.algorithms.s3cmaes import S3CMAES
 from metamoo.algorithms.scdas import SCDAS
 from metamoo.algorithms.secso import SECSO
 from metamoo.algorithms.sgea import SGEA
+from metamoo.algorithms.sgecf import SGECF
 from metamoo.algorithms.sibea import SIBEA
 from metamoo.algorithms.sibea_kemoss import SIBEAkEMOSS
 from metamoo.algorithms.slmea import SLMEA
