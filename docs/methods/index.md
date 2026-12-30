@@ -77,6 +77,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MaOEA-R&D | [`MaOEARD`](maoeard.md) | Find target points in balanced groups and spread solutions inside their objective bounds |
 | MMEA-WI | [`MMEAWI`](mmeawi.md) | Weight the additive epsilon indicator by decision-space proximity |
 | MMOPSO | [`MMOPSO`](mmopso.md) | Alternate decomposition guides and random archive guides with genetic search |
+| MO-EGS | [`MOEGS`](moegs.md) | Estimate descent directions from Gaussian probes and adapt the exploration scale |
 | MO_Ring_PSO_SCD | [`RingPSOSCD`](ringpsoscd.md) | Maintain personal and ring archives using crowding in two spaces |
 | MOCell | [`MOCell`](mocell.md) | Mate inside toroidal neighborhoods and feed archive solutions back to cells |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
