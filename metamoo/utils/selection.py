@@ -12,7 +12,7 @@ def normalize(values):
 
 def unit(rows):
     """Normalize rows to unit length, leaving the origin at zero."""
-    norms = np.linalg.norm(rows, axis=1, keepdims=True)
+    norms = np.linalg.norm(rows, axis=-1, keepdims=True)
     return rows / np.where(norms > 0, norms, 1)
 
 
