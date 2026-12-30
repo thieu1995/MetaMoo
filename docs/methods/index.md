@@ -97,6 +97,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | Izui | [`Izui`](izui.md) | Infer scalarization weights by linear programming and take bounded gradient steps |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | KnEA | [`KnEA`](knea.md) | Prefer knees of each nondominated front within adaptive neighborhoods |
+| KTA2 | [`KTA2`](kta2.md) | Kriging-assisted two-archive search |
 | LCSA | [`LCSA`](lcsa.md) | Alternate decision-space evolution with a search over linear combinations of the population |
 | LERD | [`LERD`](lerd.md) | Evolve binary variable partitions as a second optimization problem |
 | LMEA | [`LMEA`](lmea.md) | Cluster decision variables by their effect on objective vectors |
