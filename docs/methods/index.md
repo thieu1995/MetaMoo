@@ -115,6 +115,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | PeEA | [`PeEA`](peea.md) | Estimate front curvature and reward solutions separated by dimensional margin |
 | PESA-II | [`PESA2`](pesa2.md) | Choose occupied objective cells before choosing parents |
 | PICEA-g | [`PICEAg`](piceag.md) | Coevolve candidate solutions and aspirational objective vectors |
+| PM-MOEA | [`PMMOEA`](pmmoea.md) | Mine upper and lower activity patterns to guide sparse offspring |
 | POCEA | [`POCEA`](pocea.md) | Generate paired offspring from reference-vector neighborhoods |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
 | PREA | [`PREA`](prea.md) | Estimate a promising region using directed relative improvements |

@@ -115,6 +115,7 @@ from metamoo.algorithms.pbrvea import PBRVEA
 from metamoo.algorithms.peea import PeEA
 from metamoo.algorithms.pesa2 import PESA2
 from metamoo.algorithms.piceag import PICEAg
+from metamoo.algorithms.pmmoea import PMMOEA
 from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
 from metamoo.algorithms.prea import PREA
