@@ -21,6 +21,7 @@ from metamoo.algorithms.bico import BiCo
 from metamoo.algorithms.bige import BiGE
 from metamoo.algorithms.caead import CAEAD
 from metamoo.algorithms.camoea import CAMOEA
+from metamoo.algorithms.ccgde3 import CCGDE3
 from metamoo.algorithms.ccmo import CCMO
 from metamoo.algorithms.cdpea import CDPEA
 from metamoo.algorithms.cmme import CMME

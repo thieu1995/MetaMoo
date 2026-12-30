@@ -31,6 +31,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
 | CA-MOEA | [`CAMOEA`](camoea.md) | Fit reference points to irregular fronts with Ward clustering |
 | CAEAD | [`CAEAD`](caead.md) | Alternate relaxation and tightening in a constrained helper population |
+| CCGDE3 | [`CCGDE3`](ccgde3.md) | Cooperate across two randomly partitioned variable groups using GDE3 |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
 | CMME | [`CMME`](cmme.md) | Combine constraint-aware strength, regional density and theta dominance |
 | CMMO | [`CMMO`](cmmo.md) | Share offspring between joint-space and decision-space populations |
