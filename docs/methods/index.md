@@ -178,6 +178,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RPEA | [`RPEA`](rpea.md) | Shift sparsely populated front points and match survivors to the resulting targets |
 | RSEA | [`RSEA`](rsea.md) | Balance convergence and diversity on a two-dimensional radial grid |
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
+| RVEA-iGNG | [`RVEAiGNG`](rveaigng.md) | Adapt reference vectors by learning the occupied front geometry |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | S-CDAS | [`SCDAS`](scdas.md) | Refine each Pareto layer using self-controlled dominance areas |
 | S-ECSO | [`SECSO`](secso.md) | Promote sparse decisions before competitions among three sub-swarms |
