@@ -20,6 +20,14 @@
 | Sparse problems | [SparseEA](docs/methods/sparseea.md) probes individual coordinates and evolves activity masks. SparseEA2 links mask mutation to grouped real variables. SNSGA2 varies the fraction of nonzero coordinates. |
 | Expensive evaluations | [ParEGO](docs/methods/parego.md), EIMEGO, MultiObjectiveEGO and SMSEGO select true evaluations through surrogate acquisition functions. KRVEA, PBRVEA and PBNSGA3 support batches. ADSAPSO fits only selected variables. |
 
+### 🔬 Choosing a search strategy
+
+- **Expensive models** · [MOEADEGO](docs/methods/moeadego.md) fits local Gaussian processes near cluster centers. [ABSAEA](docs/methods/absaea.md) schedules angle penalties. [EDNARMOEA](docs/methods/ednarmoea.md) samples a dropout network to estimate uncertainty. All three distinguish model predictions from real evaluations.
+- **Reference sets and IGD** · [ARMOEA](docs/methods/armoea.md) adapts rays. [MOEAIGDNS](docs/methods/moeaigdns.md) uses archived points directly. [MaOEAIGD](docs/methods/maoeaigd.md) estimates extremes before solving a minimum-cost assignment. Its preliminary generations contribute to the evaluation counter.
+- **Geometry** · MaOEACSS and MaOEADDFC combine convergence with angular or directional crowding. MaOEAIT searches a learned decision subspace. MaOEARD locates target points before restarting. [KnEA](docs/methods/knea.md) identifies knees within each front. PeEA estimates curvature and PREA filters a promising region.
+- **Spacing and decomposition** · RSEA projects objectives onto a planar grid. RPEA shifts references along individual axes. MOEAPC relocates solutions between polar cells. MSEA changes its steady-state rule as spacing improves. [MSOPS2](docs/methods/msops2.md) generates targets automatically, while [MOMBI2](docs/methods/mombi2.md) adapts R2 normalization using recent nadir variance.
+- **Preferences, constraints and disturbances** · PICEAg coevolves aspiration vectors. TiGE2 balances performance and violation. [CDPEA](docs/methods/cdpea.md) shares offspring across two populations. MOEARE records repeated disturbances. CNSDEDVC classifies variables by their sensitivity before allocating differential evolution trials.
+
 ### ⚙️ Problem definition and evaluation accounting
 
 - Pass `constraints` or `constraints_batch` for inequalities expressed as signed residuals. A value at or below zero satisfies a constraint. Inspect `agent.violations`, `agent.cv` and `agent.feasible` before selecting a solution. The [NSGA-II example](examples/algorithms/exam_nsga2.py) combines constraints with a maximized objective.
@@ -31,6 +39,8 @@
 - Carry splitting-front crowding scores into NSGA-II mating. NSGA-III tracks the feasible ideal, uses feasibility tournaments for constrained problems and protects intercept fitting against degenerate fronts.
 - Update GDE3 trial acceptance, violation-space ranking and iterative crowding truncation. Preserve the distinction between raw objectives and minimization costs across mixed-direction runs.
 - Handle zero-width grids, tied columns, singular intercept fits and tiny projected vectors. Test the boundary and interior formulas of distance-based selection separately.
+- Check enhanced IGD contributions against explicit leave-one-out calculations. Use the corrected nearest and second-nearest costs in both ARMOEA selection phases. Keep one contribution per newly active solution even when it covers multiple targets.
+- Compute MSOPS2 angular scores in log space and compare each valid solution with a different valid competitor. Handle unmet PICEAg goals and inactive TiGE2 constraints without division by zero.
 - Keep the original `MOPSO` class available. Choose `GridMOPSO` explicitly to enable the adaptive grid repository. Keep `AGEMOEA2` for the geometry-based solver and use `AGEII` for the approximation algorithm.
 
 ### 🧪 Tests and reproducibility

@@ -73,6 +73,9 @@ Here the exact Pareto set is the interval [0, 1]. Moving along it improves one o
 | Many zero decision variables | `SparseEA`, `SparseEA2`, `SNSGA2` | [Joint mask and value mutation](docs/methods/sparseea2.md) |
 | A preferred part of the front | `GNSGA2`, `RNSGA2`, `ISIBEA` | [Two aspiration points](docs/methods/rnsga2.md) |
 | Selection by indicator contribution | `IBEA`, `HypE`, `SMSEMOA` | [Hypervolume selection](docs/methods/smsemoa.md) |
+| Knee points for a shorter decision list | `KnEA` | [Adaptive neighborhoods](docs/methods/knea.md) |
+| Uncertain decision variables | `MOEARE`, `NSGA2DTI`, `CNSDEDVC` | [Perturbation sensitivity](docs/methods/cnsdedvc.md) |
+| Adaptive reference targets | `ARMOEA`, `RPEA`, `MOMBI2` | [Enhanced IGD](docs/methods/armoea.md) |
 
 ### Swap classes on the same problem
 
@@ -93,6 +96,28 @@ for solver in solvers:
 ```
 
 These short runs demonstrate the API. Front size alone cannot tell you which solver converged better. For a benchmark, match evaluation budgets, use the same reference data and run multiple seeds.
+
+### Set a limit on expensive evaluations
+
+Suppose a simulation takes several minutes. Use a surrogate to explore many candidates between calls. Here the initial design costs 30 evaluations, followed by at most three new designs in each of four rounds.
+
+```python
+from metamoo import EDNARMOEA
+from metamoo.core.benchmark import get_zdt1_problem
+
+# Stand in for a costly real-valued problem with two objectives.
+problem = get_zdt1_problem()
+solver = EDNARMOEA(
+    epoch=4, pop_size=24, initial=30, batch=3, seed=42,
+    inner=3, steps=12, draws=10,  # Small network training and prediction budgets for this demo.
+)
+solver.solve(problem)
+assert solver.nfe_counter <= 42
+print("Real evaluations", solver.nfe_counter)
+print("One evaluated trade-off", solver.best_front[0].objectives)
+```
+
+`pop_size` controls the number of candidates in each surrogate generation. Increase `inner` to search the surrogate for longer or `draws` to estimate predictive uncertainty with more samples. Both changes cost compute time without increasing the upper bound on real evaluations. See [EDN-ARMOEA](docs/methods/ednarmoea.md) for the model assumptions.
 
 ### Minimize cost and maximize yield under constraints
 

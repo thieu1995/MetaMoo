@@ -18,6 +18,10 @@ python examples/algorithms/exam_nsga2.py
 | Compare convergence and spread | [Front evolution](visualizer/exam_progress.py) | Compare recorded approximations with the ZDT1 reference |
 | Search five objectives | [NSGA-III](algorithms/exam_nsga3.py) | Change `n_objs`, population size and reference divisions together |
 | Use a small evaluation budget | [ParEGO](algorithms/exam_parego.py) | Count initial designs and infill separately from predictions |
+| Batch expensive evaluations | [EDN-ARMOEA](algorithms/exam_ednarmoea.py) | Check that only actual observations reach the archive |
+| Find knee points | [KnEA](algorithms/exam_knea.py) | Match `solver.knees` to the order of `solver.pop.agents` |
+| Perturb uncertain inputs | [MOEA-RE](algorithms/exam_moeare.py) | Compare nominal outputs with the sums stored in `solver.records` |
+| Explore two constrained populations | [c-DPEA](algorithms/exam_cdpea.py) | Compare `solver.pop.get_cv()` and `solver.auxiliary.get_cv()` |
 | Inspect sparse decisions | [SparseEA2](algorithms/exam_sparseea2.py) | Inspect `solver.mask` beside `solver.values` |
 | Pick swarm leaders manually | [IMOPSO](exam_imopso.py) | Add `--gui` for the Tk dialog. The default uses a callback |
 
