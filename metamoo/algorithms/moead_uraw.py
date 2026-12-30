@@ -64,17 +64,19 @@ class MOEADURAW(MOEADDE):
             return MOEAD.propose(self, i, indices)
         return super().propose(i, indices)
 
-    def redistribute(self):
+    def redistribute(self, offset=0.0):
         count = min(math.ceil(self.rate * self.pop_size), len(self.external), self.pop_size - 1)
         keep = sparse_subset(self.costs, self.pop_size - count, self.k)
         values = np.array([a.costs for a in self.external])
         add = fill_gaps(self.costs[keep], values, count, self.k)
         self.pop = Population([self.pop.agents[j] for j in keep] + [self.external[j].copy() for j in add])
-        self.set_weights(np.vstack((self.weights[keep], reciprocal_weights(values[add] - self.ideal))))
+        self.set_weights(
+            np.vstack((self.weights[keep], reciprocal_weights(values[add] - self.ideal + offset)))
+        )
         self.costs = self.pop.get_costs()
         self.adjustments += 1
 
-    def evolve(self, epoch):
+    def sweep(self):
         children = []
         for i in range(self.pop_size):
             pool = self.mating_pool(i)
@@ -82,6 +84,10 @@ class MOEADURAW(MOEADDE):
             self.offer(child, pool)
             children.append(child)
         self.update_archive(children)
+        return children
+
+    def evolve(self, epoch):
+        children = self.sweep()
         if epoch < 0.9 * self.epoch:
             self.external = sparse_front(self.external + children, 2 * self.pop_size, self.k)
             if epoch % self.period == 0:

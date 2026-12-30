@@ -23,6 +23,7 @@ from metamoo.algorithms.moead_de import MOEADDE
 from metamoo.algorithms.moead_dra import MOEADDRA
 from metamoo.algorithms.moead_du import MOEADDU
 from metamoo.algorithms.moead_stm import MOEADSTM
+from metamoo.algorithms.moead_ur import MOEADUR
 from metamoo.algorithms.moead_uraw import MOEADURAW
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
