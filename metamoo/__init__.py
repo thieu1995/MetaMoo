@@ -234,6 +234,7 @@ from metamoo.algorithms.truthful_nsga2 import TruthfulNSGA2
 from metamoo.algorithms.tsnsga2 import TSNSGA2
 from metamoo.algorithms.tsti import TSTI
 from metamoo.algorithms.twoarch2 import TwoArch2
+from metamoo.algorithms.urcmo import URCMO
 from metamoo.algorithms.vaea import VaEA
 from metamoo.algorithms.wof import WOF
 from metamoo.algorithms.wvmoeap import WVMOEAP
