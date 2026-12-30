@@ -38,6 +38,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CMMO | [`CMMO`](cmmo.md) | Share offspring between joint-space and decision-space populations |
 | CMOCSO | [`CMOCSO`](cmocso.md) | Share offspring between a constrained competitive swarm and a cooperative genetic population |
 | CMOEA-MS | [`CMOEA_MS`](cmoea_ms.md) | Switch between joint density–violation ranking and constraint priority |
+| CMOEMT | [`CMOEMT`](cmoemt.md) | Transfer designs between three tasks with different constraint handling |
 | CMOPSO | [`CMOPSO`](cmopso.md) | Choose a guide for each particle by angular competition between elites |
 | CNSDE-DVC | [`CNSDEDVC`](cnsdedvc.md) | Classify variables by perturbation sensitivity and alternate two differential searches |
 | CoMMEA | [`CoMMEA`](commea.md) | Search for global and local Pareto sets with two cooperating populations |

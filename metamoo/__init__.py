@@ -30,6 +30,7 @@ from metamoo.algorithms.cmmo import CMMO
 from metamoo.algorithms.cmocso import CMOCSO
 from metamoo.algorithms.cmoea_ms import CMOEA_MS
 from metamoo.algorithms.cmoead import CMOEAD
+from metamoo.algorithms.cmoemt import CMOEMT
 from metamoo.algorithms.cmopso import CMOPSO
 from metamoo.algorithms.cnsdedvc import CNSDEDVC
 from metamoo.algorithms.commea import CoMMEA
