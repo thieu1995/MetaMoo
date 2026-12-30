@@ -21,6 +21,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
+| MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
