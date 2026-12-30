@@ -26,6 +26,7 @@ from metamoo.algorithms.emcmo import EMCMO
 from metamoo.algorithms.ens_moead import ENSMOEAD
 from metamoo.algorithms.gde3 import GDE3
 from metamoo.algorithms.grea import GrEA
+from metamoo.algorithms.gridmopso import GridMOPSO
 from metamoo.algorithms.hype import HypE
 from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.imopso import IMOPSO
