@@ -123,6 +123,7 @@ from metamoo.algorithms.mpsod import MPSOD
 from metamoo.algorithms.msea import MSEA
 from metamoo.algorithms.mskea import MSKEA
 from metamoo.algorithms.msops2 import MSOPS2
+from metamoo.algorithms.mts import MTS
 from metamoo.algorithms.multiobjectiveego import MultiObjectiveEGO
 from metamoo.algorithms.myodemr import MyODEMR
 from metamoo.algorithms.nmpso import NMPSO

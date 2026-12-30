@@ -125,6 +125,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MSEA | [`MSEA`](msea.md) | Switch steady-state selection between convergence, spacing and joint improvement |
 | MSKEA | [`MSKEA`](mskea.md) | Combine single-coordinate probes, front variation and elite mask votes in stages |
 | MSOPS-II | [`MSOPS2`](msops2.md) | Generate target directions and compare solutions with their best valid competitors |
+| MTS | [`MTS`](mts.md) | Grade three local searches along competing trajectories |
 | MultiObjectiveEGO | [`MultiObjectiveEGO`](multiobjectiveego.md) | Fit a local achievement scalarization surrogate along successive reference rays |
 | MyO-DEMR | [`MyODEMR`](myodemr.md) | Restrict differential mutation per coordinate and fill a front from shifted simplex targets |
 | NMPSO | [`NMPSO`](nmpso.md) | Balance convergence and shifted density in a hybrid particle and genetic search |
