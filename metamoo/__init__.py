@@ -91,6 +91,7 @@ from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lcsa import LCSA
 from metamoo.algorithms.lmea import LMEA
 from metamoo.algorithms.lmocso import LMOCSO
+from metamoo.algorithms.lmoeads import LMOEADS
 from metamoo.algorithms.lmpfe import LMPFE
 from metamoo.algorithms.lsmof import LSMOF
 from metamoo.algorithms.maoeacss import MaOEACSS

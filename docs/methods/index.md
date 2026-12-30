@@ -93,6 +93,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | LCSA | [`LCSA`](lcsa.md) | Alternate decision-space evolution with a search over linear combinations of the population |
 | LMEA | [`LMEA`](lmea.md) | Cluster decision variables by their effect on objective vectors |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
+| LMOEA-DS | [`LMOEADS`](lmoeads.md) | Sample guides from both bounds before two rounds of reproduction |
 | LMPFE | [`LMPFE`](lmpfe.md) | Fit separate power surfaces to different parts of the evolving Pareto front |
 | LSMOF | [`LSMOF`](lsmof.md) | Optimize distances along paired decision rays using set hypervolume |
 | M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
