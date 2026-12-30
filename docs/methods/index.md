@@ -15,6 +15,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MATLAB method | Python class | Main mechanism |
 |---|---|---|
 | A-NSGA-III | [`ANSGA3`](ansga3.md) | Adaptive simplex directions for crowded NSGA-III niches |
+| BCE-IBEA | [`BCEIBEA`](bce_ibea.md) | Pareto niche exploration coupled to epsilon-IBEA |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
