@@ -33,6 +33,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CAEAD | [`CAEAD`](caead.md) | Alternate relaxation and tightening in a constrained helper population |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
 | CMME | [`CMME`](cmme.md) | Combine constraint-aware strength, regional density and theta dominance |
+| CMMO | [`CMMO`](cmmo.md) | Share offspring between joint-space and decision-space populations |
 | CMOCSO | [`CMOCSO`](cmocso.md) | Share offspring between a constrained competitive swarm and a cooperative genetic population |
 | CMOEA-MS | [`CMOEA_MS`](cmoea_ms.md) | Switch between joint density–violation ranking and constraint priority |
 | CMOPSO | [`CMOPSO`](cmopso.md) | Choose a guide for each particle by angular competition between elites |
