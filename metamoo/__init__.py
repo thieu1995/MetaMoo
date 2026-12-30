@@ -39,6 +39,7 @@ from metamoo.algorithms.dmopso import DMOPSO
 from metamoo.algorithms.dynamic_nsga2 import DynamicNSGA2
 from metamoo.algorithms.eag_moead import EAGMOEAD
 from metamoo.algorithms.ednarmoea import EDNARMOEA
+from metamoo.algorithms.efrrr import EFRRR
 from metamoo.algorithms.eimego import EIMEGO
 from metamoo.algorithms.emcmo import EMCMO
 from metamoo.algorithms.ens_moead import ENSMOEAD
