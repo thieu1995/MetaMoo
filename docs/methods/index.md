@@ -80,6 +80,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MO-EGS | [`MOEGS`](moegs.md) | Estimate descent directions from Gaussian probes and adapt the exploration scale |
 | MO_Ring_PSO_SCD | [`RingPSOSCD`](ringpsoscd.md) | Maintain personal and ring archives using crowding in two spaces |
 | MOCell | [`MOCell`](mocell.md) | Mate inside toroidal neighborhoods and feed archive solutions back to cells |
+| MOCGDE | [`MOCGDE`](mocgde.md) | Combine conjugate gradients on aligned variables with differential trials on conflicting ones |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
 | MOEA-D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |
