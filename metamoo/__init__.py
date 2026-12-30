@@ -70,6 +70,7 @@ from metamoo.algorithms.nsde import NSDE
 from metamoo.algorithms.nsder import NSDER
 from metamoo.algorithms.nsga1 import NSGA1
 from metamoo.algorithms.nsga2 import NSGA2
+from metamoo.algorithms.nsga2arsbx import NSGA2ARSBX
 from metamoo.algorithms.nsga2dti import NSGA2DTI
 from metamoo.algorithms.nsga2sdr import NSGA2SDR
 from metamoo.algorithms.nsga3 import NSGA3
