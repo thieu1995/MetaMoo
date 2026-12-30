@@ -32,6 +32,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CMOPSO | [`CMOPSO`](cmopso.md) | Choose a guide for each particle by angular competition between elites |
 | DCNSGA-III | [`DCNSGA3`](dcnsga3.md) | Tighten a separate dynamic boundary for each constraint |
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
+| e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
 | EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
