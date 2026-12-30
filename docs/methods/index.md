@@ -91,6 +91,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SMPSO | [`SMPSO`](smpso.md) | Constrict particle speeds and limit each component to half its search range |
 | SMS-EGO | [`SMSEGO`](smsego.md) | Use optimistic Kriging predictions to maximize S-metric improvement |
 | SMS-EMOA | [`SMSEMOA`](smsemoa.md) | Delete the smallest exclusive hypervolume contributor on the worst front |
+| SparseEA | [`SparseEA`](sparseea.md) | Learn which variables to activate using one-coordinate probes |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
 | SPEA2 | [`SPEA2`](spea2.md) | Strength fitness and lexicographic archive truncation |
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |
