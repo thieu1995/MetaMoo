@@ -107,6 +107,7 @@ from metamoo.algorithms.pesa2 import PESA2
 from metamoo.algorithms.piceag import PICEAg
 from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
+from metamoo.algorithms.prea import PREA
 from metamoo.algorithms.ringpsoscd import RingPSOSCD
 from metamoo.algorithms.rnsga2 import RNSGA2
 from metamoo.algorithms.rpdnsga2 import RPDNSGA2
