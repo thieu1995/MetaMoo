@@ -21,6 +21,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
+| MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
 | MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
 | MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
 | MOEA-D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
