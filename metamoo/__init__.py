@@ -25,6 +25,7 @@ from metamoo.algorithms.camoea import CAMOEA
 from metamoo.algorithms.ccgde3 import CCGDE3
 from metamoo.algorithms.ccmo import CCMO
 from metamoo.algorithms.cdpea import CDPEA
+from metamoo.algorithms.cmegl import CMEGL
 from metamoo.algorithms.cmme import CMME
 from metamoo.algorithms.cmmo import CMMO
 from metamoo.algorithms.cmocso import CMOCSO
