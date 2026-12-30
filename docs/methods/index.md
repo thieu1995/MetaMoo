@@ -145,6 +145,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
 | PREA | [`PREA`](prea.md) | Estimate a promising region using directed relative improvements |
 | r-NSGA-II | [`RNSGA2`](rnsga2.md) | Refine Pareto ties by weighted distance to aspiration points |
+| RGA-M1-2 | [`RGAM12`](rgam12.md) | Model objectives and individual constraint violations with Kriging |
 | RM-MEDA | [`RMMEDA`](rmmeda.md) | Sample locally linear models of the Pareto set |
 | RPD-NSGA-II | [`RPDNSGA2`](rpdnsga2.md) | Refine nondominated layers by PBI competition within reference directions |
 | RPEA | [`RPEA`](rpea.md) | Shift sparsely populated front points and match survivors to the resulting targets |
