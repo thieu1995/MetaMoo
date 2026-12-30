@@ -149,6 +149,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-DVA | [`MOEADVA`](moeadva.md) | Separate diversity variables from interacting convergence groups |
 | MOEA-IGD-NS | [`MOEAIGDNS`](moeaigdns.md) | Truncate the splitting front by enhanced IGD against a diverse archive |
 | MOEA-PC | [`MOEAPC`](moeapc.md) | Assign steady-state differential evolution trials to polar grid cells |
+| MOEA-PSL | [`MOEAPSL`](moeapsl.md) | Learning sparse Pareto sets in latent spaces |
 | MOEA-RE | [`MOEARE`](moeare.md) | Reevaluate perturbed decisions and select robust archive representatives |
 | MOMBI-II | [`MOMBI2`](mombi2.md) | Rank by the best R2 scalarization position and adapt normalization from nadir history |
 | MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |

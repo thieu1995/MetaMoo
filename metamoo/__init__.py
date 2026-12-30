@@ -141,6 +141,7 @@ from metamoo.algorithms.moeadego import MOEADEGO
 from metamoo.algorithms.moeadva import MOEADVA
 from metamoo.algorithms.moeaigdns import MOEAIGDNS
 from metamoo.algorithms.moeapc import MOEAPC
+from metamoo.algorithms.moeapsl import MOEAPSL
 from metamoo.algorithms.moeare import MOEARE
 from metamoo.algorithms.moegs import MOEGS
 from metamoo.algorithms.mogwo import MOGWO
