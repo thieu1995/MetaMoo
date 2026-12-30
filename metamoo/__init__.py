@@ -50,6 +50,7 @@ from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lmocso import LMOCSO
 from metamoo.algorithms.maoeaddfc import MaOEADDFC
 from metamoo.algorithms.maoeaigd import MaOEAIGD
+from metamoo.algorithms.maoeait import MaOEAIT
 from metamoo.algorithms.mmopso import MMOPSO
 from metamoo.algorithms.mocell import MOCell
 from metamoo.algorithms.moead import MOEAD
