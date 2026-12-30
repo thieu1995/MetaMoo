@@ -29,6 +29,7 @@ from metamoo.algorithms.moead_du import MOEADDU
 from metamoo.algorithms.moead_dyts import MOEADDYTS
 from metamoo.algorithms.moead_frrmab import MOEADFRRMAB
 from metamoo.algorithms.moead_m2m import MOEADM2M
+from metamoo.algorithms.moead_mrdl import MOEADMRDL
 from metamoo.algorithms.moead_stm import MOEADSTM
 from metamoo.algorithms.moead_ur import MOEADUR
 from metamoo.algorithms.moead_uraw import MOEADURAW
