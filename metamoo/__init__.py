@@ -12,6 +12,7 @@ from metamoo.algorithms.ansga3 import ANSGA3
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
 from metamoo.algorithms.bce_ibea import BCEIBEA
 from metamoo.algorithms.bce_moead import BCEMOEAD
+from metamoo.algorithms.bico import BiCo
 from metamoo.algorithms.ccmo import CCMO
 from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.ctaea import CTAEA

@@ -18,6 +18,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | AdaW | [`AdaW`](adaw.md) | Generate weights from archive points in uncovered niches |
 | BCE-IBEA | [`BCEIBEA`](bce_ibea.md) | Pareto niche exploration coupled to epsilon-IBEA |
 | BCE-MOEA-D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
+| BiCo | [`BiCo`](bico.md) | Approach constraint boundaries from both feasible and infeasible sides |
 | C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
