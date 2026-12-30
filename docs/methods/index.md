@@ -90,6 +90,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MaOEA-IGD | [`MaOEAIGD`](maoeaigd.md) | Estimate extreme points and assign survivors to an IGD reference plane |
 | MaOEA-IT | [`MaOEAIT`](maoeait.md) | Learn a decision subspace before optimizing reference lines independently |
 | MaOEA-R&D | [`MaOEARD`](maoeard.md) | Find target points in balanced groups and spread solutions inside their objective bounds |
+| MCCMO | [`MCCMO`](mccmo.md) | Merge cooperating constraint populations as their searches stabilize |
 | MMEA-WI | [`MMEAWI`](mmeawi.md) | Weight the additive epsilon indicator by decision-space proximity |
 | MMOPSO | [`MMOPSO`](mmopso.md) | Alternate decomposition guides and random archive guides with genetic search |
 | MO-EGS | [`MOEGS`](moegs.md) | Estimate descent directions from Gaussian probes and adapt the exploration scale |
