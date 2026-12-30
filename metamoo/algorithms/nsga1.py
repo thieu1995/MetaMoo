@@ -6,7 +6,7 @@ from metamoo.core.optimizer import Optimizer
 from metamoo.core.prototype import Population
 from metamoo.core.selector import NsgaSelector
 from metamoo.core.space import FloatVar
-from metamoo.utils.pareto import front_indices
+from metamoo.utils.pareto import rank_agents
 
 
 class GeneticOptimizer(Optimizer):
@@ -86,5 +86,5 @@ class NSGA1(GeneticOptimizer):
 
     def evolve(self, epoch):
         pool = self.children(*self.mating()) + self.pop.agents
-        fronts = front_indices([a.costs for a in pool], limit=self.pop_size)
+        fronts = rank_agents(pool, limit=self.pop_size)
         self.pop = Population(self.survivors(pool, fronts))

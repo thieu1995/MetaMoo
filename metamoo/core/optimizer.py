@@ -142,7 +142,11 @@ class Optimizer(ABC):
     def update_archive(self, candidates):
         """Keep unique non-dominated objective vectors within the population budget."""
         pool = (self.archive or []) + list(candidates)
-        unique = {tuple(a.objectives): a for a in pool}
+        unique = {}
+        for a in pool:
+            key = tuple(a.objectives)
+            if key not in unique or a.cv <= unique[key].cv:
+                unique[key] = a
         front = self.find_extreme_points(list(unique.values()))
         if len(front) > self.pop_size:
             front = self.sort_pop_by_crowding_distance(front)[: self.pop_size]
@@ -176,7 +180,9 @@ class Optimizer(ABC):
             agents = [Agent(row) for row in np.clip(solutions, self.problem.lb, self.problem.ub)]
         else:
             agents = [self.repair_agent(Agent(row)) for row in solutions]
-        if self.problem.objectives_batch is None or type(self).evaluate_agent is not Optimizer.evaluate_agent:
+        if (self.problem.objectives_batch is None and self.problem.constraints_batch is None) or type(
+            self
+        ).evaluate_agent is not Optimizer.evaluate_agent:
             return [self.evaluate_agent(a) for a in agents]
         evaluated = self.problem.evaluate_agents(agents)
         self.nfe_counter += len(evaluated)
@@ -188,7 +194,7 @@ class Optimizer(ABC):
 
     @staticmethod
     def find_extreme_points(agents: List[Agent]):
-        indices = pareto.front_indices([a.costs for a in agents], limit=1)
+        indices = pareto.rank_agents(agents, limit=1)
         return [agents[i] for i in indices[0]] if indices else []
 
     def repair_agent(self, agent: Agent) -> Agent:

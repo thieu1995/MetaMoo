@@ -18,6 +18,11 @@ class Agent:
         self.feasible = feasible  # Feasibility status (True/False)
 
     @property
+    def cv(self):
+        """Sum of positive constraint residuals. A feasible agent has zero violation."""
+        return 0.0 if self.violations is None else float(np.maximum(self.violations, 0).sum())
+
+    @property
     def costs(self):
         """Minimization coordinates for selection. Public objectives retain their natural units."""
         if self.objective_signs is None:
@@ -62,6 +67,13 @@ class Population:
         # Create a new list of agents by calling copy() on each Agent
         new_agents = [agent.copy() for agent in self.agents]
         return Population(new_agents)
+
+    def get_constraints(self):
+        """Signed residuals, with zero columns for an unconstrained population."""
+        return np.array([a.violations if a.violations is not None else [] for a in self.agents], dtype=float)
+
+    def get_cv(self):
+        return np.array([a.cv for a in self.agents], dtype=float)
 
     def get_solutions(self):
         return np.array([agent.solution for agent in self.agents])

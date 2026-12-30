@@ -6,7 +6,7 @@
 
 Pass a callable to `Problem(bounds, objectives=...)` or subclass `Problem` and override `objectives(self, x)`. It receives a flat encoded NumPy array and must return a finite vector of at least two values. MetaMoo infers its length on the first evaluation. Supply `n_objs` to declare it in advance. Reading an unknown `n_objs` before solving triggers one probe evaluation.
 
-By default MetaMoo minimizes every component. To maximize a reward while minimizing a cost, return `(reward, cost)` and pass `directions=("max", "min")`. See [mixed objectives](directions.md). Bounds are enforced. General inequality and equality constraints require user-defined repair or penalties in this release.
+By default MetaMoo minimizes every component. To maximize a reward while minimizing a cost, return `(reward, cost)` and pass `directions=("max", "min")`. See [mixed objectives](directions.md). Bounds are enforced. For constrained NSGA-II pass `constraints` or `constraints_batch` with signed residuals g ≤ 0. See [NSGA-II](methods/nsga2.md). Check each method’s selection rule before using constraints.
 
 ```python
 from metamoo import FloatVar, IntegerVar, Problem, NSGA2
