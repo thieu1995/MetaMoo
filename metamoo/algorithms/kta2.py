@@ -31,8 +31,11 @@ class RoutedKriging:
             for i, (_, model) in enumerate(models):
                 rows = choice == i
                 if rows.any():
-                    m, s = model.predict(x[rows], True)
-                    mean[rows, j], std[rows, j] = m.ravel(), s.ravel()
+                    if return_std:
+                        m, s = model.predict(x[rows], True)
+                        mean[rows, j], std[rows, j] = m.ravel(), s.ravel()
+                    else:
+                        mean[rows, j] = model.predict(x[rows]).ravel()
         return (mean, std) if return_std else mean
 
 
@@ -46,7 +49,9 @@ def favors_convergence(c, d):
     scores = np.sqrt(normalize(np.vstack((c, d))).sum(1))
     a, b = np.split(scores, 2)
     diff = np.sort(a) - np.sort(b)
-    return np.count_nonzero(diff) >= 6 and wilcoxon(diff, alternative="less").pvalue < 0.05
+    # Apply Wilcox's zero rule before SciPy selects its small-sample method.
+    diff = diff[diff != 0]
+    return len(diff) >= 6 and wilcoxon(diff, alternative="less").pvalue < 0.05
 
 
 class KTA2(SurrogateOptimizer):
@@ -74,7 +79,7 @@ class KTA2(SurrogateOptimizer):
             parents = a[rng.integers(len(a), size=n)]
             cross = self.crossover.batch(parents, b[rng.integers(len(b), size=n)])
             z = np.unique(np.vstack((a, b, cross, self.mutator.batch(parents))), axis=0)
-            f, s = model.predict(z, True)
+            f = model.predict(z, return_std=False)
             pool = [Agent(x, y) for x, y in zip(z, f)]
             ca = self.selector.convergence(pool)
             da = self.selector.diversity(pool)

@@ -18,3 +18,11 @@ def test_infill_budget():
     m = KTA2(3, 10, batch=2, inner=2, seed=5)
     m.solve(get_zdt1_problem())
     assert 13 <= m.nfe_counter <= 16 and len(m.da) > 0
+
+
+def test_zero_differences_do_not_force_a_small_sample_approximation():
+    c = np.zeros((10, 2))
+    d = c.copy()
+    d[-6:, 0] = np.arange(1, 7)
+    assert favors_convergence(c, d)
+    assert not favors_convergence(c, c)
