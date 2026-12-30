@@ -59,6 +59,7 @@ from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
 from metamoo.algorithms.rvea import RVEA
 from metamoo.algorithms.rveaa import RVEAa
+from metamoo.algorithms.smsego import SMSEGO
 from metamoo.algorithms.spea2 import SPEA2
 from metamoo.algorithms.spea2_plus import SPEA2Plus
 from metamoo.algorithms.spea2_sde import SPEA2SDE
