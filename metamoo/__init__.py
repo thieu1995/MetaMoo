@@ -66,6 +66,7 @@ from metamoo.algorithms.moead_ur import MOEADUR
 from metamoo.algorithms.moead_uraw import MOEADURAW
 from metamoo.algorithms.moead_vov import MOEADVOV
 from metamoo.algorithms.moeadd import MOEADD
+from metamoo.algorithms.moeadego import MOEADEGO
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD

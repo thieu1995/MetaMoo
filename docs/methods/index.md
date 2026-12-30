@@ -60,6 +60,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
 | MOEA-D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
 | MOEA-D-DYTS | [`MOEADDYTS`](moead_dyts.md) | Choose reproduction operators with dynamic Thompson sampling |
+| MOEA-D-EGO | [`MOEADEGO`](moeadego.md) | Optimize expected improvement for many subproblems with local Gaussian processes |
 | MOEA-D-FRRMAB | [`MOEADFRRMAB`](moead_frrmab.md) | Select four differential operators by recent fitness-rate rank |
 | MOEA-D-M2M | [`MOEADM2M`](moead_m2m.md) | Solve angular subregions as cooperating multiobjective problems |
 | MOEA-D-MRDL | [`MOEADMRDL`](moead_mrdl.md) | Gate neighborhood replacements by maximum relative diversity loss |
