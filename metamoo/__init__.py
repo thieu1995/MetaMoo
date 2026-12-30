@@ -39,6 +39,7 @@ from metamoo.algorithms.grea import GrEA
 from metamoo.algorithms.gridmopso import GridMOPSO
 from metamoo.algorithms.hype import HypE
 from metamoo.algorithms.ibea import IBEA
+from metamoo.algorithms.idbea import IDBEA
 from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lmocso import LMOCSO
