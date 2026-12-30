@@ -27,14 +27,14 @@ def latent_masks(mask, a, b, width, steps, rng):
         return (rng.random(p.shape) < p).astype(float)
 
     for _ in range(steps):
-        p = expit(x @ w + hidden)
-        reconstruction = sample(expit(sample(p) @ w.T + visible))
-        q = expit(reconstruction @ w + hidden)
-        w += 0.1 * (x.T @ p - reconstruction.T @ q) / len(x)
+        p = expit(np.dot(x, w) + hidden)
+        reconstruction = sample(expit(np.dot(sample(p), w.T) + visible))
+        q = expit(np.dot(reconstruction, w) + hidden)
+        w += 0.1 * (np.dot(x.T, p) - np.dot(reconstruction.T, q)) / len(x)
         visible += 0.1 * (x - reconstruction).mean(0)
         hidden += 0.1 * (p - q).mean(0)
-    code = sample(expit(x @ w + hidden))
-    result[:, free] = sample(expit(swap(code[a], code[b], rng) @ w.T + visible))
+    code = sample(expit(np.dot(x, w) + hidden))
+    result[:, free] = sample(expit(np.dot(swap(code[a], code[b], rng), w.T) + visible))
     return result
 
 
@@ -67,7 +67,7 @@ class MOEAPSL(SparseEA):
         cross = SBXCrossover(np.zeros(width), np.maximum(latent.max(0), 1e-8), crossover_rate=1, eta=20)
         cross.generator = rng
         z = cross.batch(latent[a], latent[b])
-        return lower + span * np.clip(z @ net.params[-2] + net.params[-1], 0, 1)
+        return lower + span * np.clip(np.dot(z, net.params[-2]) + net.params[-1], 0, 1)
 
     def evolve(self, epoch):
         rng = self.generator

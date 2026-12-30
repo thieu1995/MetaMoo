@@ -60,7 +60,7 @@ class DGEA(NSGA2):
         origin = x[rng.choice(good)]
         endpoints = np.r_[rng.permutation(bad), rng.permutation(good)][: self.references]
         vectors = unit(x[endpoints] - origin)
-        projection = (x[good] - origin) @ vectors.T
+        projection = np.dot(x[good] - origin, vectors.T)
         spread = projection.std(0, ddof=int(len(good) > 1)) * (1 + (len(bad) + 1) / len(x))
         draws = rng.normal(size=(max(n // self.references, 10), len(vectors))) * spread
         return origin + (draws[:, :, None] * vectors).reshape(-1, x.shape[1])

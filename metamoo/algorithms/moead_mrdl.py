@@ -12,7 +12,7 @@ def relative_loss(old, new, directions):
     lines = unit(np.asarray(directions))
 
     def distances(points):
-        residual = points[:, None, :] - (points @ lines.T)[:, :, None] * lines
+        residual = points[:, None, :] - np.dot(points, lines.T)[:, :, None] * lines
         return np.linalg.norm(residual, axis=-1)
 
     a = distances(old)

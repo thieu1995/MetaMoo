@@ -8,7 +8,7 @@ from metamoo.utils.selection import unit
 
 
 def restricted_ranks(x, weights, k):
-    nearest = np.argsort(-(x @ unit(weights).T), axis=1, kind="stable")[:, :k]
+    nearest = np.argsort(-np.dot(x, unit(weights).T), axis=1, kind="stable")[:, :k]
     score = np.max(x[:, None, :] / np.maximum(weights[nearest], 1e-6), axis=2)
     rows = np.repeat(np.arange(len(x)), k)
     tasks = nearest.ravel()

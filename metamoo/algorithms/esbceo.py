@@ -28,7 +28,7 @@ def local_models(x, f, limit, rng):
     for _ in range(20):
         weights = 1 / np.maximum(cdist(x, centers, "sqeuclidean"), 1e-12)
         coeff = (weights / weights.sum(1, keepdims=True)) ** 2
-        centers = coeff.T @ x / coeff.sum(0)[:, None]
+        centers = np.dot(coeff.T, x) / coeff.sum(0)[:, None]
     models = [Kriging().fit(x[ids], f[ids]) for ids in cdist(centers, x).argsort(1)[:, :limit]]
 
     def predict(z):

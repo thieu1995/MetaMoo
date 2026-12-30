@@ -13,7 +13,7 @@ from metamoo.utils.selection import unit
 def partition(f, refs):
     x = f - f.min(0)
     directions = refs - f.min(0)
-    bound = directions[(unit(x) @ unit(directions).T).argmax(1)]
+    bound = directions[np.dot(unit(x), unit(directions).T).argmax(1)]
     depth = np.sum(x * unit(bound), axis=1)
     radius = np.linalg.norm(bound, axis=1)
     gap = np.linalg.norm(x - depth[:, None] * unit(bound), axis=1)

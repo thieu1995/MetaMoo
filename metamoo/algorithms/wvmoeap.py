@@ -58,7 +58,7 @@ class WVMOEAP(GeneticOptimizer):
             delta = costs - self.ideal
             w = self.weights[ids]
             scores = (delta[None, :, :] / w[:, None, :]).max(2)
-            distance = (delta**2).sum(1, keepdims=True) - (delta @ unit(w).T) ** 2
+            distance = (delta**2).sum(1, keepdims=True) - np.dot(delta, unit(w).T) ** 2
             for i, j in zip(ids, stable_assignment(scores, distance)):
                 updated[i] = pool[j]
         self.pop = Population(updated)

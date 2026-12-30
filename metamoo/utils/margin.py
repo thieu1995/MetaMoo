@@ -17,9 +17,9 @@ def margin(x, positive):
     q = kernel(x) * np.outer(y, y)
 
     def dual(a):
-        prod = q @ a
+        prod = np.dot(q, a)
         return 0.5 * (a @ prod) - a.sum(), prod - 1
 
     result = minimize(dual, np.zeros(len(y)), jac=True, method="L-BFGS-B", bounds=[(0.0, 10.0)] * len(y))
     weights = result.x * y
-    return lambda points: kernel(points) @ weights
+    return lambda points: np.dot(kernel(points), weights)

@@ -12,7 +12,7 @@ from metamoo.utils.vectors import adapt_vectors
 
 def regenerate(values, vectors, rng):
     translated = values - values.min(axis=0)
-    labels = (translated @ unit(vectors).T).argmax(axis=1)
+    labels = np.dot(translated, unit(vectors).T).argmax(axis=1)
     vacant = np.bincount(labels, minlength=len(vectors)) == 0
     updated = vectors.copy()
     random = rng.random((vacant.sum(), values.shape[1]))
@@ -43,7 +43,7 @@ class RVEAa(RVEA):
         self.vectors[n:] = regenerate(values, self.vectors[n:], self.generator)
         if epoch == self.epoch and len(values) > n:
             rays = unit(values)
-            distance = np.maximum(0, 1 - rays @ rays.T)
+            distance = np.maximum(0, 1 - np.dot(rays, rays.T))
             np.fill_diagonal(distance, np.inf)
             keep = SPEA2.survivors(np.zeros(len(values)), distance, n)
             self.pop = Population([self.pop.agents[j] for j in keep])

@@ -34,7 +34,7 @@ def local_models(x, f, n, stride, rng):
     for _ in range(50):
         inv = 1 / np.maximum(cdist(x, centers), 1e-12) ** 2
         membership = (inv / inv.sum(axis=1, keepdims=True)) ** 2
-        updated = membership.T @ x / membership.sum(axis=0)[:, None]
+        updated = np.dot(membership.T, x) / membership.sum(axis=0)[:, None]
         if np.allclose(centers, updated, atol=1e-7):
             break
         centers = updated

@@ -16,7 +16,7 @@ def log_metrics(f, targets, power=100):
     v = unit(np.maximum((targets - origin) / scale, 1e-12))
     w = unit(1 / v)
     minimax = np.column_stack([np.max(x * r, axis=1) for r in w])
-    cosine = np.clip(unit(x) @ v.T, 1e-15, 1)
+    cosine = np.clip(np.dot(unit(x), v.T), 1e-15, 1)
     vads = np.log(np.linalg.norm(x, axis=1))[:, None] - power * np.log(cosine)
     return np.log(minimax), vads
 

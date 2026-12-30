@@ -34,6 +34,6 @@ class TSNSGA2(RPDNSGA2):
         for i, front in enumerate(rank_agents(selected)):
             self.ranks[front] = i
         x = unit(normalize(self.pop.get_costs()))
-        labels = (x @ self.directions.T).argmax(axis=1)
+        labels = np.dot(x, self.directions.T).argmax(axis=1)
         self.scores = -np.bincount(labels)[labels]
         self.cv = self.pop.get_cv()

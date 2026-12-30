@@ -19,11 +19,11 @@ class DropoutModel:
     def forward(self, x):
         a, b, c, d, e, f = self.net.params
         z = x * (self.rng.random(x.shape) < 0.8) / 0.8
-        h = np.maximum(z @ a + b, 0)
+        h = np.maximum(np.dot(z, a) + b, 0)
         mask = 2 * (self.rng.random(h.shape) < 0.5)
         h *= mask
-        t = np.tanh(h @ c + d)
-        return z, h, mask, t, t @ e + f
+        t = np.tanh(np.dot(h, c) + d)
+        return z, h, mask, t, np.dot(t, e) + f
 
     def fit(self, x, y, steps):
         self.center = (x.max(axis=0) + x.min(axis=0)) / 2
@@ -36,9 +36,11 @@ class DropoutModel:
             rows = self.rng.integers(len(x), size=x.shape[1])
             z, h, mask, t, p = self.forward(x[rows])
             error = (p - y[rows]) / len(rows)
-            gt = (error @ self.net.params[4].T) * (1 - t * t)
-            gh = (gt @ self.net.params[2].T) * mask * (h > 0)
-            self.net.update([z.T @ gh, gh.sum(0), h.T @ gt, gt.sum(0), t.T @ error, error.sum(0)])
+            gt = np.dot(error, self.net.params[4].T) * (1 - t * t)
+            gh = np.dot(gt, self.net.params[2].T) * mask * (h > 0)
+            self.net.update(
+                [np.dot(z.T, gh), gh.sum(0), np.dot(h.T, gt), gt.sum(0), np.dot(t.T, error), error.sum(0)]
+            )
 
     def predict(self, x, draws):
         scaled = (x - self.center) / self.scale

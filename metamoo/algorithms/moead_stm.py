@@ -51,7 +51,7 @@ class MOEADSTM(MOEADDRA):
     def match(self, values):
         span = self.costs.max(axis=0) - self.ideal
         points = (values - self.ideal) / np.where(span > 0, span, 1)
-        projections = points @ unit(self.weights).T
+        projections = np.dot(points, unit(self.weights).T)
         squared = np.maximum(0, np.sum(points**2, axis=1, keepdims=True) - projections**2)
         scores = self.scalarize(values[:, None, :], np.arange(self.pop_size))
         return stable_assignment(scores.T, squared)

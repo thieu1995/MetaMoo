@@ -12,7 +12,7 @@ from metamoo.utils.selection import normalize, unit
 
 def angle_density(scaled):
     lines = unit(scaled)
-    cosine = lines @ lines.T
+    cosine = np.dot(lines, lines.T)
     np.fill_diagonal(cosine, -np.inf)
     k = min(len(lines) - 1, int(np.sqrt(len(lines))))
     return np.arccos(np.clip(np.partition(-cosine, k - 1, axis=1)[:, k - 1] * -1, -1, 1))
@@ -42,7 +42,7 @@ class BiCo(GeneticOptimizer):
         ids = front[cv[front] > 0]
         if len(ids) > self.pop_size:
             lines = unit(1 - normalize(x[ids]))
-            cosine = lines @ lines.T
+            cosine = np.dot(lines, lines.T)
             np.fill_diagonal(cosine, -np.inf)
             active = np.arange(len(ids))
             while len(active) > self.pop_size:

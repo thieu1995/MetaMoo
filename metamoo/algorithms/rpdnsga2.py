@@ -24,7 +24,7 @@ class RPDNSGA2(RankedGA):
         rel = dominance_matrix(x)
         first = np.flatnonzero(~rel.any(axis=0))
         extremes = first[x[first].argmax(axis=0)]
-        projections = x @ self.directions.T
+        projections = np.dot(x, self.directions.T)
         labels = projections.argmax(axis=1)
         along = projections.max(axis=1)
         across = np.linalg.norm(x - along[:, None] * self.directions[labels], axis=1)

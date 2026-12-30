@@ -95,7 +95,7 @@ class HeEMOEA(SurrogateOptimizer):
         k = 1 + np.searchsorted(np.cumsum(s * s), 0.95 * (s @ s))
 
         def views(z):
-            return z, z[:, self.mask], z @ v[:k].T
+            return z, z[:, self.mask], np.dot(z, v[:k].T)
 
         models = [regressors(a, (f - mu) / scale, self.generator) for a in views(x)]
 

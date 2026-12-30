@@ -36,7 +36,7 @@ class MOEADM2M(Optimizer):
     def associate(self, pool):
         costs = np.array([a.costs for a in pool])
         directions = unit(costs - np.minimum(costs.min(axis=0), 0))
-        labels = (directions @ unit(self.weights).T).argmax(axis=1)
+        labels = np.dot(directions, unit(self.weights).T).argmax(axis=1)
         chosen = []
         for k, block in enumerate(self.blocks):
             group = [pool[i] for i in np.flatnonzero(labels == k)]

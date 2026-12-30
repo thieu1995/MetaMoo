@@ -65,7 +65,7 @@ class MOEADD(GeneticOptimizer):
             :, : self.n_neighbors
         ]
         self.ideal = self.pop.get_costs().min(axis=0)
-        self.region = (unit(self.pop.get_costs()) @ self.directions.T).argmax(axis=1)
+        self.region = np.dot(unit(self.pop.get_costs()), self.directions.T).argmax(axis=1)
 
     def parents(self, i):
         pool = np.flatnonzero(np.isin(self.region, self.neighbors[i]))

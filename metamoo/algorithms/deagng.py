@@ -70,7 +70,7 @@ class DEAGNG(RankedGA):
         ids = np.concatenate(fronts)
         total = len(ids) - len(fronts[-1])
         x = (f[ids] - self.ideal) / np.maximum(f[fronts[0]].max(0) - self.ideal, 1e-12)
-        projection = x @ unit(self.w).T
+        projection = np.dot(x, unit(self.w).T)
         gap = np.sqrt(np.maximum(0, (x * x).sum(1, keepdims=True) - projection**2))
         labels = gap.argmin(1)
         score = gap.min(1)

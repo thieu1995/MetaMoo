@@ -10,7 +10,7 @@ def angle_selection(values, locked, n):
     x = normalize(values)
     fitness = x.sum(axis=1)
     rays = unit(x)
-    distances = np.arccos(np.clip(rays @ rays.T, -1.0, 1.0))
+    distances = np.arccos(np.clip(np.dot(rays, rays.T), -1.0, 1.0))
     chosen = np.arange(len(x)) < locked
     if not locked:
         initial = np.r_[rays.argmax(axis=0), np.argsort(fitness, kind="stable")[: x.shape[1]]]

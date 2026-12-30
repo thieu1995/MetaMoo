@@ -26,7 +26,7 @@ class DenseNetwork:
         params = self.params if params is None else params
         values = [np.asarray(x, float)]
         for i in range(0, len(params), 2):
-            z = values[-1] @ params[i] + params[i + 1]
+            z = np.dot(values[-1], params[i]) + params[i + 1]
             values.append(np.maximum(0, z) if i + 2 < len(params) else z)
         return values
 
@@ -38,9 +38,9 @@ class DenseNetwork:
         grads = [None] * len(self.params)
         for i in range(len(self.params) - 2, -1, -2):
             layer = i // 2
-            grads[i] = values[layer].T @ grad
+            grads[i] = np.dot(values[layer].T, grad)
             grads[i + 1] = grad.sum(axis=0)
-            grad = grad @ self.params[i].T
+            grad = np.dot(grad, self.params[i].T)
             if layer:
                 grad = grad * (values[layer] > 0)
         return grads, grad

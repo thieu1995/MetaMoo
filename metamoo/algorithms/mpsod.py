@@ -28,7 +28,7 @@ class RegionalSwarm(CompetitiveSwarm):
         f = Population(pool).get_costs()
         self.ideal = np.minimum(self.ideal, f.min(axis=0))
         delta = f - self.ideal
-        labels = (delta @ self.w.T).argmax(axis=1)
+        labels = np.dot(delta, self.w.T).argmax(axis=1)
         agents = []
         v = np.zeros((self.pop_size, self.problem.n_dims))
         for i, w in enumerate(self.w):

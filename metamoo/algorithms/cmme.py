@@ -25,10 +25,10 @@ class CMME(GeneticOptimizer):
         self.weights = simplex_design(self.problem.n_objs, self.pop_size)
 
     def regions(self, f):
-        return (normalize(f) @ unit(self.weights).T).argmax(1)
+        return np.dot(normalize(f), unit(self.weights).T).argmax(1)
 
     def scalar(self, f):
-        labels = (f @ unit(self.weights).T).argmax(1)
+        labels = np.dot(f, unit(self.weights).T).argmax(1)
         return ((f - f.min(0)) / np.maximum(self.weights[labels], 1e-6)).max(1)
 
     def mating(self):

@@ -10,7 +10,7 @@ from metamoo.utils.selection import unit
 
 def partition(f, k):
     z = unit((f - f.mean(axis=0)).T)
-    conflict = 1 - z @ z.T
+    conflict = 1 - np.dot(z, z.T)
     np.fill_diagonal(conflict, 0.0)
     remain = list(range(len(z)))
     groups = []

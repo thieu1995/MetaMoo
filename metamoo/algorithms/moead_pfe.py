@@ -16,8 +16,8 @@ def supported_rays(x, rays, alpha):
     if m > 4 or np.isinf(alpha) or len(x) < m:
         return rays
     basis = helmert(m).T
-    points = x @ basis
-    test = rays @ basis
+    points = np.dot(x, basis)
+    test = np.dot(rays, basis)
     if m == 2:
         ordered = np.sort(points[:, 0])
         clusters = np.split(ordered, 1 + np.flatnonzero(np.diff(ordered) > alpha))

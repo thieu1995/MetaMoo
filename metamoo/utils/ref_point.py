@@ -23,7 +23,7 @@ def associate_with_reference_points(pop_objs, ref_points):
     if np.any(sizes == 0):
         raise ValueError("Reference directions must be nonzero")
     directions = ref_points / sizes[:, None]
-    projections = pop_objs @ directions.T
+    projections = np.dot(pop_objs, directions.T)
     closest = np.argmax(np.abs(projections), axis=1)
     residual = pop_objs - projections[np.arange(len(closest)), closest, None] * directions[closest]
     return closest, np.linalg.norm(residual, axis=1)

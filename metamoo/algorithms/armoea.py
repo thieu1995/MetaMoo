@@ -13,7 +13,7 @@ from metamoo.utils.selection import unit
 def projected_distances(points, directions):
     """Project each ray's closest point onto the ray to set its length."""
     rays = unit(np.maximum(directions, 1e-12))
-    depth = points @ rays.T
+    depth = np.dot(points, rays.T)
     offset = np.sum(points**2, axis=1)[:, None] - depth**2
     nearest = offset.argmin(axis=0)
     return cdist(points, rays * depth[nearest, np.arange(len(rays)), None])
@@ -40,7 +40,7 @@ def spread(points, seeds, count):
     keep[seeds] = True
     if keep.sum() < min(count, len(points)):
         u = unit(points)
-        closest = (u @ u[keep].T).max(axis=1)
+        closest = np.dot(u, u[keep].T).max(axis=1)
         while keep.sum() < min(count, len(points)):
             i = np.where(keep, np.inf, closest).argmin()
             keep[i] = True

@@ -8,7 +8,6 @@ from typing import List, Union
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 
 from metamoo.core.prototype import Agent
 from metamoo.visualizer.base_drawer import BaseDrawer
@@ -76,23 +75,23 @@ class ParallelCoordinatePlot(BaseDrawer):
         front = data[:, objectives]
         front = self.normalize_data(front)
 
-        # Subset the data according to the objectives
-        df = pd.DataFrame(front, columns=x_labels)
-
-        # Plot
+        front = self.normalize_data(data[:, objectives])
+        # Keep positions numeric. Older Matplotlib versions turn categorical
+        # text coordinates into length-one arrays when saving the figure.
+        positions = np.arange(len(objectives))
         fig, ax = plt.subplots(figsize=self.fig_size)
-        color_cycle = plt.cm.tab10(np.linspace(0, 1, len(df)))
-
-        for idx, row in df.iterrows():
+        ax.set_xticks(positions, labels=x_labels)
+        color_cycle = plt.cm.tab10(np.linspace(0, 1, len(front)))
+        for idx, row in enumerate(front):
             ax.plot(
-                df.columns, row, color=color_cycle[idx], alpha=self.alpha, label=legend_names[idx], **kwargs
+                positions, row, color=color_cycle[idx], alpha=self.alpha, label=legend_names[idx], **kwargs
             )
 
         # Draw vertical lines and add labels with margin
         if axvline_param is None:
             axvline_param = {"color": "grey", "linestyle": "--", "linewidth": 1}
         label_margin = 0.05
-        for x in df.columns:
+        for x in positions:
             ax.axvline(x=x, **axvline_param)
             ax.text(
                 x,

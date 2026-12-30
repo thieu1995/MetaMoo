@@ -14,7 +14,7 @@ class AngularStrength(SPEA2):
     @staticmethod
     def distances(values):
         rays = unit(values)
-        d = np.maximum(0, 1 - rays @ rays.T)
+        d = np.maximum(0, 1 - np.dot(rays, rays.T))
         zero = np.all(rays == 0, axis=1)
         d[np.ix_(zero, zero)] = 0
         np.fill_diagonal(d, np.inf)

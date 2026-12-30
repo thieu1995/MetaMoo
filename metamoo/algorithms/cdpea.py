@@ -55,7 +55,7 @@ class CDPEA(GeneticOptimizer):
         f, cv = pool.get_costs(), pool.get_cv()
         x = f - f.min(0)
         w = unit(self.weights)
-        region = (x @ w.T).argmax(1)
+        region = np.dot(x, w.T).argmax(1)
         if strict:
             transformed = x.copy()
             bad = cv > 0

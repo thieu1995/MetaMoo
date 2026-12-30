@@ -28,7 +28,7 @@ class GaussianStrategy:
         values, self.axes = np.linalg.eigh(self.cov)
         self.radii = np.sqrt(np.maximum(values, 1e-30))
         z = rng.normal(size=(self.size, len(self.mean)))
-        return self.mean + self.sigma * ((z * self.radii) @ self.axes.T)
+        return self.mean + self.sigma * np.dot(z * self.radii, self.axes.T)
 
     def update(self, ranked):
         """Recombine ordered samples and return whether a restart is needed."""
@@ -46,7 +46,9 @@ class GaussianStrategy:
         self.pc = (1 - cc) * self.pc + active * np.sqrt(cc * (2 - cc) * self.effective) * step
         self.sigma *= np.exp(np.clip(cs / self.damping * (magnitude - 1), -20, 20))
         retain = 1 - self.c1 - self.cmu + self.c1 * (not active) * cc * (2 - cc)
-        self.cov = retain * self.cov + self.c1 * np.outer(self.pc, self.pc) + self.cmu * (steps.T * w) @ steps
+        self.cov = (
+            retain * self.cov + self.c1 * np.outer(self.pc, self.pc) + np.dot(self.cmu * (steps.T * w), steps)
+        )
         self.cov = 0.5 * (self.cov + self.cov.T)
         span = self.sigma * np.sqrt(np.maximum(0, self.cov.diagonal()))
         j = self.age % d

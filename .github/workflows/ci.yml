@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -25,10 +25,28 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install ".[test]"
       # Run against the checkout so coverage and pytest use the same module paths.
-      - run: python -m pytest -q --cov=metamoo --cov-report=term-missing
+      - run: python -m pytest -q -W error --cov=metamoo --cov-report=term-missing
       - if: matrix.python == '3.12'
         run: |
           python -m pip install ruff
           ruff check metamoo examples tests
           python -m pip install -r docs/requirements.txt
           mkdocs build --strict
+
+  macos:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10"]
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      # Use native Apple Silicon builds to exercise the Accelerate backend.
+      - run: uv venv --managed-python --python ${{ matrix.python }}
+      - run: uv pip install ".[test]"
+      - run: .venv/bin/python -m pytest -q -W error

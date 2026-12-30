@@ -92,3 +92,23 @@ def test_configurable_example_problem_dimensions():
     values = problem.objectives(np.full(problem.n_dims, 0.5))
     assert len(values) == 5
     assert np.linalg.norm(values) == pytest.approx(1)
+
+
+@pytest.mark.filterwarnings("error::RuntimeWarning")
+def test_reference_geometry_on_large_dense_matrices():
+    """Exercise matrix products large enough for Accelerate's blocked kernel."""
+    from metamoo.utils.selection import angles
+
+    rng = np.random.default_rng(19)
+    points = rng.random((32, 6))
+    rays = rng.random((24, 6))
+    normalized = rays / np.linalg.norm(rays, axis=1, keepdims=True)
+    projections = np.einsum("ij,kj->ik", points, normalized)
+    cosines = projections / np.linalg.norm(points, axis=1, keepdims=True)
+    np.testing.assert_allclose(angles(points, rays), np.arccos(cosines), atol=1e-13)
+
+    ids, distances = associate_with_reference_points(points, rays)
+    residuals = points[:, None, :] - projections[:, :, None] * normalized
+    expected = np.linalg.norm(residuals, axis=2)
+    np.testing.assert_array_equal(ids, expected.argmin(axis=1))
+    np.testing.assert_allclose(distances, expected.min(axis=1), atol=1e-13)

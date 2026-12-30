@@ -29,12 +29,12 @@ class NSGA2ARSBX(RankedGA):
     def cross(self, a, b, rotated):
         # The translation cancels in differences and the midpoint is invariant.
         diff = (a - b) * 0.5
-        diff[rotated] = diff[rotated] @ self.basis
+        diff[rotated] = np.dot(diff[rotated], self.basis)
         u = self.generator.random(diff.shape)
         beta = np.where(u < 0.5, 2 * u, 1 / (2 * (1 - u))) ** (1 / 3)
         beta *= self.generator.choice([-1.0, 1.0], size=diff.shape)
         diff *= np.where(self.generator.random(diff.shape) < 0.5, 1.0, beta)
-        diff[rotated] = diff[rotated] @ self.basis.T
+        diff[rotated] = np.dot(diff[rotated], self.basis.T)
         center = (a + b) * 0.5
         return np.stack((center + diff, center - diff), axis=1).reshape(-1, a.shape[1])
 
@@ -54,4 +54,4 @@ class NSGA2ARSBX(RankedGA):
         survivors = self.pop.get_solutions()
         self.center = survivors.mean(axis=0)
         z = survivors - self.center
-        self.basis = np.linalg.eigh(z.T @ z)[1][:, ::-1]
+        self.basis = np.linalg.eigh(np.dot(z.T, z))[1][:, ::-1]

@@ -25,7 +25,7 @@ class RBF:
         phi, p = self.design(x)
         # Reduce dependent affine directions before forming the saddle-point system.
         _, _, self.axes = np.linalg.svd(p, full_matrices=False)
-        q = p @ self.axes.T
+        q = np.dot(p, self.axes.T)
         n = q.shape[1]
         a = np.block([[phi, q], [q.T, np.zeros((n, n))]])
         b = np.concatenate((y, np.zeros((n, *np.shape(y)[1:]))))
@@ -34,4 +34,4 @@ class RBF:
 
     def predict(self, x):
         phi, p = self.design(np.asarray(x, float))
-        return np.column_stack((phi, p @ self.axes.T)) @ self.weights
+        return np.dot(np.column_stack((phi, np.dot(p, self.axes.T))), self.weights)

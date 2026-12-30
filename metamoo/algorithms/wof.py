@@ -90,7 +90,7 @@ class WOF(AlternatingSearch):
         costs = Population(agents).get_costs()
         m = costs.shape[1]
         rays = np.vstack((np.eye(m), np.ones(m)))
-        order = list(dict.fromkeys((unit(costs) @ rays.T).argmax(0)))
+        order = list(dict.fromkeys(np.dot(unit(costs), rays.T).argmax(0)))
         order += list(self.generator.permutation(np.setdiff1d(np.arange(len(costs)), order)))
         return [agents[j] for j in order[: self.anchors or m + 1]]
 

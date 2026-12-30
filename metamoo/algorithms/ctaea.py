@@ -13,7 +13,7 @@ from metamoo.utils.selection import normalize, unit
 
 def region_fitness(values, weights):
     scaled = normalize(values)
-    labels = (scaled @ unit(weights).T).argmax(axis=1)
+    labels = np.dot(scaled, unit(weights).T).argmax(axis=1)
     scores = aggregate(values, weights[labels], values.min(axis=0), "inverse")
     return labels, scores
 

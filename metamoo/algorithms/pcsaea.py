@@ -15,7 +15,7 @@ def merit(costs, progress):
     distance = np.sort(shifted_distances(f), axis=1)[:, k]
     better = distance[:, None] > distance
     raw = better.T @ better.sum(1)
-    gap = 1 - unit(f) @ unit(f).T
+    gap = 1 - np.dot(unit(f), unit(f).T)
     np.fill_diagonal(gap, np.inf)
     density = 4 / (2 + np.sort(gap, axis=1)[:, k - 1])
     return progress * normalize(raw) + (1 - progress) * density
@@ -30,8 +30,8 @@ def comparison(x, loss, spread):
 
     def score(a, b):
         left, right = features(a), features(b)
-        result = ((left @ votes) * right).sum(1)
-        return result / np.maximum(1e-15, ((left @ np.abs(votes)) * right).sum(1))
+        result = (np.dot(left, votes) * right).sum(1)
+        return result / np.maximum(1e-15, (np.dot(left, np.abs(votes)) * right).sum(1))
 
     return score
 

@@ -20,7 +20,7 @@ def virtual_vectors(points, rays, threshold, block=256):
     result = []
     for start in range(0, len(rays), block):
         directions = unit(rays[start : start + block])
-        projection = directions @ points.T
+        projection = np.dot(directions, points.T)
         squared = np.maximum(0, norms - projection**2)
         idx = squared.argmin(axis=1)
         rows = np.arange(len(idx))

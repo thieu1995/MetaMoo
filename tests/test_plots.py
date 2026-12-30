@@ -50,3 +50,19 @@ def test_indicators():
     assert igd_metric(front[:1], front) == pytest.approx(np.sqrt(2))
     assert delta_metric(front, front) == 0
     assert delta_metric(front[:2], front) == pytest.approx(0.5)
+
+
+@pytest.mark.filterwarnings("error::DeprecationWarning")
+def test_parallel_coordinates_keep_labels_distinct_and_in_order(tmp_path):
+    path = tmp_path / "coordinates.png"
+    data = np.array([[0, 5, 1], [1, 5, 0]])
+    labels = ["North", "South", "North"]
+    fig = mm.ParallelCoordinatePlot(show_plot=False, save_file_path=path).plot(
+        data, objectives=(3, 2, 1), x_labels=labels
+    )
+    ax = fig.axes[0]
+    assert [label.get_text() for label in ax.get_xticklabels()] == labels
+    np.testing.assert_array_equal(ax.lines[0].get_xdata(), [0, 1, 2])
+    np.testing.assert_array_equal(ax.lines[0].get_ydata(), [1, 0, 0])
+    assert [text.get_position()[0] for text in ax.texts] == [0, 0, 1, 1, 2, 2]
+    assert path.stat().st_size > 0

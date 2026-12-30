@@ -19,7 +19,7 @@ def descent(j):
         v = x[1] - x[0]
         g = x[0] + v * np.clip(-x[0] @ v / max(v @ v, 1e-30), 0, 1)
     else:
-        gram = x @ x.T
+        gram = np.dot(x, x.T)
         result = minimize(
             lambda w: 0.5 * w @ gram @ w,
             np.full(len(x), 1 / len(x)),

@@ -51,11 +51,11 @@ class Kriging:
             whitened = solve_triangular(factor, trend, lower=True)
             z = solve_triangular(factor, means, lower=True)
             beta = np.linalg.lstsq(whitened, z, rcond=None)[0]
-            residual = z - whitened @ beta
+            residual = z - np.dot(whitened, beta)
             var = np.mean(residual**2, axis=0)
             criterion = np.log(np.maximum(var, 1e-30)) + 2 * np.log(factor.diagonal()).mean()
-            weights = cho_solve((factor, True), means - trend @ beta)
-            precision = np.linalg.pinv(whitened.T @ whitened)
+            weights = cho_solve((factor, True), means - np.dot(trend, beta))
+            precision = np.linalg.pinv(np.dot(whitened.T, whitened))
             for j in np.flatnonzero(criterion < scores):
                 scores[j] = criterion[j]
                 models[j] = (scale, factor, whitened, precision, beta[:, j], weights[:, j], var[j])
@@ -70,11 +70,11 @@ class Kriging:
         errors = []
         for scale, factor, trend, precision, beta, weights, var in self.models:
             k = np.exp(-scale * distances)
-            means.append(basis @ beta + k @ weights)
+            means.append(np.dot(basis, beta) + np.dot(k, weights))
             if return_std:
                 u = solve_triangular(factor, k.T, lower=True).T
-                diff = basis - u @ trend
-                mse = 1 - (u * u).sum(axis=1) + ((diff @ precision) * diff).sum(axis=1)
+                diff = basis - np.dot(u, trend)
+                mse = 1 - (u * u).sum(axis=1) + (np.dot(diff, precision) * diff).sum(axis=1)
                 errors.append(np.sqrt(var * np.maximum(0, mse)))
         result = np.column_stack(means)
         return (result, np.column_stack(errors)) if return_std else result

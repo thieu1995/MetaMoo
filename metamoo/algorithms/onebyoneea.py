@@ -11,7 +11,7 @@ def sequential_selection(x, n, zeta):
     m = x.shape[1]
     length = np.linalg.norm(x, axis=1)
     rays = unit(x)
-    distance = 1 - rays @ rays.T
+    distance = 1 - np.dot(rays, rays.T)
     remaining = np.arange(len(x))
     chosen, ranks = [], []
     rank = 0
@@ -59,7 +59,7 @@ class OneByOneEA(GeneticOptimizer):
 
     def evolve(self, epoch):
         u = unit(self.pop.get_costs())
-        d = 1 - u @ u.T
+        d = 1 - np.dot(u, u.T)
         np.fill_diagonal(d, np.inf)
         spread = np.sort(d, axis=1)[:, : max(1, (self.pop_size + 9) // 10 - 1)].sum(axis=1)
         a, b = self.pairs(2 * self.pop_size)

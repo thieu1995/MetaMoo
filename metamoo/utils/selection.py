@@ -17,7 +17,7 @@ def unit(rows):
 
 
 def angles(x, y):
-    return np.arccos(np.clip(unit(x) @ unit(y).T, -1, 1))
+    return np.arccos(np.clip(np.dot(unit(x), unit(y).T), -1, 1))
 
 
 def region_rounds(labels, score, size):

@@ -33,7 +33,9 @@ class MaOEAIT(GeneticOptimizer):
 
     def project(self, x):
         return np.clip(
-            self.center + ((x - self.center) @ self.basis.T) @ self.basis, self.problem.lb, self.problem.ub
+            self.center + np.dot(np.dot(x - self.center, self.basis.T), self.basis),
+            self.problem.lb,
+            self.problem.ub,
         )
 
     def search_line(self, ray):

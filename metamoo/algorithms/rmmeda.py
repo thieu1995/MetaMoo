@@ -15,7 +15,7 @@ def local_models(x, m, k, rng):
     for _ in range(50):
         loss = []
         for c, b in zip(centers, bases):
-            residual = x - c - (x - c) @ b.T @ b
+            residual = x - c - np.dot(np.dot(x - c, b.T), b)
             loss.append((residual**2).sum(1))
         labels = np.argmin(loss, axis=0)
         previous = centers.copy()
@@ -31,7 +31,7 @@ def local_models(x, m, k, rng):
             z = points - centers[j]
             _, s, v = np.linalg.svd(z, full_matrices=False)
             bases[j] = v[:dim]
-            projection = z @ bases[j].T
+            projection = np.dot(z, bases[j].T)
             noise = np.linalg.norm(s[dim:]) / np.sqrt(max(1, x.shape[1] - dim) * (len(z) - 1))
             models.append((centers[j], bases[j], projection.min(0), projection.max(0), noise))
         if np.linalg.norm(centers - previous, axis=1).max() <= 1e-5:
@@ -56,7 +56,7 @@ class RMMEDA(Optimizer):
         for i in rng.choice(len(models), size=n, p=p):
             center, basis, a, b, sigma = models[i]
             z = a + rng.uniform(-0.25, 1.25, len(a)) * (b - a)
-            trials.append(center + z @ basis + rng.normal(0, sigma, len(center)))
+            trials.append(center + np.dot(z, basis) + rng.normal(0, sigma, len(center)))
         pool = self.pop.agents + self.make_agents(trials)
         fronts = rank_agents(pool, n)
         last = list(fronts[-1])
