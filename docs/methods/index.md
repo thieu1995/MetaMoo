@@ -60,6 +60,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | KnEA | [`KnEA`](knea.md) | Prefer knees of each nondominated front within adaptive neighborhoods |
 | LCSA | [`LCSA`](lcsa.md) | Alternate decision-space evolution with a search over linear combinations of the population |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
+| LSMOF | [`LSMOF`](lsmof.md) | Optimize distances along paired decision rays using set hypervolume |
 | M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
 | MaOEA-CSS | [`MaOEACSS`](maoeacss.md) | Coordinate angular diversity and scalar convergence in both selection stages |
 | MaOEA-DDFC | [`MaOEADDFC`](maoeaddfc.md) | Combine directional diversity with favorable convergence |
