@@ -77,3 +77,30 @@ def normalized_intercepts(costs, ideal=None):
     costs = np.asarray(costs, dtype=float)
     origin = costs.min(axis=0) if ideal is None else ideal
     return (costs - origin) / intercept_scale(costs, origin)
+
+
+def simplex_design(n_objs, size, ref_dirs=None):
+    """An exact-size lattice, thinned by greedy maximin distance when necessary."""
+    if ref_dirs is not None:
+        points = reference_directions(n_objs, None, ref_dirs, size)
+        if len(points) != size:
+            raise ValueError("Direction count must equal the requested size")
+        return points
+    if size < 1:
+        raise ValueError("At least one direction is required")
+    if size == 1:
+        return np.full((1, n_objs), 1 / n_objs)
+    if size <= n_objs:
+        return np.eye(size, n_objs)
+    h = 1
+    while comb(h + n_objs - 1, n_objs - 1) < size:
+        h += 1
+    points = generate_reference_points(n_objs, h)
+    if len(points) == size:
+        return points
+    keep = [0]
+    distances = np.full(len(points), np.inf)
+    while len(keep) < size:
+        distances = np.minimum(distances, np.sum((points - points[keep[-1]]) ** 2, axis=1))
+        keep.append(distances.argmax())
+    return points[keep]

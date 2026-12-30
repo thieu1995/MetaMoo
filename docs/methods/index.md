@@ -31,6 +31,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
 | MOEA-D-DYTS | [`MOEADDYTS`](moead_dyts.md) | Choose reproduction operators with dynamic Thompson sampling |
 | MOEA-D-FRRMAB | [`MOEADFRRMAB`](moead_frrmab.md) | Select four differential operators by recent fitness-rate rank |
+| MOEA-D-M2M | [`MOEADM2M`](moead_m2m.md) | Solve angular subregions as cooperating multiobjective problems |
 | MOEA-D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
 | MOEA-D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
 | MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
