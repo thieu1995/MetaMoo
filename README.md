@@ -76,6 +76,13 @@ Here the exact Pareto set is the interval [0, 1]. Moving along it improves one o
 | Knee points for a shorter decision list | `KnEA` | [Adaptive neighborhoods](docs/methods/knea.md) |
 | Uncertain decision variables | `MOEARE`, `NSGA2DTI`, `CNSDEDVC` | [Perturbation sensitivity](docs/methods/cnsdedvc.md) |
 | Adaptive reference targets | `ARMOEA`, `RPEA`, `MOMBI2` | [Enhanced IGD](docs/methods/armoea.md) |
+| Many variables and few active features | `MSKEA`, `MPMMEA`, `PMMOEA` | [Mining mask patterns](docs/methods/pmmoea.md) |
+| Grouped real variables | `WOF`, `LCSA`, `LSMOF` | [Group weights](docs/methods/wof.md) |
+| Distinct decisions with similar objectives | `CMMO`, `CoMMEA`, `HREA`, `DNNSGA2` | [Sensor placement](docs/methods/commea.md) |
+| Changing objectives or constraints | `DNSGA2`, `SGEA` | [A moving target](docs/methods/dnsga2.md) |
+| Feature count versus prediction error | `DAEA` | [Binary feature selection](docs/methods/daea.md) |
+
+See the [NSGA-II family guide](docs/README.md#similar-names-in-the-nsga-ii-family) for the differences between dynamic population growth, environmental change detection and decision-space niching.
 
 ### Swap classes on the same problem
 

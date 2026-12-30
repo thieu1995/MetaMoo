@@ -24,6 +24,10 @@ python examples/algorithms/exam_nsga2.py
 | Explore two constrained populations | [c-DPEA](algorithms/exam_cdpea.py) | Compare `solver.pop.get_cv()` and `solver.auxiliary.get_cv()` |
 | Inspect sparse decisions | [SparseEA2](algorithms/exam_sparseea2.py) | Inspect `solver.mask` beside `solver.values` |
 | Pick swarm leaders manually | [IMOPSO](exam_imopso.py) | Add `--gui` for the Tk dialog. The default uses a callback |
+| Choose features on fixed validation data | [DAEA](algorithms/exam_daea.py) | Keep the same data split for every mask |
+| Track a moving target | [DNSGA2](algorithms/exam_dnsga2.py) and [SGEA](algorithms/exam_sgea.py) | Reset the environment at epoch zero and check `solver.changes` |
+| Keep alternatives at equal cost | [CMMO](algorithms/exam_cmmo.py) and [HREA](algorithms/exam_hrea.py) | Count designs on both sides of the origin |
+| Search in fewer dimensions | [LCSA](algorithms/exam_lcsa.py) and [WOF](algorithms/exam_wof.py) | Include evaluations in the reduced space in the budget |
 
 See the [full catalogue](../docs/methods/index.md) for citations and per-method parameters.
 

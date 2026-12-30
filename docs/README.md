@@ -51,6 +51,17 @@ assert model.nfe_counter == 2050
 - `nfe_counter` counts evaluations during solve. For standard generational NSGA-II the expected count is `pop_size * (epoch + 1)`. `verbose=True` prints one summary per epoch.
 - `fronts_sorted[0]` is the first population front. `best_front` uses the bounded external archive in MOPSO, IMOPSO, MOGWO and MOEAD. SPEA2 uses its survivor population as the mating archive.
 
+## Similar names in the NSGA-II family
+
+| Class | What changes | Where to start |
+| --- | --- | --- |
+| `NSGA2` | A fixed population evolves under fixed objectives and constraints. | [Constrained design](methods/nsga2.md) |
+| `DynamicNSGA2` | The population starts at four and grows after each phase of at least `tau` offspring evaluations. | [Population growth](variants.md) |
+| `DNSGA2` | Objective or constraint values can change during a run. The solver introduces new or mutated designs after detection. | [Tracking a moving target](methods/dnsga2.md) |
+| `DNNSGA2` | Nearby decisions compete. Distinct designs can lead to the same trade-off. | [Sensor placement](methods/dnnsga2.md) |
+
+For a changing environment, define `advance(problem, epoch)`. Set the starting conditions at epoch zero so repeated calls to `solve` replay the same sequence. Both `DNSGA2` and [SGEA](methods/sgea.md) sample the current population at epoch boundaries. A change that affects only unsampled designs can go undetected. Use `probe=1` to check all individuals. Inspect `changes` and `snapshots` to see when an update was detected and which designs preceded it. Compare the final front with a reference from the same environment.
+
 ## Many objectives
 
 ```python

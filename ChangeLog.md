@@ -28,6 +28,14 @@
 - **Spacing and decomposition** · RSEA projects objectives onto a planar grid. RPEA shifts references along individual axes. MOEAPC relocates solutions between polar cells. MSEA changes its steady-state rule as spacing improves. [MSOPS2](docs/methods/msops2.md) generates targets automatically, while [MOMBI2](docs/methods/mombi2.md) adapts R2 normalization using recent nadir variance.
 - **Preferences, constraints and disturbances** · PICEAg coevolves aspiration vectors. TiGE2 balances performance and violation. [CDPEA](docs/methods/cdpea.md) shares offspring across two populations. MOEARE records repeated disturbances. CNSDEDVC classifies variables by their sensitivity before allocating differential evolution trials.
 
+### 🧰 Specialized problem types
+
+- **Changing environments** · [DNSGA2](docs/methods/dnsga2.md) supports random and mutated immigrants. [SGEA](docs/methods/sgea.md) predicts a shift from the archive centroid. Both report detection epochs and preserve prior populations separately. Read the [NSGA-II naming guide](docs/README.md#similar-names-in-the-nsga-ii-family) before choosing a variant.
+- **Equivalent decisions** · [CMMO](docs/methods/cmmo.md), CoMMEA, HREA, MMEAWI and DNNSGA2 include placement examples. Inspect the decision vectors to see separate regions that overlap on an objective plot. HREA also exposes a hierarchy of local fronts.
+- **Large search spaces** · [LCSA](docs/methods/lcsa.md) explores linear combinations. [WOF](docs/methods/wof.md) optimizes weights for groups of variables. LSMOF optimizes the lengths of rays. Their examples use small inner budgets and count evaluations on the original problem.
+- **Sparsity and feature selection** · MPMMEA splits and merges mask populations. PMMOEA mines containment patterns. MSKEA combines probes with cumulative elite votes. [DAEA](docs/methods/daea.md) balances feature counts and validation error using a fixed train and validation split.
+- **Selection** · CAEAD alternates relaxed and tightening phases. CMME combines constraint handling with theta ranking. CAMOEA clusters front points. LMPFE fits local surfaces. EFRRR restricts scalar competitions and DMOEAeC rotates the primary objective.
+
 ### ⚙️ Problem definition and evaluation accounting
 
 - Pass `constraints` or `constraints_batch` for inequalities expressed as signed residuals. A value at or below zero satisfies a constraint. Inspect `agent.violations`, `agent.cv` and `agent.feasible` before selecting a solution. The [NSGA-II example](examples/algorithms/exam_nsga2.py) combines constraints with a maximized objective.
