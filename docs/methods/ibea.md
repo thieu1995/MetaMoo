@@ -4,23 +4,35 @@
 
 ## Example
 
+Run `python examples/algorithms/exam_ibea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+
 ```python
 from metamoo import IBEA
 from metamoo.core.benchmark import get_zdt1_problem
 
 
 def build():
+    """Return the problem and a seeded optimizer without running the search."""
+    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
     problem = get_zdt1_problem()
+
+    # A smaller kappa makes large pairwise indicator differences more influential.
     model = IBEA(epoch=5, pop_size=24, seed=42, kappa=0.05)
     return problem, model
 
 
 if __name__ == "__main__":
     task, solver = build()
+    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
-    print("Evaluations", solver.nfe_counter)
-    print("Front size", len(solver.best_front))
-    print("First objective vector", solver.best_front[0].objectives)
+    front = solver.best_front
+    print("Objective evaluations", solver.nfe_counter)
+    print("Returned trade-offs", len(front))
+    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
+    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
+    f1, f2 = point.objectives
+    print("Objectives", point.objectives)
+    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
 ```
 
 ## Reference and implementation review

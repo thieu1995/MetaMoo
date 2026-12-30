@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Compare profiles of candidate solutions on radial axes.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_radar.py
+"""
+
 import numpy as np
 
 from metamoo import RadarPlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,7 +28,7 @@ def main():
         ]
     )
 
-    # Create instance of HeatmapPlot
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = RadarPlot(
         fig_size=(10, 6),
         style=None,
@@ -35,9 +40,7 @@ def main():
         fill_alpha=0.25,
     )
 
-    # objectives=(1, 2, 3), obj_names=None,
-    #              legend_names=None, legend_loc_dict=None
-
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 2, 3], obj_names=None, legend_names=None, legend_loc_dict=None)
 
     plotter.plot(

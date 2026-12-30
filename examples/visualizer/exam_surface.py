@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Evaluate a height function on a grid defined by two objective axes.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_surface.py
+"""
+
 import numpy as np
 
 from metamoo import SurfacePlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -26,6 +31,7 @@ def main():
     def z_func(x, y):
         return np.sin(x) + np.cos(y)
 
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = SurfacePlot(
         fig_size=(10, 6),
         style=None,
@@ -39,6 +45,7 @@ def main():
         alpha=0.8,
     )
 
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, z_func=z_func, objectives=[1, 2], xyz_labels=None, n_z_point=200)
     plotter.plot(
         pareto_front,

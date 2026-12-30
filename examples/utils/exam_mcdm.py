@@ -4,6 +4,12 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Rank the same candidate designs using nine multicriteria decision methods.
+
+Run from the repository root after installing MetaMoo with
+    python examples/utils/exam_mcdm.py
+"""
+
 import numpy as np
 
 from metamoo.utils.mcdm import (

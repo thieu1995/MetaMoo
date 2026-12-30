@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Compare the distribution of values in each objective column.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_histogram.py
+"""
+
 import numpy as np
 
 from metamoo import HistogramPlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,7 +28,7 @@ def main():
         ]
     )
 
-    # Create instance of HeatmapPlot
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = HistogramPlot(
         fig_size=(10, 6),
         style=None,
@@ -35,6 +40,7 @@ def main():
         list_colors=None,
     )
 
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 4], obj_names=None)
 
     plotter.plot(pareto_front, objectives=[1, 3, 4], obj_names=["Obj 1", "Obj 3", "Obj 4"])

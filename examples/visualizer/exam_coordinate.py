@@ -4,12 +4,17 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
+"""Read one line per solution across several objective axes.
+
+Run from the repository root after installing MetaMoo with
+    python examples/visualizer/exam_coordinate.py
+"""
+
 import numpy as np
 
 from metamoo import ParallelCoordinatePlot
 
 
-# Example usage
 def main():
     pareto_front = np.array(
         [
@@ -23,7 +28,7 @@ def main():
         ]
     )
 
-    # Create instance of HeatmapPlot
+    # Set show_plot=False and save_file_path="front.png" to write a single plot.
     plotter = ParallelCoordinatePlot(
         fig_size=(10, 6),
         style=None,
@@ -33,9 +38,7 @@ def main():
         file_exts=(".png", ".pdf"),
     )
 
-    # objectives=(1, 2), x_labels=None,
-    #              legend_names=None, axvline_param=None
-
+    # Objective indices start at 1. Labels follow the order of the selected columns.
     plotter.plot(pareto_front, objectives=[1, 2, 3, 4], x_labels=["Obj 1", "Obj 2", "Obj 3", "Obj 4"])
 
     plotter.plot(pareto_front, objectives=None, x_labels=None)
