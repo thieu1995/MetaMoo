@@ -99,6 +99,7 @@ from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbnsga3 import PBNSGA3
 from metamoo.algorithms.pbrvea import PBRVEA
 from metamoo.algorithms.pesa2 import PESA2
+from metamoo.algorithms.piceag import PICEAg
 from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
 from metamoo.algorithms.ringpsoscd import RingPSOSCD

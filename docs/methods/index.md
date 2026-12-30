@@ -99,6 +99,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | PB-NSGA-III | [`PBNSGA3`](pbnsga3.md) | Use a Pareto front of convergence and novelty to select expensive evaluations |
 | PB-RVEA | [`PBRVEA`](pbrvea.md) | Pareto-rank trial points by predicted convergence and novelty |
 | PESA-II | [`PESA2`](pesa2.md) | Choose occupied objective cells before choosing parents |
+| PICEA-g | [`PICEAg`](piceag.md) | Coevolve candidate solutions and aspirational objective vectors |
 | POCEA | [`POCEA`](pocea.md) | Generate paired offspring from reference-vector neighborhoods |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
 | r-NSGA-II | [`RNSGA2`](rnsga2.md) | Refine Pareto ties by weighted distance to aspiration points |
