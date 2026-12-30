@@ -57,6 +57,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | FRCG-M | [`FRCGM`](frcgm.md) | Run Fletcher–Reeves conjugate gradients on parallel weighted sums |
 | g-NSGA-II | [`GNSGA2`](gnsga2.md) | Prioritize solutions Pareto-comparable to an aspiration point |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
+| GFM-MOEA | [`GFMMOEA`](gfmmoea.md) | Guide selection by a fitted power surface |
 | GPSO-M | [`GPSOM`](gpsom.md) | Refine weighted sub-swarm guides with bounded gradient steps |
 | GrEA | [`GrEA`](grea.md) | Use grid dominance, neighborhood crowding and cell position for selection |
 | HREA | [`HREA`](hrea.md) | Preserve separated local Pareto fronts according to a hierarchy of trade-offs |
