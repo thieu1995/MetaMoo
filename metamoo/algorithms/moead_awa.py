@@ -22,34 +22,34 @@ def sparsity(distances, dimensions):
     return np.prod(np.partition(distances, k - 1, axis=1)[:, :k], axis=1)
 
 
-def sparse_subset(values, size):
+def sparse_subset(values, size, k=None):
     distance = cdist(values, values)
     np.fill_diagonal(distance, np.inf)
     keep = np.arange(len(values))
     while len(keep) > size:
-        score = sparsity(distance[np.ix_(keep, keep)], min(values.shape[1], len(keep) - 1))
+        score = sparsity(distance[np.ix_(keep, keep)], min(k or values.shape[1], len(keep) - 1))
         keep = np.delete(keep, score.argmin())
     return keep
 
 
-def sparse_front(agents, capacity):
+def sparse_front(agents, capacity, k=None):
     first = rank_agents(agents, limit=1)[0]
     unique = {tuple(agents[j].costs): agents[j] for j in first}
     pool = list(unique.values())
     if len(pool) > capacity:
-        keep = sparse_subset(np.array(list(unique)), capacity)
+        keep = sparse_subset(np.array(list(unique)), capacity, k)
         pool = [pool[j] for j in keep]
     return pool
 
 
-def fill_gaps(values, options, count):
+def fill_gaps(values, options, count, k=None):
     """Greedily place a candidate far from its nearest selected neighbors."""
     points = np.vstack((values, options))
     distances = cdist(options, points)
     chosen = []
     active = list(range(len(values)))
     for _ in range(count):
-        scores = sparsity(distances[:, active], points.shape[1])
+        scores = sparsity(distances[:, active], k or points.shape[1])
         scores[chosen] = -1
         j = scores.argmax()
         chosen.append(j)
