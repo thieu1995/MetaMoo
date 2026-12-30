@@ -71,6 +71,7 @@ from metamoo.algorithms.hype import HypE
 from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.idbea import IDBEA
 from metamoo.algorithms.imopso import IMOPSO
+from metamoo.algorithms.imtcmo import IMTCMO
 from metamoo.algorithms.isibea import ISIBEA
 from metamoo.algorithms.ismoa import ISMOA
 from metamoo.algorithms.izui import Izui
