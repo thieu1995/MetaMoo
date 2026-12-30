@@ -33,6 +33,7 @@ from metamoo.algorithms.cmopso import CMOPSO
 from metamoo.algorithms.cnsdedvc import CNSDEDVC
 from metamoo.algorithms.commea import CoMMEA
 from metamoo.algorithms.conflictnsga2 import ConflictNSGA2
+from metamoo.algorithms.cpsmoea import CPSMOEA
 from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
 from metamoo.algorithms.daea import DAEA
