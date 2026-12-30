@@ -17,15 +17,10 @@ def merit(delta, w):
     return np.divide(delta @ w, norm**1.2, where=norm > 0, out=np.full(len(delta), np.inf))
 
 
-class MPSOD(CompetitiveSwarm):
-    @property
-    def initial_size(self):
-        return 2 * self.pop_size
-
+class RegionalSwarm(CompetitiveSwarm):
     def post_initialization_hook(self):
         super().post_initialization_hook()
         self.w = unit(simplex_design(self.problem.n_objs, self.pop_size))
-        self.near = cdist(self.w, self.w).argsort(axis=1)[:, : int(np.ceil(self.pop_size / 10))]
         self.ideal = self.pop.get_costs().min(axis=0)
         self.classify(self.pop.agents, self.velocities)
 
@@ -47,6 +42,16 @@ class MPSOD(CompetitiveSwarm):
             v[i] = velocity[best]
         self.pop, self.velocities = Population(agents), v
         self.ideal = np.minimum(self.ideal, self.pop.get_costs().min(axis=0))
+
+
+class MPSOD(RegionalSwarm):
+    @property
+    def initial_size(self):
+        return 2 * self.pop_size
+
+    def post_initialization_hook(self):
+        super().post_initialization_hook()
+        self.near = cdist(self.w, self.w).argsort(axis=1)[:, : int(np.ceil(self.pop_size / 10))]
 
     def evolve(self, epoch):
         rng = self.generator
