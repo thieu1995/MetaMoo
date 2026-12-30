@@ -104,4 +104,5 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SRA | [`SRA`](sra.md) | Stochastically rank solutions by additive epsilon and shift-based density |
 | t-DEA | [`ThetaDEA`](theta_dea.md) | Rank candidates within reference clusters using theta dominance |
 | TS-NSGA-II | [`TSNSGA2`](tsnsga2.md) | Switch from subregion competition to level-based directional sampling |
+| Two_Arch2 | [`TwoArch2`](twoarch2.md) | Couple an indicator archive with a Pareto archive spread by fractional distances |
 | VaEA | [`VaEA`](vaea.md) | Fill angular gaps and replace near-collinear points by better converged neighbors |
