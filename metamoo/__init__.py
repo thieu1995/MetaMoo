@@ -15,6 +15,7 @@ from metamoo.algorithms.bce_moead import BCEMOEAD
 from metamoo.algorithms.bico import BiCo
 from metamoo.algorithms.bige import BiGE
 from metamoo.algorithms.ccmo import CCMO
+from metamoo.algorithms.cmocso import CMOCSO
 from metamoo.algorithms.cmoea_ms import CMOEA_MS
 from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.cmopso import CMOPSO
