@@ -106,6 +106,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOCGDE | [`MOCGDE`](mocgde.md) | Combine conjugate gradients on aligned variables with differential trials on conflicting ones |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
+| MOEA-D-CMA | [`MOEADCMA`](moeadcma.md) | Use covariance adaptation for selected decomposition subproblems |
 | MOEA-D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |
 | MOEA-D-DCWV | [`MOEADDCWV`](moead_dcwv.md) | Control the weight distribution with an intermediate objective value |
 | MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
