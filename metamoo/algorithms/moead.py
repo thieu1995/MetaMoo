@@ -1,5 +1,7 @@
 """Multiobjective evolutionary algorithm based on decomposition (Zhang and Li, 2007)."""
 
+import math
+
 import numpy as np
 from scipy.spatial.distance import cdist
 
@@ -124,3 +126,28 @@ class MOEAD(GeneticOptimizer):
             self.offer(child, indices)
             children.append(child)
         self.update_archive(children)
+
+
+class LimitedMOEAD(MOEAD):
+    """Choose a random local or global pool and bound the number of replacements."""
+
+    def __init__(self, epoch, pop_size, *, delta=0.9, max_replacements=None, n_neighbors=None, **kwargs):
+        if n_neighbors is None:
+            n_neighbors = max(2, math.ceil(pop_size / 10))
+        super().__init__(epoch, pop_size, n_neighbors=n_neighbors, **kwargs)
+        if not 0 <= delta <= 1:
+            raise ValueError("delta must be a probability")
+        if max_replacements is None:
+            max_replacements = math.ceil(pop_size / 100)
+        if not isinstance(max_replacements, int) or not 1 <= max_replacements <= pop_size:
+            raise ValueError("Invalid replacement cap")
+        self.delta = delta
+        self.max_replacements = max_replacements
+
+    def mating_pool(self, i):
+        if self.generator.random() < self.delta:
+            return self.generator.permutation(self.neighbors[i])
+        return self.generator.permutation(self.pop_size)
+
+    def replacements(self, child, indices):
+        return super().replacements(child, indices)[: self.max_replacements]
