@@ -1,6 +1,6 @@
 # API reference
 
-Import the public classes directly from `metamoo`. All optimizers accept positive integer `epoch`, integer `pop_size >= 2`, and the keywords `seed`, `repairer`, `verbose` and `save_history`.
+Import the public classes directly from `metamoo`. Use a positive integer `epoch`, an integer `pop_size` and the keywords `seed`, `repairer`, `verbose` and `save_history`. The minimum size depends on the method. See the [algorithm catalogue](methods/index.md) for its parameters and example.
 
 ## Problem and solutions
 
@@ -8,6 +8,10 @@ Import the public classes directly from `metamoo`. All optimizers accept positiv
 | --- | --- |
 | `Problem(bounds, objectives=fn, n_objs=None, tpf=None, directions=None)` | Problem with one variable or a sequence of bounds and optional reference front |
 | `Problem(bounds, objectives_batch=fn)` | Evaluate an (n, d) array and return a finite (n, m) array with m ≥ 2 |
+| `Problem(bounds, objectives=fn, constraints=g)` | Signed residuals per decision. Use `constraints_batch` for matrix input |
+| `agent.cv`, `agent.violations` | Sum of positive residuals and the original signed residuals |
+| `population.get_cv()`, `population.get_constraints()` | Violation totals and the constraint matrix in population order |
+| `model.nfe_counter`, `model.nfe_per_epoch` | Total candidate evaluations and the count in the most recent update |
 | `problem.generate_solution(encoded=True)` | Random encoded decision vector or native variables |
 | `problem.decode_solution(x)` | Mapping from variable name to native value |
 | `problem.generate_population(n_agents=100)` | Evaluated Population |
@@ -19,7 +23,7 @@ Import the public classes directly from `metamoo`. All optimizers accept positiv
 
 ## Search strategies
 
-Genetic optimizers accept `crossover` and `mutator`. With only FloatVar bounds and both operators omitted, generational genetic optimizers use bounded `SBXCrossover(lb, ub, crossover_rate=0.9, eta=15)` and `PolynomialMutator(lb, ub, mutation_rate=None, eta=20)`. The default mutation probability is 1/d per variable. MOEAD, mixed or discrete spaces and partially specified pairs keep `UniformCrossover(0.8)` and `GaussianFlipMutator(mutation_rate=0.1)` for missing operators. Changed selection and random draws mean a seed can produce different results across releases.
+Standard genetic optimizers accept `crossover` and `mutator`. With only FloatVar bounds and both operators omitted, generational genetic optimizers use bounded `SBXCrossover(lb, ub, crossover_rate=0.9, eta=15)` and `PolynomialMutator(lb, ub, mutation_rate=None, eta=20)`. The default mutation probability is 1/d per variable. MOEAD, mixed or discrete spaces and partially specified pairs keep `UniformCrossover(0.8)` and `GaussianFlipMutator(mutation_rate=0.1)` for missing operators. Changed selection and random draws mean a seed can produce different results across releases.
 
 | Class | Additional settings |
 | --- | --- |
@@ -30,7 +34,7 @@ Genetic optimizers accept `crossover` and `mutator`. With only FloatVar bounds a
 | IMOPSO | MOPSO settings plus `leader_selector=None` for Tk, or a callable returning a nonempty selection |
 | MOGWO | Shared optimizer options |
 
-For [the nine additional algorithms](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
+For [the nine algorithms added in 0.2.0](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
 
 ## Operators
 

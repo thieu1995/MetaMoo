@@ -1,0 +1,44 @@
+# 🧪 MetaMoo examples
+
+Install the checkout once, then launch any script from the repository root.
+
+```bash
+python -m pip install -e .
+python examples/algorithms/exam_nsga2.py
+```
+
+## Pick a starting point
+
+| Goal | Script | What to watch |
+| --- | --- | --- |
+| Model a constraint and maximize one output | [NSGA-II](algorithms/exam_nsga2.py) | Check `cv` before choosing a design |
+| Replace a Python loop with a matrix evaluation | [Batch evaluation](exam_batch.py) | The input and output row order must agree |
+| Choose a portfolio of projects | [EAG-MOEA/D](algorithms/exam_eag_moead.py) | Decode binary selections and preserve the original benefit sign |
+| Choose among competing solutions | [Decision methods](utils/exam_mcdm.py) | Set the weights and identify benefit columns |
+| Compare convergence and spread | [Front evolution](visualizer/exam_progress.py) | Compare recorded approximations with the ZDT1 reference |
+| Search five objectives | [NSGA-III](algorithms/exam_nsga3.py) | Change `n_objs`, population size and reference divisions together |
+| Use a small evaluation budget | [ParEGO](algorithms/exam_parego.py) | Count initial designs and infill separately from predictions |
+| Inspect sparse decisions | [SparseEA2](algorithms/exam_sparseea2.py) | Inspect `solver.mask` beside `solver.values` |
+| Pick swarm leaders manually | [IMOPSO](exam_imopso.py) | Add `--gui` for the Tk dialog. The default uses a callback |
+
+See the [full catalogue](../docs/methods/index.md) for citations and per-method parameters.
+
+## Reuse a configuration
+
+The scripts in [algorithms](algorithms) expose `build()`. Import the function from a local checkout to edit a solver or run another seed without copying the problem.
+
+```python
+from examples.algorithms.exam_nsga2 import build
+
+problem, solver = build()
+for seed in (0, 1, 2):
+    solver.solve(problem, seed=seed)
+    feasible = [a for a in solver.best_front if a.cv == 0]
+    print(seed, solver.nfe_counter, len(feasible))
+```
+
+The example budgets keep each demonstration short. For comparisons, record `nfe_counter`, use several seeds and measure both spread and convergence. A front can contain repeated objective vectors, particularly when distinct decisions yield the same costs.
+
+## Read the plots
+
+The [visualizer scripts](visualizer) use one-based objective indices. For example, `objectives=[1, 3]` draws columns one and three. To save a plot on a server, set `show_plot=False` and pass a distinct `save_file_path` for each figure. To run all scripts without a display on macOS or Linux, install `.[test]` and use `MPLBACKEND=Agg python -m pytest -q tests/test_examples.py`.
