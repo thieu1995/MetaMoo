@@ -189,6 +189,7 @@ from metamoo.algorithms.pmmoea import PMMOEA
 from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
 from metamoo.algorithms.prea import PREA
+from metamoo.algorithms.remo import REMO
 from metamoo.algorithms.rgam12 import RGAM12
 from metamoo.algorithms.rgam22 import RGAM22
 from metamoo.algorithms.ringpsoscd import RingPSOSCD
