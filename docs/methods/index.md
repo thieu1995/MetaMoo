@@ -40,6 +40,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CMOEA-MS | [`CMOEA_MS`](cmoea_ms.md) | Switch between joint density–violation ranking and constraint priority |
 | CMOEMT | [`CMOEMT`](cmoemt.md) | Transfer designs between three tasks with different constraint handling |
 | CMOPSO | [`CMOPSO`](cmopso.md) | Choose a guide for each particle by angular competition between elites |
+| CMOQLMT | [`CMOQLMT`](cmoqlmt.md) | Choose an auxiliary constrained search by Q-learning |
 | CNSDE-DVC | [`CNSDEDVC`](cnsdedvc.md) | Classify variables by perturbation sensitivity and alternate two differential searches |
 | CoMMEA | [`CoMMEA`](commea.md) | Search for global and local Pareto sets with two cooperating populations |
 | CPS-MOEA | [`CPSMOEA`](cpsmoea.md) | Preselect differential trials using nearest-neighbour classification |

@@ -73,7 +73,7 @@ class ICMA(GeneticOptimizer):
             seed=int(self.generator.integers(2**32)),
         )
 
-    def evolve(self, epoch):
+    def differential_trials(self, epoch):
         n, rng = self.pop_size, self.generator
         k = int(n * (1 - (epoch - 1) / self.epoch))
         parents = Population(
@@ -88,7 +88,10 @@ class ICMA(GeneticOptimizer):
         a, b = np.array([rng.choice(row, 2, replace=False) for row in near]).T
         b = np.where(rng.random(n) > 0.7, rng.integers(n, size=n), b)
         cr, mutate = (1, self.mutator) if rng.random() < 0.5 else (0.5, self.alternative)
-        new = self.make_agents(mutate.batch(x + 0.5 * (x[a] - x[b]) * (rng.random(x.shape) < cr)))
+        return self.make_agents(mutate.batch(x + 0.5 * (x[a] - x[b]) * (rng.random(x.shape) < cr)))
+
+    def evolve(self, epoch):
+        new = self.differential_trials(epoch)
         pool = self.pop.agents + new + self.constrained.agents
         f = Population(pool).get_costs()
         self.ideal = np.minimum(self.ideal, f.min(0))
