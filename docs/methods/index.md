@@ -56,6 +56,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | DN-NSGA-II | [`DNNSGA2`](dnnsga2.md) | Compete against nearby decisions and preserve separated designs during survival |
 | DNSGA-II | [`DNSGA2`](dnsga2.md) | Detect environmental changes and restart a fraction of NSGA-II |
 | DP-PPS | [`DPPPS`](dppps.md) | Run the supplied DPPPS configuration of TriP |
+| DSPCMDE | [`DSPCMDE`](dspcmde.md) | Blend constrained and unconstrained ranks on a cosine schedule |
 | DWU | [`DWU`](dwu.md) | Spread solutions in decision space using dominance weights |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
 | EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
