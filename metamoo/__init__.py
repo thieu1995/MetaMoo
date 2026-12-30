@@ -66,6 +66,7 @@ from metamoo.algorithms.moeadd import MOEADD
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
+from metamoo.algorithms.mpaes import MPAES
 from metamoo.algorithms.mpsod import MPSOD
 from metamoo.algorithms.nmpso import NMPSO
 from metamoo.algorithms.nsde import NSDE

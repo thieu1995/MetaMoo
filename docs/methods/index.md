@@ -44,6 +44,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
+| M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
 | MMOPSO | [`MMOPSO`](mmopso.md) | Alternate decomposition guides and random archive guides with genetic search |
 | MO_Ring_PSO_SCD | [`RingPSOSCD`](ringpsoscd.md) | Maintain personal and ring archives using crowding in two spaces |
 | MOCell | [`MOCell`](mocell.md) | Mate inside toroidal neighborhoods and feed archive solutions back to cells |
