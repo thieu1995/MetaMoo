@@ -32,8 +32,11 @@ def geodesics(values, p):
     """Project both endpoints and their chord midpoint to the fitted Lp surface."""
 
     def project(x):
-        radii = np.linalg.norm(x, ord=p, axis=-1, keepdims=True)
-        return x / np.where(radii > 0, radii, 1)
+        # Normalize before exponentiation so tiny points stay on the surface.
+        scale = np.max(np.abs(x), axis=-1, keepdims=True)
+        y = x / np.where(scale > 0, scale, 1)
+        radii = np.linalg.norm(y, ord=p, axis=-1, keepdims=True)
+        return y / np.where(radii > 0, radii, 1)
 
     projected = project(values)
     i, j = np.triu_indices(len(values), 1)
