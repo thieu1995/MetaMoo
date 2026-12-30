@@ -84,6 +84,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
 | MOPSO-CD | [`MOPSOCD`](mopsocd.md) | Use opposite tails of the crowding distribution for guidance and deletion |
 | MPSO-D | [`MPSOD`](mpsod.md) | Combine swarm and differential moves within decomposed objective regions |
+| MSOPS-II | [`MSOPS2`](msops2.md) | Generate target directions and compare solutions with their best valid competitors |
 | MultiObjectiveEGO | [`MultiObjectiveEGO`](multiobjectiveego.md) | Fit a local achievement scalarization surrogate along successive reference rays |
 | NMPSO | [`NMPSO`](nmpso.md) | Balance convergence and shifted density in a hybrid particle and genetic search |
 | NNIA | [`NNIA`](nnia.md) | Clone sparsely surrounded nondominated solutions in proportion to crowding |
