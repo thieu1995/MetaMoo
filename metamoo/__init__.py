@@ -14,6 +14,7 @@ from metamoo.algorithms.bce_ibea import BCEIBEA
 from metamoo.algorithms.bce_moead import BCEMOEAD
 from metamoo.algorithms.bico import BiCo
 from metamoo.algorithms.ccmo import CCMO
+from metamoo.algorithms.cmoea_ms import CMOEA_MS
 from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
