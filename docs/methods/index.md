@@ -30,6 +30,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
 | CA-MOEA | [`CAMOEA`](camoea.md) | Fit reference points to irregular fronts with Ward clustering |
+| CAEAD | [`CAEAD`](caead.md) | Alternate relaxation and tightening in a constrained helper population |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
 | CMOCSO | [`CMOCSO`](cmocso.md) | Share offspring between a constrained competitive swarm and a cooperative genetic population |
 | CMOEA-MS | [`CMOEA_MS`](cmoea_ms.md) | Switch between joint density–violation ranking and constraint priority |
