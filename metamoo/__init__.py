@@ -114,6 +114,7 @@ from metamoo.algorithms.moeare import MOEARE
 from metamoo.algorithms.moegs import MOEGS
 from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mombi2 import MOMBI2
+from metamoo.algorithms.momfea import MOMFEA
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
 from metamoo.algorithms.mosd import MOSD
