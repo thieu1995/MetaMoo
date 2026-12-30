@@ -43,6 +43,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CPS-MOEA | [`CPSMOEA`](cpsmoea.md) | Preselect differential trials using nearest-neighbour classification |
 | DAEA | [`DAEA`](daea.md) | Select binary feature subsets while limiting duplicate objective pairs |
 | DCNSGA-III | [`DCNSGA3`](dcnsga3.md) | Tighten a separate dynamic boundary for each constraint |
+| DGEA | [`DGEA`](dgea.md) | Generate offspring by adaptive directional sampling |
 | DMOEA-eC | [`DMOEAeC`](dmoeaec.md) | Rotate the primary objective and treat the remaining costs as epsilon constraints |
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
 | DN-NSGA-II | [`DNNSGA2`](dnnsga2.md) | Compete against nearby decisions and preserve separated designs during survival |
