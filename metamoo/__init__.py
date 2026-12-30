@@ -10,6 +10,7 @@ from metamoo.algorithms.adaw import AdaW
 from metamoo.algorithms.adsapso import ADSAPSO
 from metamoo.algorithms.age2 import AGEMOEA2
 from metamoo.algorithms.ageii import AGEII
+from metamoo.algorithms.agemoea import AGEMOEA
 from metamoo.algorithms.ansga3 import ANSGA3
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
 from metamoo.algorithms.bce_ibea import BCEIBEA

@@ -44,7 +44,7 @@ def geodesics(values, p):
     return d
 
 
-def geometry(values):
+def geometry(values, estimate=None):
     """Normalize using first-front axis extremes and estimate its curvature."""
     ideal = values.min(axis=0)
     shifted = values - ideal
@@ -70,19 +70,25 @@ def geometry(values):
             pass
     scale = np.where(scale > 0, scale, 1)
     normalized = shifted / scale
-    norms = np.linalg.norm(normalized, axis=1)
-    norms[extremes] = np.inf
-    p = curvature(normalized[norms.argmin()]) if n > m else 1.0
+    if estimate is None:
+        norms = np.linalg.norm(normalized, axis=1)
+        norms[extremes] = np.inf
+        p = curvature(normalized[norms.argmin()]) if n > m else 1.0
+    else:
+        p = estimate(normalized, extremes)
     return ideal, scale, extremes, p
 
 
-class AGEMOEA2(GeneticOptimizer):
+class GeometryOptimizer(GeneticOptimizer):
     """Select by non-domination rank, then geometry-based survival score."""
+
+    estimate = None
+    distances = staticmethod(geodesics)
 
     def select(self, pool):
         fronts, _ = self.non_dominated_sorting(pool)
         values = Population(pool).get_costs()
-        ideal, scale, extremes, p = geometry(values[fronts[0]])
+        ideal, scale, extremes, p = geometry(values[fronts[0]], self.estimate)
         # A flat first front may leave a dominated row far outside its scale.
         span = np.ptp(values, axis=0)
         scale = np.where(scale < span * 1e-12, span, scale)
@@ -94,7 +100,7 @@ class AGEMOEA2(GeneticOptimizer):
             if rank:
                 score = 1 / radius
             else:
-                d = geodesics(x, p)
+                d = self.distances(x, p)
                 score = np.zeros(len(front))
                 chosen = np.zeros(len(front), dtype=bool)
                 chosen[extremes] = True
@@ -128,3 +134,7 @@ class AGEMOEA2(GeneticOptimizer):
         winners = np.array([i if self.ranks[i] <= self.ranks[j] else j for i, j in zip(a, b)])
         children = self.children(*winners.reshape(2, self.pop_size))
         self.select(self.pop.agents + children)
+
+
+class AGEMOEA2(GeometryOptimizer):
+    """Newton curvature estimate and distances along the projected surface."""

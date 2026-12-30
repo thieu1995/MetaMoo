@@ -18,6 +18,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | AdaW | [`AdaW`](adaw.md) | Generate weights from archive points in uncovered niches |
 | ADSAPSO | [`ADSAPSO`](adsapso.md) | Select informative variables and run a surrogate swarm in the reduced space |
 | AGE-II | [`AGEII`](ageii.md) | Minimize the worst additive approximation errors to an epsilon archive |
+| AGE-MOEA | [`AGEMOEA`](agemoea.md) | Estimate the front exponent from the point nearest the diagonal |
 | BCE-IBEA | [`BCEIBEA`](bce_ibea.md) | Pareto niche exploration coupled to epsilon-IBEA |
 | BCE-MOEA-D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
 | BiCo | [`BiCo`](bico.md) | Approach constraint boundaries from both feasible and infeasible sides |
