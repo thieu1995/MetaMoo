@@ -110,6 +110,7 @@ from metamoo.algorithms.maoeaigd import MaOEAIGD
 from metamoo.algorithms.maoeait import MaOEAIT
 from metamoo.algorithms.maoeard import MaOEARD
 from metamoo.algorithms.mccmo import MCCMO
+from metamoo.algorithms.mcead import MCEAD
 from metamoo.algorithms.mmeawi import MMEAWI
 from metamoo.algorithms.mmopso import MMOPSO
 from metamoo.algorithms.mocell import MOCell
