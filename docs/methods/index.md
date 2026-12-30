@@ -37,6 +37,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
+| MO_Ring_PSO_SCD | [`RingPSOSCD`](ringpsoscd.md) | Maintain personal and ring archives using crowding in two spaces |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
 | MOEA-D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |
