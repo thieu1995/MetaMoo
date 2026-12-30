@@ -22,9 +22,12 @@ class SPEA2(GeneticOptimizer):
         return cdist(values, values)
 
     @classmethod
-    def fitness(cls, values):
+    def fitness(cls, values, cv=None):
         """Sum the strength of dominators and add k-nearest-neighbor density."""
         dominance = dominance_matrix(values)
+        if cv is not None:
+            cv = np.asarray(cv)
+            dominance = np.where(cv[:, None] == cv, dominance, cv[:, None] < cv)
         raw = dominance.T @ dominance.sum(axis=1)
         distances = cls.distances(values)
         np.fill_diagonal(distances, np.inf)
