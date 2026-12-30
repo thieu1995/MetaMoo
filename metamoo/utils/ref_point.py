@@ -48,3 +48,24 @@ def reference_directions(n_objs, n_divisions, ref_dirs, pop_size):
     ):
         raise ValueError("ref_dirs must have one nonnegative, nonzero direction per row and n_objs columns")
     return points / points.sum(axis=1, keepdims=True)
+
+
+def normalized_intercepts(costs, ideal=None):
+    """Translate to the ideal and fit axis intercepts through ASF extremes."""
+    costs = np.asarray(costs, dtype=float)
+    origin = costs.min(axis=0) if ideal is None else ideal
+    shifted = costs - origin
+    m = costs.shape[1]
+    weights = np.maximum(np.eye(m), 1e-6)
+    extremes = shifted[[np.argmin(np.max(shifted / w, axis=1)) for w in weights]]
+    span = np.abs(shifted).max(axis=0)
+    scale = span
+    try:
+        inverse = np.linalg.solve(extremes, np.ones(m))
+        if np.isfinite(inverse).all() and (inverse >= np.finfo(float).tiny).all():
+            intercepts = 1 / inverse
+            if (intercepts >= span * 1e-12).all():
+                scale = intercepts
+    except np.linalg.LinAlgError:
+        pass
+    return shifted / np.where(scale > 0, scale, 1)

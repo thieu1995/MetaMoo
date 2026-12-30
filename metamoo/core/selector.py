@@ -11,7 +11,7 @@ import numpy as np
 
 from metamoo.core.prototype import Agent
 from metamoo.utils.distance import calculate_crowding_distance
-from metamoo.utils.ref_point import associate_with_reference_points
+from metamoo.utils.ref_point import associate_with_reference_points, normalized_intercepts
 
 
 class Selector(ABC):
@@ -95,7 +95,7 @@ class Nsga3Selector(Selector):
         self.seed = seed
         self.generator = np.random.default_rng(seed)
 
-    def do(self, agents: List[Agent], fronts=None, n_parents=None, ref_points=None):
+    def do(self, agents: List[Agent], fronts=None, n_parents=None, ref_points=None, ideal=None):
         selected = []
         for front in fronts:
             if len(selected) == n_parents:
@@ -104,18 +104,8 @@ class Nsga3Selector(Selector):
                 selected.extend(front)
                 continue
             values = np.array([agents[i].costs for i in selected + list(front)], dtype=float)
-            values -= values.min(axis=0)
-            # Estimate intercepts from achievement-scalarizing extreme points.
-            weights = np.maximum(np.eye(values.shape[1]), 1e-6)
-            extreme = values[[np.argmin(np.max(values / w, axis=1)) for w in weights]]
-            try:
-                inverse = np.linalg.solve(extreme, np.ones(len(weights)))
-                if np.any(inverse <= 0):
-                    raise np.linalg.LinAlgError
-                scale = 1 / inverse
-            except np.linalg.LinAlgError:
-                scale = values.max(axis=0)
-            refs, distances = associate_with_reference_points(values / np.where(scale, scale, 1), ref_points)
+            normalized = normalized_intercepts(values, ideal)
+            refs, distances = associate_with_reference_points(normalized, ref_points)
             counts = np.bincount(refs[: len(selected)], minlength=len(ref_points))
             niches = {}
             for j, i in enumerate(front, start=len(selected)):
