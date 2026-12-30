@@ -204,6 +204,7 @@ from metamoo.algorithms.spear import SPEAR
 from metamoo.algorithms.sra import SRA
 from metamoo.algorithms.theta_dea import ThetaDEA
 from metamoo.algorithms.tige2 import TiGE2
+from metamoo.algorithms.top import ToP
 from metamoo.algorithms.tpcmao import TPCMaO
 from metamoo.algorithms.trimoeatar import TriMOEATAR
 from metamoo.algorithms.trip import TriP
