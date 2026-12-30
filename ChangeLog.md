@@ -99,6 +99,7 @@
 
 ### 🧪 Tests and reproducibility
 
+- Measure coverage against the same checkout that runs the tests. Validate the built wheel separately in an isolated Python process. GitHub Release notes now show the section for the tagged version.
 - Run each catalogue example from a fresh configuration and replay it on the same solver. Compare evaluation counts, decisions, raw objectives and the returned front within numerical tolerances.
 - Run the [README](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/README.md) Python snippets from isolated directories and verify the chart files. Compare the source of each catalogue example with the corresponding documentation block.
 - Reuse a nonnegative seed and pin the numerical environment to replay a run. Changes to selection, mating and normalization can alter the stochastic trajectory compared with 0.2.0.
