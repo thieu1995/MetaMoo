@@ -187,6 +187,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SRA | [`SRA`](sra.md) | Stochastically rank solutions by additive epsilon and shift-based density |
 | t-DEA | [`ThetaDEA`](theta_dea.md) | Rank candidates within reference clusters using theta dominance |
 | TiGE-2 | [`TiGE2`](tige2.md) | Rank proximity and crowding before trading their joint rank against constraint violation |
+| TPCMaO | [`TPCMaO`](tpcmao.md) | Transfer feasible solutions between populations and relax a third search |
 | TriP | [`TriP`](trip.md) | Combine push–pull decomposition with two cooperating genetic populations |
 | TS-NSGA-II | [`TSNSGA2`](tsnsga2.md) | Switch from subregion competition to level-based directional sampling |
 | Two_Arch2 | [`TwoArch2`](twoarch2.md) | Couple an indicator archive with a Pareto archive spread by fractional distances |
