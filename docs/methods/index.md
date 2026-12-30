@@ -52,6 +52,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | POCEA | [`POCEA`](pocea.md) | Generate paired offspring from reference-vector neighborhoods |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
+| RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
 | SPEA2 | [`SPEA2`](spea2.md) | Strength fitness and lexicographic archive truncation |
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |
