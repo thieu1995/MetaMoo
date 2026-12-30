@@ -78,3 +78,14 @@ class Kriging:
                 errors.append(np.sqrt(var * np.maximum(0, mse)))
         result = np.column_stack(means)
         return (result, np.column_stack(errors)) if return_std else result
+
+
+def expected_improvement(mean, std, best):
+    """Analytic Gaussian expected improvement for minimization."""
+    from scipy.special import ndtr
+
+    gain = best - np.asarray(mean, float)
+    std = np.asarray(std, float)
+    z = gain / np.where(std > 0, std, 1.0)
+    ei = gain * ndtr(z) + std * np.exp(-0.5 * z * z) / np.sqrt(2 * np.pi)
+    return np.maximum(0, np.where(std > 0, ei, gain))

@@ -54,3 +54,25 @@ class SurrogateOptimizer(GeneticOptimizer):
         self.evaluated.extend(new)
         self.update_archive(new)
         return new
+
+    def maximize(self, acquisition, starts=None):
+        """Batch genetic search over a scalar acquisition function, excluding known sites."""
+        n = self.pop_size
+        known = np.array([a.solution for a in self.evaluated])
+        x = self.sample(n)
+        if starts is not None:
+            k = min(n // 2, len(starts))
+            x[:k] = self.mutator.batch(starts[:k])
+        scores = acquisition(x)
+        for _ in range(self.inner):
+            children = self.vary(x, n)
+            if n >= 4:
+                children[-1] = self.sample(1)[0]
+            combined = np.vstack((x, children))
+            quality = np.r_[scores, acquisition(children)]
+            active = unseen(combined, known)
+            if len(active) == 0:
+                return self.sample(1)
+            keep = active[np.argsort(-quality[active], kind="stable")[:n]]
+            x, scores = combined[keep], quality[keep]
+        return x[:1]

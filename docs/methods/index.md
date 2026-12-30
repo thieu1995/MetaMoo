@@ -51,6 +51,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-DD | [`MOEADD`](moeadd.md) | Balance dominance ranks with decomposition and isolated regions |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
+| ParEGO | [`ParEGO`](parego.md) | Search for expected improvement under random augmented Chebyshev weights |
 | PB-RVEA | [`PBRVEA`](pbrvea.md) | Pareto-rank trial points by predicted convergence and novelty |
 | POCEA | [`POCEA`](pocea.md) | Generate paired offspring from reference-vector neighborhoods |
 | PPS | [`PPS`](pps.md) | Push without constraints, then pull toward feasibility |
