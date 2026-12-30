@@ -96,6 +96,7 @@ from metamoo.algorithms.izui import Izui
 from metamoo.algorithms.knea import KnEA
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.kta2 import KTA2
+from metamoo.algorithms.kts import KTS
 from metamoo.algorithms.lcsa import LCSA
 from metamoo.algorithms.lerd import LERD
 from metamoo.algorithms.lmea import LMEA
