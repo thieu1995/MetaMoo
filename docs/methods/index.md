@@ -67,3 +67,4 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | SPEA2 | [`SPEA2`](spea2.md) | Strength fitness and lexicographic archive truncation |
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |
 | SRA | [`SRA`](sra.md) | Stochastically rank solutions by additive epsilon and shift-based density |
+| t-DEA | [`ThetaDEA`](theta_dea.md) | Rank candidates within reference clusters using theta dominance |
