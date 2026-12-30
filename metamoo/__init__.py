@@ -59,6 +59,7 @@ from metamoo.algorithms.nsga3 import NSGA3
 from metamoo.algorithms.onebyoneea import OneByOneEA
 from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbrvea import PBRVEA
+from metamoo.algorithms.pesa2 import PESA2
 from metamoo.algorithms.pocea import POCEA
 from metamoo.algorithms.pps import PPS
 from metamoo.algorithms.rvea import RVEA
