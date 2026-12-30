@@ -22,3 +22,13 @@ def calculate_crowding_distance(list_agents):
             dist[order[[0, -1]]] = np.inf
             dist[order[1:-1]] += (column[order[2:]] - column[order[:-2]]) / span
     return dist
+
+
+def shifted_distances(values):
+    """Directed distances from row i to the worse coordinates of row j."""
+    values = np.asarray(values, dtype=float)
+    squared = np.zeros((len(values), len(values)))
+    for column in values.T:
+        gap = np.maximum(column[None, :] - column[:, None], 0)
+        squared += gap * gap
+    return np.sqrt(squared)

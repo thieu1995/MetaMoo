@@ -18,11 +18,15 @@ class SPEA2(GeneticOptimizer):
         self.archive_size = self.pop_size if archive_size is None else archive_size
 
     @staticmethod
-    def fitness(values):
+    def distances(values):
+        return cdist(values, values)
+
+    @classmethod
+    def fitness(cls, values):
         """Sum the strength of dominators and add k-nearest-neighbor density."""
         dominance = dominance_matrix(values)
         raw = dominance.T @ dominance.sum(axis=1)
-        distances = cdist(values, values)
+        distances = cls.distances(values)
         np.fill_diagonal(distances, np.inf)
         k = max(1, int(np.sqrt(len(values))))
         density = 1 / (2 + np.partition(distances, k - 1, axis=1)[:, k - 1])
