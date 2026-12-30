@@ -15,6 +15,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MATLAB method | Python class | Main mechanism |
 |---|---|---|
 | A-NSGA-III | [`ANSGA3`](ansga3.md) | Adaptive simplex directions for crowded NSGA-III niches |
+| AdaW | [`AdaW`](adaw.md) | Generate weights from archive points in uncovered niches |
 | BCE-IBEA | [`BCEIBEA`](bce_ibea.md) | Pareto niche exploration coupled to epsilon-IBEA |
 | BCE-MOEA-D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
 | C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |

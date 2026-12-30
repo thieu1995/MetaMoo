@@ -6,6 +6,7 @@
 
 __version__ = "0.3.0.dev0"
 
+from metamoo.algorithms.adaw import AdaW
 from metamoo.algorithms.age2 import AGEMOEA2
 from metamoo.algorithms.ansga3 import ANSGA3
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
