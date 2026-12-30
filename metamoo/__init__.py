@@ -203,6 +203,7 @@ from metamoo.algorithms.spea2_plus import SPEA2Plus
 from metamoo.algorithms.spea2_sde import SPEA2SDE
 from metamoo.algorithms.spear import SPEAR
 from metamoo.algorithms.sra import SRA
+from metamoo.algorithms.sscea import SSCEA
 from metamoo.algorithms.theta_dea import ThetaDEA
 from metamoo.algorithms.tige2 import TiGE2
 from metamoo.algorithms.top import ToP
