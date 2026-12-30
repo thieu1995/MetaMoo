@@ -36,6 +36,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CAEAD | [`CAEAD`](caead.md) | Alternate relaxation and tightening in a constrained helper population |
 | CCGDE3 | [`CCGDE3`](ccgde3.md) | Cooperate across two randomly partitioned variable groups using GDE3 |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
+| CLIA | [`CLIA`](clia.md) | Cascade clustering with incremental reference learning |
 | CMEGL | [`CMEGL`](cmegl.md) | Use a global helper and a variable-size local auxiliary population |
 | CMME | [`CMME`](cmme.md) | Combine constraint-aware strength, regional density and theta dominance |
 | CMMO | [`CMMO`](cmmo.md) | Share offspring between joint-space and decision-space populations |
