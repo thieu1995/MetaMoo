@@ -104,6 +104,7 @@ from metamoo.algorithms.ringpsoscd import RingPSOSCD
 from metamoo.algorithms.rnsga2 import RNSGA2
 from metamoo.algorithms.rpdnsga2 import RPDNSGA2
 from metamoo.algorithms.rpea import RPEA
+from metamoo.algorithms.rsea import RSEA
 from metamoo.algorithms.rvea import RVEA
 from metamoo.algorithms.rveaa import RVEAa
 from metamoo.algorithms.scdas import SCDAS
