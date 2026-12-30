@@ -25,6 +25,17 @@ class CompetitiveSwarm(Optimizer):
         self.pop = Population([pool[i] for i in indices])
         self.velocities = velocities[indices]
 
+    def survival(self, pool):
+        fronts = rank_agents(pool, self.pop_size)
+        f = Population(pool).get_costs()
+        span = np.ptp(f[fronts[0]], axis=0)
+        last = np.asarray(fronts[-1])
+        chosen = [i for front in fronts[:-1] for i in front]
+        d = SPEA2.distances(f[last] / np.where(span > 0, span, 1))
+        np.fill_diagonal(d, np.inf)
+        retain = SPEA2.survivors(np.zeros(len(last)), d, self.pop_size - len(chosen))
+        return chosen + list(last[retain])
+
 
 class CMOPSO(CompetitiveSwarm):
     def __init__(self, *args, elite_size=10, **kwargs):
@@ -44,17 +55,6 @@ class CMOPSO(CompetitiveSwarm):
         a, b = np.array([self.generator.choice(elite, 2, replace=False) for _ in f]).T
         u = unit(f)
         return np.where((u * (u[a] - u[b])).sum(axis=1) >= 0, a, b)
-
-    def survival(self, pool):
-        fronts = rank_agents(pool, self.pop_size)
-        f = Population(pool).get_costs()
-        span = np.ptp(f[fronts[0]], axis=0)
-        last = np.asarray(fronts[-1])
-        chosen = [i for front in fronts[:-1] for i in front]
-        d = SPEA2.distances(f[last] / np.where(span > 0, span, 1))
-        np.fill_diagonal(d, np.inf)
-        retain = SPEA2.survivors(np.zeros(len(last)), d, self.pop_size - len(chosen))
-        return chosen + list(last[retain])
 
     def evolve(self, epoch):
         x = self.pop.get_solutions()
