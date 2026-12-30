@@ -149,6 +149,7 @@ from metamoo.algorithms.truthful_nsga2 import TruthfulNSGA2
 from metamoo.algorithms.tsnsga2 import TSNSGA2
 from metamoo.algorithms.twoarch2 import TwoArch2
 from metamoo.algorithms.vaea import VaEA
+from metamoo.algorithms.wof import WOF
 from metamoo.core.crossover import (
     ArithmeticCrossover,
     Crossover,
