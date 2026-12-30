@@ -66,6 +66,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | SIBEA | [`SIBEA`](sibea.md) | Iteratively remove the least valuable indicator contributor at the worst dominance rank |
 | SIBEA-kEMOSS | [`SIBEAkEMOSS`](sibea_kemoss.md) | Periodically select a small objective subset for SIBEA |
+| SMPSO | [`SMPSO`](smpso.md) | Constrict particle speeds and limit each component to half its search range |
 | SMS-EGO | [`SMSEGO`](smsego.md) | Use optimistic Kriging predictions to maximize S-metric improvement |
 | SMS-EMOA | [`SMSEMOA`](smsemoa.md) | Delete the smallest exclusive hypervolume contributor on the worst front |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
