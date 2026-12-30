@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 
 from metamoo.algorithms.glmo import GLMO, LinkedMutation
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 @pytest.mark.parametrize("grouping", ["consecutive", "ordered", "random"])
@@ -14,7 +13,7 @@ def test_linked_quantile(grouping):
 
 
 @pytest.mark.parametrize("base", ["nsga2", "nsga3", "smpso"])
-def test_engines(base):
+def test_engines(base, capacity_problem):
     m = GLMO(3, 12, base=base, seed=33)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert m.nfe_counter == 48 and isinstance(m.outer.mutator, LinkedMutation)

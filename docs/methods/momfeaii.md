@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_momfeaii.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_momfeaii.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MOMFEAII, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The paper learns pairwise random mating probabilities online. The supplied data extraction slices every task to the dimension of the first. We retain the full normalized genome and compare each pair over its common dimensions. Log densities, a variance floor and stable mixture sums avoid underflow when dimensions grow.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/momfeaii.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_momfeaii.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_momfeaii.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/momfeaii.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_momfeaii.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_momfeaii.py) · [Catalogue](index.md)

@@ -1,10 +1,10 @@
 # DP-PPS
 
-**Run the supplied DPPPS configuration of TriP.** `DPPPS` is a compatibility name for [TriP](trip.md). Both imports refer to the same Python class. Count these names once when assembling benchmark tables.
+**Use the alternative import for TriP.** `DPPPS` is a compatibility name for [TriP](trip.md). Both imports refer to the same Python class. Use `TriP` in new code.
 
 ## Example
 
-Run `python examples/algorithms/exam_dppps.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_dppps.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import DPPPS, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Both folders cite the same article by Ming et al. Comparing all five MATLAB files after removing comments, spaces and the class name gives identical executable statements. The shared implementation preserves that equivalence. This observation concerns the supplied versions only.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dppps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dppps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dppps.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/dppps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_dppps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_dppps.py) · [Catalogue](index.md)

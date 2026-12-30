@@ -1,4 +1,10 @@
-# Reproduce the 0.2.0 study
+# Archived experiments
+
+The studies here record past releases. You can read the [0.2.0 report](reports/results.md) and the [earlier results](reports/benchmark.md) without running any code. Their dependencies and data are separate from the MetaMoo package, user guide and library CI.
+
+Use the checkout for the study you want to reproduce. On this branch, report scripts use `benchmarks/reports/`. On historical tags the corresponding files are under `docs/`. Run the optional protocol tests with `python -m pytest -q benchmarks/test_protocol.py` after installing `benchmarks/requirements.txt` and pytest in a separate environment.
+
+## Reproduce the 0.2.0 study
 
 Use the v0.2.0 checkout with Python 3.12.13. Run from the repository root. Benchmark dependencies are separate from the library.
 
@@ -10,7 +16,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MPLBACK
 .venv-preview/bin/python benchmarks/compare.py
 ```
 
-Verification replays all 17,700 rows of `docs/data/runs-020.csv` from the concatenated row-major `points` array in `fronts-020.npz`. Each run occupies n_front × objectives numbers. Reference samples are keyed by problem name. Verification needs no remote front download. The comparison script regenerates the detailed tables, figure and `wilcoxon.csv`, using `runs.csv` for historical comparisons. See the [methods](../docs/results.md).
+On the v0.2.0 tag verification replays all 17,700 rows of `docs/data/runs-020.csv` from the concatenated row-major `points` array in `fronts-020.npz`. Each run occupies n_front × objectives numbers. Reference samples are keyed by problem name. Verification needs no remote front download. The comparison script regenerates the detailed tables, figure and `wilcoxon.csv`, using `runs.csv` for historical comparisons. See the [methods](reports/results.md).
 
 To rerun the solvers, start with a fresh checkout and use Bash. pymoo retrieves three reference fronts on first use. Use the same settings to resume a partial run. Collection replaces the local CSV and NPZ files.
 
@@ -33,7 +39,7 @@ The original study repeated entire MetaMoo batches for AGEMOEA2 and MOEAD after 
 
 ## Archived 0.1.0 and preview comparison
 
-Run commands from the repository root. This directory is research tooling. It is excluded from the installed MetaMoo library. See the [methods and results](../docs/benchmark.md).
+Run commands from the repository root. This directory is research tooling. It is excluded from the installed MetaMoo library. See the [methods and results](reports/benchmark.md).
 
 ## Replay scores from saved objectives
 

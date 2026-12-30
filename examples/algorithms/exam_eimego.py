@@ -4,14 +4,22 @@ After installing MetaMoo, run this file from the repository root with
     python examples/algorithms/exam_eimego.py
 """
 
-from metamoo import EIMEGO
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import EIMEGO, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x holds the retained detail levels of four image layers, from 0 to 1.
+    # The two normalized costs approximate file size and visible distortion.
+    size = np.array([0.4, 0.3, 0.2, 0.1])
+    salience = np.array([0.55, 0.25, 0.15, 0.05])
+
+    def objectives(x):
+        return size @ x, salience @ (1 - x) ** 2
+
+    problem = Problem(FloatVar([0.0] * 4, [1.0] * 4, name="detail"), objectives=objectives)
 
     # Use the hypervolume reduction of expected improvement. Inner steps only query the predictor.
     model = EIMEGO(epoch=3, pop_size=24, seed=42, criterion="hypervolume", initial=20, inner=5)
@@ -20,13 +28,12 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
+    # Select the closest available design to a desired size and distortion.
+    target = np.array([0.4, 0.2])
+    plan = min(front, key=lambda a: np.linalg.norm(a.objectives - target))
+    print("Detail per layer", plan.solution.round(2))
+    print("Size and distortion", plan.objectives)
     print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))

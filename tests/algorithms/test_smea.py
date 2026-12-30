@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import SMEA
-from metamoo.core.benchmark import get_dtlz2_problem
 from metamoo.utils.som import DecisionMap
 
 
@@ -13,7 +12,7 @@ def test_bijection():
     assert len(som.samples) == 0
 
 
-def test_non_square_population():
+def test_non_square_population(make_service_problem):
     m = SMEA(2, 7, seed=3)
-    m.solve(get_dtlz2_problem(n_objs=3))
+    m.solve(make_service_problem())
     assert len(m.pop.agents) == 7 and m.nfe_counter == 21

@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import MOEADURAW
 from metamoo.algorithms.moead_uraw import random_design
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_maximin_design_and_size():
@@ -16,9 +15,9 @@ def test_maximin_design_and_size():
 
 
 @pytest.mark.parametrize("variation", ["ga", "de"])
-def test_short_interval_and_frozen_end(variation):
+def test_short_interval_and_frozen_end(variation, make_service_problem):
     opt = MOEADURAW(10, 12, seed=2, candidates=24, variation=variation)
-    opt.solve(get_dtlz2_problem(n_objs=3))
+    opt.solve(make_service_problem())
     assert opt.period == 1 and opt.adjustments == 8
     assert 0 < len(opt.external) <= 24 and opt.nfe_counter == 132
     assert np.isfinite(opt.weights).all()

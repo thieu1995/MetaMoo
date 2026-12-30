@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEADVOV
 from metamoo.algorithms.moead_vov import representatives, virtual_vectors
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_block_projection_and_coverage():
@@ -13,9 +12,9 @@ def test_block_projection_and_coverage():
     np.testing.assert_allclose(representatives(points, 3), points[:3])
 
 
-def test_virtual_points_have_no_evaluation_cost():
+def test_virtual_points_have_no_evaluation_cost(capacity_problem):
     opt = MOEADVOV(4, 16, period=1, updates=2, rays=80, seed=21)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert opt.nfe_counter == 80 and opt.adjustments == 2
     np.testing.assert_allclose(opt.weights.sum(axis=1), 1)
     np.testing.assert_allclose(opt.costs, opt.pop.get_costs())

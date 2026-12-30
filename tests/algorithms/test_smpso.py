@@ -2,14 +2,13 @@ import numpy as np
 
 from metamoo import SMPSO
 from metamoo.algorithms.smpso import constriction
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.core.prototype import Agent
 
 
-def test_speed_cap_and_boundary_damping():
+def test_speed_cap_and_boundary_damping(capacity_problem):
     np.testing.assert_allclose(constriction([3, 4, 5]), [1, 1, 2 / (3 + np.sqrt(5))])
     m = SMPSO(2, 17, seed=0, mutation_fraction=0)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert np.max(np.abs(m.velocities)) <= 0.5
     m.velocities.fill(0.4)
     m.move(np.ones_like(m.velocities), 1)

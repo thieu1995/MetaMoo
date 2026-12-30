@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_tsti.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_tsti.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import TSTI, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The first-stage transformation and second-stage strength selector follow the three-indicator scheme of Dong et al. We normalize separate parent and offspring batches, then compute the violation tie-break on the combined pool. Constraints with zero range contribute zero, including the unconstrained case.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/tsti.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_tsti.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_tsti.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/tsti.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_tsti.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_tsti.py) · [Catalogue](index.md)

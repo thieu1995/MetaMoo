@@ -34,9 +34,9 @@ Standard genetic optimizers accept `crossover` and `mutator`. With only FloatVar
 | IMOPSO | MOPSO settings plus `leader_selector=None` for Tk, or a callable returning a nonempty selection |
 | MOGWO | Shared optimizer options |
 
-For [the nine algorithms added in 0.2.0](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
+See [algorithm variants](variants.md) for selection rules and constructor parameters. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
 
-### Specialized optimizers in 0.3.0
+### Specialized optimizers
 
 | Task | Starting point | Inspect after `solve` |
 | --- | --- | --- |
@@ -54,10 +54,15 @@ For a full list, see the [catalogue](methods/index.md). Check the problem repres
 - UniformFlipMutator needs `lb` and `ub`. GaussianFlipMutator accepts `loc` and `scale`. SwapMutator, InversionMutator and ScrambleMutator reorder values. Mutation changes the supplied agent in place.
 - BoundRepair clips by default. CircularRepair wraps out-of-range coordinates. UniformRandomRepair and GaussianRandomRepair resample them. Pass the problem bounds when constructing a custom repairer.
 
-## Benchmarks and indicators
+## Fronts and plots
 
-Import factories from `metamoo.core.benchmark`. The built-in `get_zdt1_problem()` and `get_zdt2_problem()` have 30 variables each. For `get_dtlz2_problem(n_objs=3, k=10)`, the reference front lies on the unit sphere in the positive orthant.
+- `model.plot_pareto_front(objectives=(1, 2), show_plot=False)` returns a Matplotlib figure for two objectives. Use `save_file_path` to write a file.
+- `FrontEvolutionPlot().plot(model.history, epochs=[1, 10, 20])` shows selected fronts from a run with `save_history=True` and at least 20 epochs.
+- `ParallelCoordinatePlot().plot(model.best_front, objectives=None)` shows the full objective vector for each solution.
+- `model.plot_convergence(reference=points)` plots inverted generational distance when a reference set is available.
 
-The [user guide](README.md) covers metrics, plotting and decision support. This plot was generated with population size 80, seed 42 and uniform mutation at probability 1/30 per coordinate.
+See [working with Pareto fronts](solutions.md) for solution selection and plotting. For custom decisions, follow the [modeling guide](modeling.md).
 
-![NSGA-II progress over 100 epochs](zdt1.png)
+## Optional example problems
+
+`metamoo.core.benchmark` provides small examples for trying the API. `get_complex_problem()` requires `python -m pip install 'metamoo[engineering]'`. Its speed reducer model returns raw objectives only. Supply the engineering constraints yourself before using it for design.

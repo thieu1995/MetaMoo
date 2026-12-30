@@ -1,12 +1,11 @@
 import numpy as np
 
 from metamoo import SGECF
-from metamoo.core.benchmark import get_zdt1_problem
 
 
-def test_support_corrections_and_probe_budget():
+def test_support_corrections_and_probe_budget(capacity_problem):
     m = SGECF(2, 14, probes=1, seed=123)
-    task = get_zdt1_problem()
+    task = capacity_problem
     m.solve(task)
     assert m.nfe_counter == 2 * task.n_dims + 42
     m.target = 4

@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import ListedColormap
 
-DOCS = Path("docs")
-DATA = DOCS / "data"
+REPORTS = Path("benchmarks/reports")
+DATA = REPORTS / "data"
 METRICS = ["hv", "igd", "seconds"]
 KEYS = ["cohort", "n_eval", "algorithm", "pymoo_algorithm", "problem", "library"]
 PROBLEMS = [f"ZDT{i}" for i in range(1, 7)] + [f"DTLZ{i}" for i in range(1, 8)]
@@ -99,7 +99,7 @@ def results(frame, title, filename):
                     right = f"**{right}**"
                 cells.append(f"{left} / {right}")
             details.append(f"| {problem} | " + " | ".join(cells) + " |")
-    (DOCS / filename).write_text("\n".join(text + details) + "\n", encoding="utf8")
+    (REPORTS / filename).write_text("\n".join(text + details) + "\n", encoding="utf8")
     if frame.n_eval.iloc[0] == 10800:
         chart(med)
 

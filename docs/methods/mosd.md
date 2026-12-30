@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mosd.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mosd.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MOSD, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The MATLAB direction uses only two gradients and can divide by zero at a stationary point. Here the two-gradient minimizer is computed by segment projection, with a simplex-constrained quadratic minimization for larger sets. The adaptive step and archive restart come from the supplied population version. Infeasible designs use the sum of violated gradients.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mosd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mosd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mosd.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mosd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mosd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mosd.py) · [Catalogue](index.md)

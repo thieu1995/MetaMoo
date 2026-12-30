@@ -9,7 +9,7 @@ import pandas as pd
 from run import CONTROLS, EXTRA, FIELDS, LIBRARIES, PAIRS, PREVIEW, PROBLEMS, case
 
 OUTPUT = Path("benchmarks/output")
-DATA = Path("docs/data")
+DATA = Path("benchmarks/reports/data")
 PLANS = [
     ("release", ".", PAIRS, 3600),
     ("release", "long", PAIRS, 10800),

@@ -1,39 +1,37 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 4:28 PM, 16/10/2024 -------%
-#       Email: nguyenthieu2102@gmail.com            %
-#       Github: https://github.com/thieu1995        %
-# --------------------------------------------------%
-
-"""Compare rank-based selection on a three-objective problem and ZDT1.
+"""Use rank selection and explicit genetic operators to allocate editing time.
 
 Run from the repository root after installing MetaMoo with
     python examples/exam_nsga1.py
 """
 
-from metamoo import NSGA1, ArithmeticCrossover, ScatterPlot, SwapMutator
-from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
+from metamoo import NSGA1, ArithmeticCrossover, FloatVar, Problem, SwapMutator
 
 
-def run_model(problem=None, plot3d=True):
-    SEED = 10
-    # Uniform mating and rank-based selection give a baseline for the two benchmarks.
-    model = NSGA1(
-        epoch=100,
-        pop_size=50,
-        crossover=ArithmeticCrossover(crossover_rate=0.8, seed=SEED),
-        mutator=SwapMutator(mutation_rate=0.1, seed=SEED),
-        seed=SEED,
+def build():
+    # Each value is the number of hours assigned to one section of a manuscript.
+    # More work reduces estimated errors, with diminishing returns.
+    def editing(hours):
+        errors = sum(start / (1 + effort) for start, effort in zip([12, 6, 10, 4], hours))
+        return hours.sum(), errors
+
+    problem = Problem(FloatVar([0] * 4, [6] * 4, name="hours"), objectives=editing)
+    # Arithmetic crossover blends two schedules. Swap mutation trades two sections' hours.
+    solver = NSGA1(
+        epoch=20,
+        pop_size=40,
+        seed=10,
+        crossover=ArithmeticCrossover(crossover_rate=0.8),
+        mutator=SwapMutator(mutation_rate=0.2),
     )
-
-    # Reuse the same seed when comparing runs on one problem.
-    model.solve(problem)
-
-    model.plot_pareto_front(show_plot=True)
-    # Objective indices in the plotting API start at 1. ZDT1 has only two objectives.
-    if plot3d:
-        ScatterPlot(show_plot=True).plot(model.best_front, objectives=(1, 2, 3))
+    return problem, solver
 
 
 if __name__ == "__main__":
-    run_model(get_simple_problem())
-    run_model(get_zdt1_problem(), plot3d=False)
+    problem, model = build()
+    model.solve(problem)
+    # Print a short, a medium and a long schedule in order of total time.
+    plans = sorted(model.best_front, key=lambda a: a.objectives[0])
+    for plan in (plans[0], plans[len(plans) // 2], plans[-1]):
+        print(
+            "Hours per section", plan.solution.round(1), "Total hours and estimated errors", plan.objectives
+        )

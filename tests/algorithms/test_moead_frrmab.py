@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import MOEADFRRMAB
 from metamoo.algorithms.moead_frrmab import four_de, rank_credit
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_de_equations_and_credit():
@@ -13,10 +12,10 @@ def test_de_equations_and_credit():
     assert not rank_credit(np.zeros(4), 1.0).any()
 
 
-def test_rolling_rewards_and_usage():
+def test_rolling_rewards_and_usage(capacity_problem):
     with pytest.raises(ValueError):
         MOEADFRRMAB(2, 5)
     opt = MOEADFRRMAB(3, 20, seed=7, window=8)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert len(opt.outcomes) == 8 and opt.uses.sum() == 60 and opt.uses.min() > 0
     assert all(0 <= r <= 2 for _, r in opt.outcomes)

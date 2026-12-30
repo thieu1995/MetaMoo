@@ -2,13 +2,12 @@ import numpy as np
 import pytest
 
 import metamoo as mm
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 @pytest.mark.parametrize("size", [4, 12, 20, 50])
-def test_archive_not_evaluation_budget(size):
+def test_archive_not_evaluation_budget(size, capacity_problem):
     model = mm.SPEA2(2, 12, archive_size=size, seed=0)
-    model.solve(get_zdt1_problem())
+    model.solve(capacity_problem)
     assert len(model.pop.agents) == len(model.scores) == min(36, size)
     assert model.nfe_counter == 36
     assert all(a in model.pop.agents for a in model.best_front)

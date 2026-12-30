@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import MOEAD
 from metamoo.algorithms.moead import aggregate
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_pbi_at_ideal_and_axis():
@@ -15,9 +14,9 @@ def test_pbi_at_ideal_and_axis():
 
 
 @pytest.mark.parametrize("name", ["normalized", "weighted_sum", "pbi", "inverse", "tchebycheff"])
-def test_directions_and_cost_cache(name):
+def test_directions_and_cost_cache(name, capacity_problem):
     solver = MOEAD(3, 4, ref_dirs=[[0, 1], [1, 0], [1, 1], [1, 1]], aggregation=name, seed=4)
-    solver.solve(get_zdt1_problem())
+    solver.solve(capacity_problem)
     np.testing.assert_allclose(solver.weights.sum(axis=1), 1)
     np.testing.assert_allclose(solver.pop.get_costs(), solver.costs)
     np.testing.assert_array_equal(solver.neighbors[:, 0], np.arange(4))

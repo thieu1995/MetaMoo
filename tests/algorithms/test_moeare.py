@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEARE
 from metamoo.algorithms.moeare import Record, modal_selection
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_modal_assignment_and_no_record_reuse():
@@ -10,9 +9,9 @@ def test_modal_assignment_and_no_record_reuse():
     assert modal_selection(records) == [0, 1]
 
 
-def test_disturbances_count_and_nominal_outputs():
+def test_disturbances_count_and_nominal_outputs(capacity_problem):
     model = MOEARE(1, 10, seed=17)
-    problem = get_zdt1_problem()
+    problem = capacity_problem
     model.solve(problem)
     assert model.nfe_counter == 50
     for a in model.best_front:

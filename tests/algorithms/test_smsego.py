@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import SMSEGO
 from metamoo.algorithms.smsego import s_metric
-from metamoo.core.benchmark import get_dtlz2_problem
 from metamoo.utils.volume import hypervolume, improvement, reference_margin
 
 
@@ -15,8 +14,8 @@ def test_extreme_point_subtracts_overlap():
     assert (reference_margin(-f) > -f.min(axis=0)).all()
 
 
-def test_expensive_budget_and_3d():
+def test_expensive_budget_and_3d(make_service_problem):
     opt = SMSEGO(2, 10, initial=10, inner=3, seed=9)
-    opt.solve(get_dtlz2_problem(n_objs=3, k=2))
+    opt.solve(make_service_problem(queues=2))
     assert opt.nfe_counter == 12
     assert hypervolume(np.array([[0, 0, 1], [0, 1, 0]]), np.array([2, 2, 2])) == 6

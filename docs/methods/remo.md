@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_remo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_remo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import REMO, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied method balances within-class pairs against opposing classes. We retain this sampling and use the shared radar-grid selector. The network uses softmax cross-entropy and Adam. We cap each infill batch, fall back to a stable split on degenerate fronts and use translated objectives for angular association.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/remo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_remo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_remo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/remo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_remo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_remo.py) · [Catalogue](index.md)

@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mccmo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mccmo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MCCMO, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Zou et al. motivate cooperation and adaptive merging for multiple constraints. The supplied implementation decides between genetic and differential operators by benchmark class name. We expose that choice explicitly. Merging requires at least one jointly feasible member per group. A stalled infeasible group restarts and counts its fresh evaluations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mccmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mccmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mccmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mccmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mccmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mccmo.py) · [Catalogue](index.md)

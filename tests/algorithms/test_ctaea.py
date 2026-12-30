@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import CTAEA
 from metamoo.algorithms.ctaea import convergence_indices, diversity_indices
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_convergence_prioritizes_feasible_and_drops_duplicates():
@@ -22,8 +21,8 @@ def test_diversity_prefers_unrepresented():
     assert order[0] == 3 and len(set(order)) == 2
 
 
-def test_archives_and_shares():
+def test_archives_and_shares(capacity_problem):
     opt = CTAEA(3, 15, seed=6)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert len(opt.diversity.agents) == 15 and opt.nfe_counter == 60
     assert 0 < opt.shares().sum() <= 1

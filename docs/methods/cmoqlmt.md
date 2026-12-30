@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cmoqlmt.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cmoqlmt.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CMOQLMT, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Ming et al. use the fraction of accepted transferred solutions as the reward. We track candidate positions in the main selector so identical designs from different tasks remain attributable. The source repeats operator code across actions. Here shared ICMA and TriP operators evolve the indicator and regional tasks, with an epoch-based learning cutoff.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmoqlmt.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmoqlmt.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmoqlmt.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cmoqlmt.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cmoqlmt.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cmoqlmt.py) · [Catalogue](index.md)

@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MaOEAIT
 from metamoo.algorithms.maoeait import subspace
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_principal_direction_is_not_a_variable_prefix():
@@ -12,8 +11,8 @@ def test_principal_direction_is_not_a_variable_prefix():
     np.testing.assert_allclose(center + (x - center) @ basis.T @ basis, x, atol=1e-12)
 
 
-def test_line_search_accounting():
+def test_line_search_accounting(capacity_problem):
     opt = MaOEAIT(2, 5, seed=3, line_steps=1)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert opt.nfe_counter == 5 * (3 + 7 * 2)
     assert len(opt.pop.agents) == 5

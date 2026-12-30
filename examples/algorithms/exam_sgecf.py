@@ -4,14 +4,23 @@ After installing MetaMoo, run this file from the repository root with
     python examples/algorithms/exam_sgecf.py
 """
 
-from metamoo import SGECF
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import SGECF, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # Each coordinate controls a sensor. Zero turns it off, one runs it at full power.
+    # Six locations carry most of the signal. Weak sensors can be left inactive.
+    signal = np.array([1.0, 0.9, 0.8, 0.7, 0.6, 0.5] + [0.02] * 24)
+
+    def objectives(x):
+        power = x.mean()
+        loss = signal @ (1 - x) ** 2 / signal.sum()
+        return power, loss
+
+    problem = Problem(FloatVar([0.0] * 30, [1.0] * 30, name="power"), objectives=objectives)
 
     # One probe sweep plus nested supports costs twice the number of variables before the random
     # population is evaluated.
@@ -21,13 +30,10 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Both costs are fractions. Minimize the larger one to select a compromise.
+    plan = min(front, key=lambda a: max(a.objectives))
+    print("Active sensor indices", np.flatnonzero(plan.solution > 0))
+    print("Power fraction and signal loss", plan.objectives)

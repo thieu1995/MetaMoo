@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cmme.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cmme.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CMME, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The source evaluates the strength of each dominated infeasible candidate in a singleton population. That loses comparisons with its competitors. Here strength is calculated on the full population before applying mating priority. Repeated objective vectors remain eligible for nearest-pair removal and division by axial weights is guarded.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmme.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmme.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmme.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cmme.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cmme.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cmme.py) · [Catalogue](index.md)

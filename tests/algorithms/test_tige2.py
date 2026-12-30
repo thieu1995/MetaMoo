@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import TiGE2
 from metamoo.algorithms.tige2 import violation
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_violation_scaling_and_satisfied_constraints():
@@ -11,9 +10,9 @@ def test_violation_scaling_and_satisfied_constraints():
     np.testing.assert_equal(violation(np.empty((2, 0))), [0, 0])
 
 
-def test_penalty_reset_and_unconstrained():
+def test_penalty_reset_and_unconstrained(capacity_problem):
     solver = TiGE2(2, 7, epsilon=0.1, growth=2, seed=42)
     for _ in range(2):
-        solver.solve(get_zdt1_problem())
+        solver.solve(capacity_problem)
         assert solver.penalty == 0.4
         assert not solver.values[:, 1].any()

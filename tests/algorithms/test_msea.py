@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MSEA
 from metamoo.algorithms.msea import diversity, stage
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_all_stages_and_two_neighbors():
@@ -12,8 +11,8 @@ def test_all_stages_and_two_neighbors():
     assert diversity(np.array([np.inf, 5, 3, 7])) == 3.05
 
 
-def test_count_sequential_trials():
+def test_count_sequential_trials(capacity_problem):
     solver = MSEA(3, 7, seed=2)
-    solver.solve(get_zdt1_problem())
+    solver.solve(capacity_problem)
     assert solver.stage_counts.sum() == 21
     assert solver.nfe_counter == 28

@@ -9,7 +9,7 @@ import pandas as pd
 from release import CLASSIC, MANY, OUTPUT, problem_for, score
 from run import CONTROLS, EXTRA, FIELDS, LIBRARIES
 
-FILE = Path("docs/data/runs-020.csv")
+FILE = Path("benchmarks/reports/data/runs-020.csv")
 ARCHIVE = Path("benchmarks/fronts-020.npz")
 CONTROL = {**CONTROLS, "MOPSO": "MOPSO-CD", **dict.fromkeys(EXTRA, "NSGA2-PCD")}
 

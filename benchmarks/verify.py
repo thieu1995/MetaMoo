@@ -8,7 +8,7 @@ from run import metrics
 
 
 def verify(worker, workers):
-    df = pd.read_csv("docs/data/runs.csv")
+    df = pd.read_csv("benchmarks/reports/data/runs.csv")
     with np.load("benchmarks/fronts.npz", allow_pickle=False) as data:
         points = data["points"]
         references = {name: data[name] for name in df.problem.unique()}

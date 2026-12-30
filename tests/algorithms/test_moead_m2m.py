@@ -2,13 +2,12 @@ import numpy as np
 
 from metamoo import MOEADM2M
 from metamoo.algorithms.moead_m2m import shrinking_step
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.utils.ref_point import simplex_design
 
 
-def test_uneven_sizes_and_local_mating():
+def test_uneven_sizes_and_local_mating(capacity_problem):
     opt = MOEADM2M(3, 17, groups=4, seed=6)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert [len(b) for b in opt.blocks] == [5, 4, 4, 4]
     assert opt.nfe_counter == 68
     for group in opt.blocks:

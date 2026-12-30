@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_csea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_csea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CSEA, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied code uses strict improvement in every coordinate for negative labels. We retain ties as positives and use a standardized ReLU network with Adam and sigmoid output. Validation is stratified and single-class data trigger exploration. The implementation limits infill to one point instead of evaluating a variable number above a threshold.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/csea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_csea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_csea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/csea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_csea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_csea.py) · [Catalogue](index.md)

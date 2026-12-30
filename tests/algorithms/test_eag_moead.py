@@ -1,12 +1,11 @@
 import numpy as np
 
 from metamoo import EAGMOEAD
-from metamoo.core.benchmark import get_zdt1_problem
 
 
-def test_expired_credit_is_cleared():
+def test_expired_credit_is_cleared(capacity_problem):
     opt = EAGMOEAD(1, 10, learning_period=1, seed=6)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     opt.success[:] = 0
     opt.success[0, 3] = 2
     assert opt.probabilities().argmax() == 3 and opt.probabilities().min() > 0
@@ -18,9 +17,9 @@ def test_expired_credit_is_cleared():
     np.testing.assert_allclose(opt.probabilities(), 0.1)
 
 
-def test_external_population_budget():
+def test_external_population_budget(capacity_problem):
     opt = EAGMOEAD(3, 12, seed=7)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert len(opt.external) == 12 and opt.nfe_counter == 48
     assert np.all(opt.success.sum(axis=1) <= 12)
     assert opt.aggregation == "weighted_sum"

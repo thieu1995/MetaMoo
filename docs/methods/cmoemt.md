@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cmoemt.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cmoemt.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CMOEMT, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The three strategies and two levels of transfer follow Ming et al. The source samples five groups of subproblems with boundary and middle directions. A small population can give a negative random-sample count. We split an exact budget across five groups, cycling the priority directions where necessary.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmoemt.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmoemt.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmoemt.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cmoemt.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cmoemt.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cmoemt.py) · [Catalogue](index.md)

@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_idbea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_idbea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import IDBEA, FloatVar, Problem
@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The paper describes systematic reference sampling and adaptive epsilon control. The reviewed MATLAB variant prioritizes perpendicular distance strictly. We implement that variant with MetaMoo’s simplex design and use mean violation times feasible fraction as its adaptive tolerance. A candidate below tolerance also displaces an incumbent outside tolerance, a case missed by the MATLAB Boolean expression. The intercept fit uses shifted coordinates and falls back to ranges for singular systems.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/idbea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_idbea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_idbea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/idbea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_idbea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_idbea.py) · [Catalogue](index.md)

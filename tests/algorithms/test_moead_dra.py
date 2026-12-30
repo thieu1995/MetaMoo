@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEADDRA
 from metamoo.algorithms.moead_dra import updated_utility
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_utilities_and_zero_denominator():
@@ -12,9 +11,9 @@ def test_utilities_and_zero_denominator():
     np.testing.assert_allclose(actual, [0.57, 0.57, 0.585, 1.0])
 
 
-def test_extremes_and_budget():
+def test_extremes_and_budget(capacity_problem):
     model = MOEADDRA(3, 27, seed=0, utility_period=3)
-    model.solve(get_zdt1_problem())
+    model.solve(capacity_problem)
     assert model.tick == 15
     np.testing.assert_array_equal(model.visits[[0, -1]], 15)
     assert model.visits.sum() == 75 and model.nfe_counter == 102

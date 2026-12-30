@@ -4,17 +4,27 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_ccgde3.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_ccgde3.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
-from metamoo import CCGDE3
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import CCGDE3, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # Set the fraction of server capacity reserved in each of 30 time slots.
+    # The profile below is illustrative. Replace it with measured peak fractions.
+    demand = np.linspace(0.25, 1.0, 30)
+
+    def objectives(x):
+        shortfall = np.maximum(demand - x, 0)
+        return x.mean(), np.mean(shortfall**2)
+
+    problem = Problem(
+        FloatVar([0.0] * len(demand), [1.0] * len(demand), name="reserved"), objectives=objectives
+    )
 
     # With 24 requested survivors each group contains 20 designs. Each epoch evaluates 40 trials.
     # Inspect solver.blocks to see the seeded partition.
@@ -24,16 +34,13 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Select a plan near 40% average capacity and inspect its remaining shortfall.
+    plan = min(front, key=lambda a: abs(a.objectives[0] - 0.4))
+    print("Capacity in the first five slots", plan.solution[:5].round(2))
+    print("Mean reservation and mean squared shortfall", plan.objectives)
 ```
 
 ## Reference and implementation review
@@ -42,4 +49,4 @@ if __name__ == "__main__":
 
 The supplied second group reads its updated values from Population1 instead of Population2. Each Python group retains its own survivors, and both draw collaborators from a frozen snapshot before either group changes. GDE3 handles pairwise competition and iterative truncation. NSGA-II crowding selects the combined population.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ccgde3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ccgde3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ccgde3.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/ccgde3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_ccgde3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_ccgde3.py) · [Catalogue](index.md)

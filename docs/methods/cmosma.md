@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cmosma.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cmosma.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CMOSMA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The paired maps, randomized one-to-one association and two selection policies follow He et al. The supplied lattice is constructed by generated MATLAB statements and can inflate population size. We retain the exact capacity and derive bounded coordinates arithmetically. Each map has its own training set.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmosma.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmosma.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmosma.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cmosma.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cmosma.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cmosma.py) · [Catalogue](index.md)

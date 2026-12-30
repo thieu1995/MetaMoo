@@ -1,4 +1,4 @@
-"""Check the standalone Python snippets shown to new users."""
+"""Run each Python block from the introductory guides in isolation."""
 
 import re
 from pathlib import Path
@@ -6,14 +6,26 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SNIPPETS = re.findall(r"```python\n(.*?)\n```", (ROOT / "README.md").read_text(encoding="utf8"), re.S)
+GUIDES = [
+    ROOT / "README.md",
+    ROOT / "examples/README.md",
+    *sorted((ROOT / "docs").glob("*.md")),
+    ROOT / "docs/methods/index.md",
+]
 
 
-@pytest.mark.parametrize("source", SNIPPETS, ids=[f"snippet-{i + 1}" for i in range(len(SNIPPETS))])
-def test_readme_example(source, tmp_path, monkeypatch):
+def snippets():
+    for path in GUIDES:
+        blocks = re.findall(r"```python\n(.*?)\n```", path.read_text(encoding="utf8"), re.S)
+        for number, source in enumerate(blocks, 1):
+            yield pytest.param(path, source, id=f"{path.relative_to(ROOT)}-{number}")
+
+
+@pytest.mark.parametrize("path,source", list(snippets()))
+def test_guide_example(path, source, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    scope = {}
-    exec(compile(source, "README.md", "exec"), scope)
-    if "plot_pareto_front" in source:
-        assert (tmp_path / "front.png").stat().st_size > 0
-        assert (tmp_path / "igd.png").stat().st_size > 0
+    # The examples guide also demonstrates imports from a local checkout.
+    monkeypatch.syspath_prepend(str(ROOT))
+    exec(compile(source, str(path), "exec"), {})
+    for filename in re.findall(r'save_file_path=["\']([^"\']+\.png)["\']', source):
+        assert (tmp_path / filename).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

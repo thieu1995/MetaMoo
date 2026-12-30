@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mgsaea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mgsaea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MGSAEA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The reference uses relative ideal movement and SPEA2 selection. We use an absolute denominator for signed objectives and normalize violations by their positive maxima to preserve the feasibility boundary. Training always includes the last batch. True evaluations alone enter the bounded result archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mgsaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mgsaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mgsaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mgsaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mgsaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mgsaea.py) · [Catalogue](index.md)

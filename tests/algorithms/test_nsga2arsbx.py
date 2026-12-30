@@ -1,12 +1,11 @@
 import numpy as np
 
 from metamoo import NSGA2ARSBX
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
-def test_even_pair_budget_and_basis():
+def test_even_pair_budget_and_basis(make_service_problem):
     m = NSGA2ARSBX(3, 10, seed=6)
-    m.solve(get_dtlz2_problem())
+    m.solve(make_service_problem())
     assert m.nfe_counter == 40 and 0 < m.probability < 1
     np.testing.assert_allclose(m.basis.T @ m.basis, np.eye(m.problem.n_dims), atol=1e-12)
 

@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import ISIBEA
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_integrate_preference_boxes():
@@ -14,7 +13,7 @@ def test_integrate_preference_boxes():
     np.testing.assert_allclose(m.losses(m.rejected, ref), 0)
 
 
-def test_interaction_is_repeated():
+def test_interaction_is_repeated(capacity_problem):
     calls = []
 
     def choose(f):
@@ -22,5 +21,5 @@ def test_interaction_is_repeated():
         return 0
 
     m = ISIBEA(5, 10, choose=choose, interactions=2, seed=1)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert len(calls) == 1 and calls[0] > 0

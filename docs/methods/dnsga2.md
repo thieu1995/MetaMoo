@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_dnsga2.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_dnsga2.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import DNSGA2, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Deb et al. discuss both random and mutated immigrants. The supplied implementation concatenates old populations with current ones at termination. Python saves older observations in `snapshots` and reports the latest environment separately. All detection and response evaluations count. This method is distinct from `DynamicNSGA2`, which changes population size.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/dnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_dnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_dnsga2.py) · [Catalogue](index.md)

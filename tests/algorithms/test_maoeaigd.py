@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MaOEAIGD
 from metamoo.algorithms.maoeaigd import assignment, proximity
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_assignment_minimizes_total_and_signed_distances():
@@ -13,8 +12,8 @@ def test_assignment_minimizes_total_and_signed_distances():
     np.testing.assert_allclose(d[:, 0], [-np.sqrt(2), 1, 1])
 
 
-def test_preliminary_evaluations_are_counted():
+def test_preliminary_evaluations_are_counted(make_service_problem):
     opt = MaOEAIGD(2, 9, seed=2, dnpe=3)
-    opt.solve(get_dtlz2_problem(n_objs=3))
+    opt.solve(make_service_problem())
     assert opt.nfe_counter == 9 * (2 + 3 * 3 + 2)
     assert opt.extremes.shape == (3, 3)

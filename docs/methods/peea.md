@@ -4,37 +4,46 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_peea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_peea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 import numpy as np
 
-from metamoo import PeEA
-from metamoo.core.benchmark import get_dtlz2_problem
+from metamoo import FloatVar, PeEA, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # DTLZ2 minimizes all objectives. Increase n_objs to study more trade-offs.
-    problem = get_dtlz2_problem(n_objs=4)
+    # Each service has several independent queues. A decision reserves a fraction
+    # of the available capacity for every queue, ordered by service.
+    n_services = 3
+    n_queues = 4
 
-    # Set n_objs to change the dimension used in curvature estimation. Choose pop_size above that
-    # count to leave room for interior points.
+    def objectives(x):
+        # Minimize average capacity and one mean squared service deficit per service.
+        allocation = x.reshape(n_services, n_queues)
+        deficits = np.mean((1 - allocation) ** 2, axis=1)
+        return np.r_[x.mean(), deficits]
+
+    n = n_services * n_queues
+    problem = Problem(FloatVar([0.0] * n, [1.0] * n, name="capacity"), objectives=objectives)
+
+    # There are four objectives including capacity. Leave room for interior points by choosing
+    # a population larger than this count.
     model = PeEA(epoch=5, pop_size=24, seed=42)
     return problem, model
 
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # DTLZ2 has a unit-sphere front. A smaller radial gap means closer convergence.
-    radii = np.linalg.norm([a.objectives for a in front], axis=1)
-    print("Mean radial gap", np.mean(np.abs(radii - 1)))
-    print("One objective vector", front[0].objectives)
+    # Prefer a solution that keeps both cost and the worst service deficit small.
+    plan = min(front, key=lambda a: max(a.objectives))
+    print("Mean reserved capacity", plan.objectives[0])
+    print("Deficit for each service", plan.objectives[1:])
+    print("Queue allocations", plan.solution.round(2))
 ```
 
 ## Reference and implementation review
@@ -43,4 +52,4 @@ if __name__ == "__main__":
 
 The MATLAB key-point loop repeats one scalarization and indexes the resulting matrix as a vector. MetaMoo evaluates the entire normalized cost vector at the diagonal key point. Its Euclidean length times the square root of M determines the switch. The margin measure and square-root neighbor index follow the supplied code. Collapsed axes use safe scales.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/peea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_peea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_peea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/peea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_peea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_peea.py) · [Catalogue](index.md)

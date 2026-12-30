@@ -4,14 +4,23 @@ After installing MetaMoo, run this file from the repository root with
     python examples/algorithms/exam_rnsga2.py
 """
 
-from metamoo import RNSGA2
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import RNSGA2, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x[i] is the fraction of orders sent by express delivery on route i.
+    # Each route has the same volume but a different price and delay premium.
+    price = np.array([0.3, 0.9, 0.6, 0.5, 0.7, 0.4])
+    delay = np.array([0.8, 0.4, 0.9, 0.3, 0.6, 0.5])
+
+    def objectives(x):
+        # Minimize both extra spending and the delay left on standard shipments.
+        return price @ x / price.sum(), delay @ (1 - x) / delay.sum()
+
+    problem = Problem(FloatVar([0.0] * 6, [1.0] * 6, name="express"), objectives=objectives)
 
     # Give two aspiration points. Delta controls how close two distances can be before they tie.
     model = RNSGA2(epoch=5, pop_size=24, seed=42, points=[[0.2, 0.8], [0.8, 0.2]], delta=0.15)
@@ -20,13 +29,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Apply a budget after the search. Among affordable plans, keep the shortest delay.
+    affordable = [a for a in front if a.objectives[0] <= 0.45]
+    if affordable:
+        plan = min(affordable, key=lambda a: a.objectives[1])
+        print("Express fractions by route", plan.solution.round(2))
+        print("Cost and delay as fractions of the respective maxima", plan.objectives)
+    else:
+        print("Lowest cost fraction found", min(a.objectives[0] for a in front))

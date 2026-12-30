@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 
 from metamoo.algorithms.fdv import FDV, FuzzyRepair
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.core.prototype import Agent
 from metamoo.core.repairer import BoundRepair
 
@@ -14,7 +13,7 @@ def test_non_unit_range():
 
 
 @pytest.mark.parametrize("base", list(FDV.engines))
-def test_switch(base):
+def test_switch(base, capacity_problem):
     solver = FDV(3, 12, rate=0.5, base=base, seed=1)
-    solver.solve(get_zdt1_problem())
+    solver.solve(capacity_problem)
     assert solver.outer.repairer is solver.repairer and solver.nfe_counter > 12

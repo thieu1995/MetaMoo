@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 
 from metamoo import DAEA, BinaryVar, Problem
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 @pytest.mark.parametrize("d", [1, 40])
@@ -13,6 +12,6 @@ def test_binary_only_and_population_size(d):
     assert np.isin(model.pop.get_solutions(), [0, 1]).all()
 
 
-def test_reject_real():
+def test_reject_real(capacity_problem):
     with pytest.raises(ValueError, match="binary"):
-        DAEA(1, 8).solve(get_zdt1_problem())
+        DAEA(1, 8).solve(capacity_problem)

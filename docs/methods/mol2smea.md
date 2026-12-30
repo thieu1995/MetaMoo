@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mol2smea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mol2smea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MOL2SMEA, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied candidate selector slices an empty objective block after appending uncertainty. We keep predictions and uncertainty separate, intersect lines with the box analytically and select a novel lower-confidence trial per sector. MetaMoo's Gaussian strategy updates from scalarized local rankings. Initial size is configurable, including the paper-style twice-dimension design.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mol2smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mol2smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mol2smea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mol2smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mol2smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mol2smea.py) · [Catalogue](index.md)

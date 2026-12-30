@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_caead.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_caead.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CAEAD, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The source's alternating stages and separate strength selections are preserved. Python uses an infinite initial tolerance in place of fixed large sentinels. The auxiliary population sees its own offspring only. The bibliography corrects the journal name and volume in the supplied header.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/caead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_caead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_caead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/caead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_caead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_caead.py) · [Catalogue](index.md)

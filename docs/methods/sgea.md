@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_sgea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_sgea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import SGEA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The implementation keeps the supplied per-trial strength selection and end-of-generation merge. It uses a zero direction if retained and elite centroids coincide. Detection is at generation boundaries, so the environment should remain fixed during a generation. Results contain only the final environment and the archive is rebuilt after changes.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sgea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sgea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sgea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/sgea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_sgea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_sgea.py) · [Catalogue](index.md)

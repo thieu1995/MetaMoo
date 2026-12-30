@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_moeadva.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_moeadva.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MOEADVA, FloatVar, Problem
@@ -37,4 +37,4 @@ if __name__ == "__main__":
 
 Ma et al. distinguish variables by dominance structure. We initialize one diversity coordinate on a uniform grid and use a seeded Latin design for two to four, replacing the supplied uniform-design lookup. Interaction probes count as evaluations. If every variable produces a trade-off, a full-vector Pareto step avoids the source's empty group loop.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moeadva.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moeadva.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moeadva.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/moeadva.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_moeadva.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_moeadva.py) · [Catalogue](index.md)

@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_rmoeadva.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_rmoeadva.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import RMOEADVA, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 Liu et al. use the distribution of dominance ranks within local perturbation sets. We expose the perturbation count and radius on the optimizer, count each evaluation, map constant rank spreads to zero, and favor smaller robustness penalties in both survival and mating. The supplied mating call negates the penalty as if it were crowding.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rmoeadva.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rmoeadva.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rmoeadva.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/rmoeadva.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_rmoeadva.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_rmoeadva.py) · [Catalogue](index.md)

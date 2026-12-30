@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import MPAES, Agent
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_tied_coordinate_dominance():
@@ -14,8 +13,8 @@ def test_tied_coordinate_dominance():
     assert not any(m.offer(archive, old, [child]))
 
 
-def test_bounded_trials():
+def test_bounded_trials(capacity_problem):
     m = MPAES(2, 6, moves=2, trials=3, seed=2)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert 6 + 12 * 2 <= m.nfe_counter <= 6 + 12 * 5
     assert len(m.archive) <= 6

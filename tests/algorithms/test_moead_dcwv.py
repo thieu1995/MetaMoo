@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import MOEADDCWV
 from metamoo.algorithms.moead_dcwv import landmark, transform
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_mapping_and_diagonal():
@@ -15,8 +14,8 @@ def test_mapping_and_diagonal():
 
 
 @pytest.mark.parametrize("p", [0, 1, -1])
-def test_static_and_dynamic_modes(p):
+def test_static_and_dynamic_modes(p, capacity_problem):
     opt = MOEADDCWV(3, 15, p=p, seed=15)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     np.testing.assert_allclose(opt.weights, transform(opt.base, opt.intermediate))
     assert np.isfinite(opt.scalarize(opt.costs, np.arange(15))).all()

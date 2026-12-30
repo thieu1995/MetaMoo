@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_hrea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_hrea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import HREA, FloatVar, Problem
@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The supplied code excludes nearby decisions before testing progressively weaker fronts and promotes underrepresented layers in mating. Python calculates the geometric range in log space, handles single-member archives and uses strict Pareto comparisons for ties. The hierarchy becomes the final population, so a user can inspect each layer via solve().
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/hrea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_hrea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_hrea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/hrea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_hrea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_hrea.py) · [Catalogue](index.md)

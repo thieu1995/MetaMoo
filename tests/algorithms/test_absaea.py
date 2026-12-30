@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import ABSAEA, Agent
 from metamoo.algorithms.absaea import training_ids
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_training_has_no_duplicate_prefix():
@@ -12,7 +11,7 @@ def test_training_has_no_duplicate_prefix():
     np.testing.assert_equal(ids[:4], np.arange(4))
 
 
-def test_respects_custom_mu():
+def test_respects_custom_mu(make_service_problem):
     m = ABSAEA(3, 12, mu=2, initial=10, inner=2, seed=2)
-    m.solve(get_dtlz2_problem())
+    m.solve(make_service_problem())
     assert 13 <= m.nfe_counter <= 16 and 0 < m.variance_weight <= 1

@@ -4,19 +4,25 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_moeadego.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_moeadego.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 import numpy as np
 
-from metamoo import MOEADEGO
-from metamoo.core.benchmark import get_dtlz2_problem
+from metamoo import MOEADEGO, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # DTLZ2 minimizes all objectives. Increase n_objs to study more trade-offs.
-    problem = get_dtlz2_problem(n_objs=3, k=3)
+    # Allocate a limited training effort across four skills. Each intensity is in [0, 1].
+    # The scores below illustrate two teams with different skill priorities.
+    weights = np.array([[0.5, 0.3, 0.1, 0.1], [0.1, 0.1, 0.3, 0.5]])
+
+    def objectives(x):
+        gaps = weights @ (1 - x) ** 2
+        return x.mean(), gaps[0], gaps[1]
+
+    problem = Problem(FloatVar([0.0] * 4, [1.0] * 4, name="intensity"), objectives=objectives)
 
     # Use four cheap DE sweeps to propose three distinct sites for true evaluation per epoch.
     model = MOEADEGO(epoch=3, pop_size=18, seed=42, initial=20, batch=3, inner=4, local=16)
@@ -25,15 +31,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
+    # Inspect a plan whose average training effort is near half of the full program.
+    plan = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
+    print("Intensity for each skill", plan.solution.round(2))
+    print("Mean effort and the two team skill gaps", plan.objectives)
     print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # DTLZ2 has a unit-sphere front. A smaller radial gap means closer convergence.
-    radii = np.linalg.norm([a.objectives for a in front], axis=1)
-    print("Mean radial gap", np.mean(np.abs(radii - 1)))
-    print("One objective vector", front[0].objectives)
 ```
 
 ## Reference and implementation review
@@ -42,4 +47,4 @@ if __name__ == "__main__":
 
 The paper maximizes expected improvement per subproblem using fuzzy cluster models. The MATLAB helper sorts negative distances and takes the farthest training samples. It also optimizes predicted scalar values before using a shared improvement threshold. We fit on nearest observations, use a separate incumbent per weight and optimize improvement directly. The Gaussian maximum approximation includes the joint deviation factor in the second moment. We cluster distinct trials for batch selection and use a common fixed observed ideal per epoch.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moeadego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moeadego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moeadego.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/moeadego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_moeadego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_moeadego.py) · [Catalogue](index.md)

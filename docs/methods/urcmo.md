@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_urcmo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_urcmo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import URCMO, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The supplied implementation switches at 10,000 evaluations and assumes an even population. Here the switch is configurable and odd sizes split without losing children. Distinct donors exclude the actual target and constant success series contribute zero. Both populations share children but only the primary uses constraint violations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/urcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_urcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_urcmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/urcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_urcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_urcmo.py) · [Catalogue](index.md)

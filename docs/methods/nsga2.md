@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_nsga2.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_nsga2.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import NSGA2, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Deb et al., Sections III and V, use a rank-first crowded tournament and feasibility-first dominance. The MATLAB implementation follows this ordering by replacing infeasible objectives for sorting, then computes distances in original objectives. We group equal violations directly, avoiding rounding in the replacement. Both implementations carry crowding from the combined splitting front into mating. Constant objectives contribute zero here because dividing by a zero range would produce undefined distances. Unlike the paired MATLAB operator, MetaMoo produces exactly the requested number of children even for odd populations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/nsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_nsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_nsga2.py) · [Catalogue](index.md)

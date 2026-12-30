@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_tige2.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_tige2.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import FloatVar, Problem, TiGE2
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 This is the second tri-goal scheme. It ranks two performance estimates, then ranks the penalized result against mean normalized violation. The supplied file retains a stale penalty for parents after growth. Python applies the same coefficient to both batches and treats missing or always satisfied constraints as zero. BiGE's seeded tie handling is used for equal proximity.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/tige2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_tige2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_tige2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/tige2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_tige2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_tige2.py) · [Catalogue](index.md)

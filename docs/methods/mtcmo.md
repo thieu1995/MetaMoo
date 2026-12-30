@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mtcmo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mtcmo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MTCMO, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The threshold schedule and violation-augmented auxiliary task follow Qiao et al. We replace three duplicated MATLAB branches with a two-pass selection. A small positive exponent floor prevents a very small initial violation from causing an expanding threshold. Odd batch sizes allocate the extra evaluation to the main task.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mtcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mtcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mtcmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mtcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mtcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mtcmo.py) · [Catalogue](index.md)

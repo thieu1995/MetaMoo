@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MyODEMR
 from metamoo.algorithms.myodemr import restrict
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_half_range_and_fixed_variable():
@@ -10,7 +9,7 @@ def test_half_range_and_fixed_variable():
     np.testing.assert_equal(v, np.tile([1, 0, 2], (4, 1)))
 
 
-def test_reuse_targets():
+def test_reuse_targets(capacity_problem):
     m = MyODEMR(2, 11, targets=1, seed=0)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert len(set(m.pop.agents)) == 11

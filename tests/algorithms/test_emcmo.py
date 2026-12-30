@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import EMCMO
 from metamoo.algorithms.emcmo import transfer_score
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.core.prototype import Agent
 
 
@@ -14,8 +13,8 @@ def test_normalized_survival_for_nonstandard_counts():
     assert transfer_score(parents, children, False) == 1
 
 
-def test_warmup_and_odd_evaluation_count():
+def test_warmup_and_odd_evaluation_count(capacity_problem):
     opt = EMCMO(8, 13, warmup=0.5, seed=9)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert len(opt.transfer_scores) == 5 and opt.nfe_counter == 130
     assert np.max(np.abs(opt.transfer_scores)) <= 1

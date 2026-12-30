@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cdpea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cdpea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CDPEA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The two regional penalty rules and overlapping-population schedule follow the supplied implementation. The exponent uses a bounded logarithm to avoid overflow in long runs and no penalty is applied to a fully feasible region. This citation includes the fifth author missing from the MATLAB header.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cdpea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cdpea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cdpea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cdpea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cdpea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cdpea.py) · [Catalogue](index.md)

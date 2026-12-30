@@ -1,34 +1,30 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 18:02, 17/12/2024 ----------%
-#       Email: nguyenthieu2102@gmail.com            %
-#       Github: https://github.com/thieu1995        %
-# --------------------------------------------------%
-
-"""Trace the trade-offs found by a particle swarm with an external archive.
+"""Use an external archive to choose a lighting plan.
 
 Run from the repository root after installing MetaMoo with
     python examples/exam_mopso.py
 """
 
-from metamoo import MOPSO, ScatterPlot
-from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
+import numpy as np
+
+from metamoo import MOPSO, FloatVar, Problem
 
 
-def run_model(problem=None, plot3d=True):
-    SEED = 10
+def build():
+    # Rows are desks, columns are lamps. Each coefficient gives the contribution at full power.
+    light = np.array([[0.8, 0.2, 0.0], [0.1, 0.5, 0.4], [0.0, 0.2, 0.8]])
 
-    # Inertia carries velocity forward. c1 weights personal memory and c2 the archive leader.
-    model = MOPSO(epoch=100, pop_size=50, inertia_weight=0.5, c1=1.5, c2=1.5, seed=SEED)
+    def lighting(x):
+        # Minimize power and maximize brightness at the darkest desk.
+        return x.sum(), (light @ x).min()
 
-    # Reuse the same seed when comparing runs on one problem.
-    model.solve(problem)
-
-    model.plot_pareto_front(show_plot=True)
-    # Objective indices in the plotting API start at 1. ZDT1 has only two objectives.
-    if plot3d:
-        ScatterPlot(show_plot=True).plot(model.best_front, objectives=(1, 2, 3))
+    task = Problem(FloatVar([0] * 3, [1] * 3, name="lamps"), objectives=lighting, directions=("min", "max"))
+    # Inertia retains velocity. c1 weights personal memory and c2 the archive leader.
+    return task, MOPSO(epoch=30, pop_size=40, inertia_weight=0.5, c1=1.5, c2=1.5, seed=10)
 
 
 if __name__ == "__main__":
-    run_model(get_simple_problem())
-    run_model(get_zdt1_problem(), plot3d=False)
+    task, solver = build()
+    solver.solve(task)
+    # The archive can remember useful decisions from earlier iterations.
+    for plan in sorted(solver.best_front, key=lambda a: a.objectives[0])[::5]:
+        print("Lamp settings", plan.solution.round(2), "Power and minimum brightness", plan.objectives)

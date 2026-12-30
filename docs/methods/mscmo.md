@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mscmo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mscmo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MSCMO, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Ma et al. rank constraints by estimated difficulty. The supplied implementation can remain at zero active constraints when the hardest one is already satisfied and can divide by zero on flat columns. We always activate the first available constraint after restarting, normalize safely and fill a short feasible archive by directional occupancy.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mscmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mscmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mscmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mscmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mscmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mscmo.py) · [Catalogue](index.md)

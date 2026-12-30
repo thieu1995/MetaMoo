@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import ParEGO
-from metamoo.core.benchmark import get_dtlz2_problem
 from metamoo.utils.kriging import expected_improvement
 
 
@@ -11,9 +10,9 @@ def test_expected_improvement():
     )
 
 
-def test_elite_and_random_cap():
+def test_elite_and_random_cap(make_service_problem):
     model = ParEGO(2, 12, initial=9, inner=3, seed=4)
-    model.solve(get_dtlz2_problem(3, k=2))
+    model.solve(make_service_problem(queues=2))
     assert model.nfe_counter == len(model.pop.agents) == 11
     keep = model.training_set(np.arange(80))
     assert len(np.unique(keep)) == 34

@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import MOEADSTM
 from metamoo.algorithms.moead_stm import stable_assignment
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_displacement_and_ties():
@@ -13,11 +12,11 @@ def test_displacement_and_ties():
     np.testing.assert_array_equal(stable_assignment(scores, distances * 0), [0, 2])
 
 
-def test_unique_matching_and_clock():
+def test_unique_matching_and_clock(capacity_problem):
     with pytest.raises(ValueError):
         MOEADSTM(2, 10, n_neighbors=2)
     opt = MOEADSTM(2, 10, seed=9, utility_period=3)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert opt.tick == 10 and opt.nfe_counter == 30
     assert len({id(a) for a in opt.pop.agents}) == 10
     np.testing.assert_allclose(opt.costs, opt.pop.get_costs())

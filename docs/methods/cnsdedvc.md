@@ -4,17 +4,27 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cnsdedvc.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cnsdedvc.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
-from metamoo import CNSDEDVC
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import CNSDEDVC, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # Set the fraction of server capacity reserved in each of 30 time slots.
+    # The profile below is illustrative. Replace it with measured peak fractions.
+    demand = np.linspace(0.25, 1.0, 30)
+
+    def objectives(x):
+        shortfall = np.maximum(demand - x, 0)
+        return x.mean(), np.mean(shortfall**2)
+
+    problem = Problem(
+        FloatVar([0.0] * len(demand), [1.0] * len(demand), name="reserved"), objectives=objectives
+    )
 
     # Use small probe counts for a quick demonstration. Classification alone costs 30 × 2 × 3 × 2
     # evaluations on this problem.
@@ -24,16 +34,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
+    # Select a plan near 40% average capacity and inspect its remaining shortfall.
+    plan = min(front, key=lambda a: abs(a.objectives[0] - 0.4))
+    print("Capacity in the first five slots", plan.solution[:5].round(2))
+    print("Mean reservation and mean squared shortfall", plan.objectives)
     print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
 ```
 
 ## Reference and implementation review
@@ -42,4 +50,4 @@ if __name__ == "__main__":
 
 The variance test and the 10 to 2 subgeneration schedule come from the supplied implementation. This continuous adaptation uses uniform perturbations clipped to problem bounds in place of the scheduling problem's disturbance model. Every probe is counted. The robustness residual augments any user constraints. Reported costs are nominal.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cnsdedvc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cnsdedvc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cnsdedvc.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cnsdedvc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cnsdedvc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cnsdedvc.py) · [Catalogue](index.md)

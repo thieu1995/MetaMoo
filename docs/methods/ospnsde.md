@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_ospnsde.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_ospnsde.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import OSPNSDE, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied version calls MATLAB ARX, constrained optimization and a variational mixture. Here diagonal least-squares AR(1), SciPy SLSQP and a regularized mixture fitted to hard clusters perform these roles. The hypervolume reference stays fixed per prediction window, with shared Monte Carlo samples beyond three objectives. We retain MetaMoo NSDE between forecasts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ospnsde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ospnsde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ospnsde.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/ospnsde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_ospnsde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_ospnsde.py) · [Catalogue](index.md)

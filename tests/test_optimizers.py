@@ -2,7 +2,22 @@ import numpy as np
 import pytest
 
 import metamoo as mm
-from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
+
+
+def printing_problem():
+    return mm.Problem(
+        mm.FloatVar([0, 0], [1, 1], name="speeds"),
+        objectives=lambda x: (1.5 * x[0] ** 2 + 0.6 * x[1] ** 2, 60 * x[0] + 40 * x[1]),
+        directions=("min", "max"),
+    )
+
+
+def location_problem():
+    districts = np.array([[0.0, 0.0], [4.0, 0.0], [1.0, 3.0]])
+    return mm.Problem(
+        mm.FloatVar([0, 0], [4, 3], name="location"),
+        objectives=lambda x: np.linalg.norm(districts - x, axis=1),
+    )
 
 
 def interactive(**kwargs):
@@ -30,8 +45,8 @@ ALGORITHMS = [
 
 
 @pytest.mark.parametrize("algorithm", ALGORITHMS)
-@pytest.mark.parametrize("factory", [get_zdt1_problem, get_simple_problem])
-def test_run(algorithm, factory):
+@pytest.mark.parametrize("factory", [printing_problem, location_problem])
+def test_solver_returns_repeatable_nondominated_solutions(algorithm, factory):
     problem = factory()
     model = algorithm(epoch=4, pop_size=12, seed=0, save_history=True)
     fronts = model.solve(problem)
@@ -93,11 +108,11 @@ def test_spea2_strength_and_truncation():
     assert 0 in keep and 3 in keep and len(set(keep) & {1, 2}) == 1
 
 
-def test_moead_dtlz2():
-    from metamoo.core.benchmark import get_dtlz2_problem
-
-    p = get_dtlz2_problem(5)
-    assert np.linalg.norm(p.objectives(np.full(14, 0.5))) == pytest.approx(1)
+def test_moead_service_weights_and_neighbors():
+    p = mm.Problem(
+        mm.FloatVar([0] * 4, [1] * 4, name="capacity"),
+        objectives=lambda x: np.r_[x.mean(), (1 - x) ** 2],
+    )
     model = mm.MOEAD(5, 20, n_neighbors=4, seed=7)
     model.solve(p)
     np.testing.assert_allclose(model.weights.sum(axis=1), 1)
@@ -109,13 +124,13 @@ def test_moead_dtlz2():
 
 def test_seed_override_and_reuse_on_different_problem():
     model = mm.NSGA2(3, 8, seed=4)
-    model.solve(get_zdt1_problem(), seed=17)
+    model.solve(printing_problem(), seed=17)
     solutions = model.pop.get_solutions()
-    model.solve(get_simple_problem())
-    model.solve(get_zdt1_problem(), seed=17)
+    model.solve(location_problem())
+    model.solve(printing_problem(), seed=17)
     np.testing.assert_array_equal(model.pop.get_solutions(), solutions)
     other = mm.NSGA2(3, 8, seed=17)
-    other.solve(get_zdt1_problem())
+    other.solve(printing_problem())
     np.testing.assert_array_equal(other.pop.get_solutions(), solutions)
 
 

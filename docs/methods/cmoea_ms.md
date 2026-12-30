@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_cmoea_ms.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_cmoea_ms.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CMOEA_MS, FloatVar, Problem
@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The authors describe adaptive fitness evaluation across stages. The two fitness spaces, cosine truncation and progress condition follow the MATLAB helpers. We recalculate the mode each epoch, normalize only positive residuals and keep zero-range columns finite. Crowding for truncation always uses the original costs, including in the transformed stage.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmoea_ms.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmoea_ms.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmoea_ms.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/cmoea_ms.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_cmoea_ms.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_cmoea_ms.py) · [Catalogue](index.md)

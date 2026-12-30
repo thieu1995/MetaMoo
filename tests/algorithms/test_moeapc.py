@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEAPC
 from metamoo.algorithms.moeapc import cell, grid
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_polar_boundaries():
@@ -12,8 +11,8 @@ def test_polar_boundaries():
     assert grid(7, 50)[1].shape == (7, 49)
 
 
-def test_partial_grid_keeps_budget():
+def test_partial_grid_keeps_budget(make_service_problem):
     opt = MOEAPC(2, 7, seed=9)
-    opt.solve(get_dtlz2_problem(n_objs=4))
+    opt.solve(make_service_problem(services=3, queues=4))
     assert opt.nfe_counter == 21
     assert len(opt.pop.agents) == 7

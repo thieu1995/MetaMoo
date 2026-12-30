@@ -4,17 +4,26 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_moeare.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_moeare.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
-from metamoo import MOEARE
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import MOEARE, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x[i] is the fraction of orders sent by express delivery on route i.
+    # Each route has the same volume but a different price and delay premium.
+    price = np.array([0.3, 0.9, 0.6, 0.5, 0.7, 0.4])
+    delay = np.array([0.8, 0.4, 0.9, 0.3, 0.6, 0.5])
+
+    def objectives(x):
+        # Minimize both extra spending and the delay left on standard shipments.
+        return price @ x / price.sum(), delay @ (1 - x) / delay.sum()
+
+    problem = Problem(FloatVar([0.0] * 6, [1.0] * 6, name="express"), objectives=objectives)
 
     # Use radius=0.02 for disturbances of up to 2% of each variable's range. The evaluation count
     # includes repeated archive probes.
@@ -24,16 +33,17 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Apply a budget after the search. Among affordable plans, keep the shortest delay.
+    affordable = [a for a in front if a.objectives[0] <= 0.45]
+    if affordable:
+        plan = min(affordable, key=lambda a: a.objectives[1])
+        print("Express fractions by route", plan.solution.round(2))
+        print("Cost and delay as fractions of the respective maxima", plan.objectives)
+    else:
+        print("Lowest cost fraction found", min(a.objectives[0] for a in front))
 ```
 
 ## Reference and implementation review
@@ -42,4 +52,4 @@ if __name__ == "__main__":
 
 The original approach relies on a problem-specific perturbation operator. Here the default is a clipped uniform perturbation on real variables. Override `perturb` for another model. Disturbed scores drive tournaments and survival. Repeated selections of the same archive entry are suppressed in final modal assignment. The final population can have fewer than N distinct representatives.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moeare.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moeare.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moeare.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/moeare.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_moeare.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_moeare.py) · [Catalogue](index.md)

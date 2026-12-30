@@ -4,19 +4,29 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_nsga2arsbx.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_nsga2arsbx.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 import numpy as np
 
-from metamoo import NSGA2ARSBX
-from metamoo.core.benchmark import get_dtlz2_problem
+from metamoo import NSGA2ARSBX, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # DTLZ2 minimizes all objectives. Increase n_objs to study more trade-offs.
-    problem = get_dtlz2_problem(n_objs=3)
+    # Each service has several independent queues. A decision reserves a fraction
+    # of the available capacity for every queue, ordered by service.
+    n_services = 2
+    n_queues = 6
+
+    def objectives(x):
+        # Minimize average capacity and one mean squared service deficit per service.
+        allocation = x.reshape(n_services, n_queues)
+        deficits = np.mean((1 - allocation) ** 2, axis=1)
+        return np.r_[x.mean(), deficits]
+
+    n = n_services * n_queues
+    problem = Problem(FloatVar([0.0] * n, [1.0] * n, name="capacity"), objectives=objectives)
 
     # Each pair crosses in the original axes or covariance axes. The split adapts after selection.
     model = NSGA2ARSBX(epoch=5, pop_size=25, seed=42)
@@ -25,15 +35,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # DTLZ2 has a unit-sphere front. A smaller radial gap means closer convergence.
-    radii = np.linalg.norm([a.objectives for a in front], axis=1)
-    print("Mean radial gap", np.mean(np.abs(radii - 1)))
-    print("One objective vector", front[0].objectives)
+    # Prefer a solution that keeps both cost and the worst service deficit small.
+    plan = min(front, key=lambda a: max(a.objectives))
+    print("Mean reserved capacity", plan.objectives[0])
+    print("Deficit for each service", plan.objectives[1:])
+    print("Queue allocations", plan.solution.round(2))
 ```
 
 ## Reference and implementation review
@@ -42,4 +51,4 @@ if __name__ == "__main__":
 
 The article motivates adaptive recombination for rotated problems. We follow the snapshot’s logistic adaptation, covariance basis, SBX distribution index 2 and polynomial mutation. Rounding two independent pair counts can give more or fewer than N children. We allocate pairs once and trim one final child when N is odd. Inverse projection precedes bounded mutation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nsga2arsbx.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2arsbx.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nsga2arsbx.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/nsga2arsbx.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_nsga2arsbx.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_nsga2arsbx.py) · [Catalogue](index.md)

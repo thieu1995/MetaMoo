@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-DATA = Path("docs/data")
+DATA = Path("benchmarks/reports/data")
 KEYS = ["problem", "algorithm", "n_eval", "seed"]
 METRICS = ["hv", "igd", "seconds"]
 EPS = 1e-12

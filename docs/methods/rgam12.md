@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_rgam12.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_rgam12.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import RGAM12, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The separate response model in the M1 framework uses one normalized positive residual per constraint. We use the local Kriging implementation in place of DACE and screen previously evaluated trials before infill. A fresh Latin sample tops up a short candidate list. The archive contains only real evaluations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rgam12.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rgam12.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rgam12.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/rgam12.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_rgam12.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_rgam12.py) · [Catalogue](index.md)

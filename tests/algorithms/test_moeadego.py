@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEADEGO
 from metamoo.algorithms.moeadego import local_models, maximum_moments
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_standard_normal_maximum():
@@ -20,7 +19,7 @@ def test_models_use_nearest_points():
         assert abs(center[0] - model.offset[0]) < 1
 
 
-def test_batch_budget():
+def test_batch_budget(make_service_problem):
     m = MOEADEGO(2, 8, batch=2, initial=10, inner=2, seed=1)
-    m.solve(get_dtlz2_problem())
+    m.solve(make_service_problem())
     assert 12 <= m.nfe_counter <= 14

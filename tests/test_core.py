@@ -82,3 +82,13 @@ def test_permutation_mutation(mutator):
     for _ in range(20):
         op.do(agent)
         np.testing.assert_array_equal(np.sort(agent.solution), np.arange(8))
+
+
+def test_configurable_example_problem_dimensions():
+    from metamoo.core.benchmark import get_dtlz2_problem
+
+    problem = get_dtlz2_problem(n_objs=5)
+    assert problem.n_dims == 14
+    values = problem.objectives(np.full(problem.n_dims, 0.5))
+    assert len(values) == 5
+    assert np.linalg.norm(values) == pytest.approx(1)

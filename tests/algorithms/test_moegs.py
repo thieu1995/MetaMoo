@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import MOEGS, FloatVar, Problem
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_flat_four_objective_response():
@@ -11,8 +10,8 @@ def test_flat_four_objective_response():
     assert np.isfinite(m.pop.get_solutions()).all()
 
 
-def test_many_objective_archive():
+def test_many_objective_archive(make_service_problem):
     m = MOEGS(1, 7, samples=3, seed=9)
-    m.solve(get_dtlz2_problem(n_objs=5))
+    m.solve(make_service_problem(services=4, queues=3))
     assert 0 < len(m.archive) <= 7
     assert len(m.best_front[0].objectives) == 5

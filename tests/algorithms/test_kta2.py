@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo.algorithms.kta2 import KTA2, RoutedKriging, favors_convergence
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_routing_and_test_direction():
@@ -14,9 +13,9 @@ def test_routing_and_test_direction():
     assert not favors_convergence(f + 1, f)
 
 
-def test_infill_budget():
+def test_infill_budget(capacity_problem):
     m = KTA2(3, 10, batch=2, inner=2, seed=5)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert 13 <= m.nfe_counter <= 16 and len(m.da) > 0
 
 

@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import GridMOPSO
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.core.prototype import Agent
 
 
@@ -11,9 +10,9 @@ def test_sparse_box_preferred():
     assert 0.69 < np.mean(np.array(m.leader_indices()) == 3) < 0.81
 
 
-def test_reflection_and_archive():
+def test_reflection_and_archive(capacity_problem):
     m = GridMOPSO(2, 11, seed=7)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert len(m.archive) <= 11 and m.nfe_counter == 33
     m.velocities[:] = 1.0
     np.testing.assert_allclose(m.move(m.pop.get_solutions() + 1, 1), 1)

@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 
 from metamoo import MOPSOCD
-from metamoo.core.benchmark import get_zdt1_problem
 from metamoo.core.prototype import Agent
 
 
@@ -16,9 +15,9 @@ def test_tail_selection():
         MOPSOCD(1, 4, tail=0)
 
 
-def test_mutation_window():
+def test_mutation_window(capacity_problem):
     m = MOPSOCD(4, 8, seed=5)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     m.velocities.fill(0)
     x = np.full_like(m.velocities, 0.5)
     assert np.all((m.move(x, 1) != x).sum(axis=1) == 1)

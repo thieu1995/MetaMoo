@@ -1,41 +1,31 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 21:28, 15/12/2024 ----------%
-#       Email: nguyenthieu2102@gmail.com            %
-#       Github: https://github.com/thieu1995        %
-# --------------------------------------------------%
-
-"""Use simplex directions to distribute survivors across the objective space.
+"""Locate a pickup point for three neighborhoods using NSGA-III.
 
 Run from the repository root after installing MetaMoo with
     python examples/exam_nsga3.py
 """
 
-from metamoo import NSGA3, GaussianFlipMutator, OnePointCrossover, ScatterPlot
-from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
+import numpy as np
+
+from metamoo import NSGA3, FloatVar, Problem, ScatterPlot
 
 
-def run_model(problem=None, plot3d=True):
-    SEED = 10
+def build():
+    # Coordinates are in km. Each neighborhood has its own walking-distance objective.
+    neighborhoods = np.array([[0.0, 0.0], [4.0, 0.0], [1.0, 3.0]])
 
-    # Five divisions produce 21 simplex directions for the three-objective example.
-    model = NSGA3(
-        epoch=100,
-        pop_size=50,
-        crossover=OnePointCrossover(crossover_rate=0.9, seed=SEED),
-        mutator=GaussianFlipMutator(kind="single", mutation_rate=0.1, loc=0, scale=1, seed=SEED),
-        n_divisions=5,
-        seed=SEED,
-    )
+    def walking_distances(x):
+        return np.linalg.norm(neighborhoods - x, axis=1)
 
-    # Reuse the same seed when comparing runs on one problem.
-    model.solve(problem)
-
-    model.plot_pareto_front(show_plot=True)
-    # Objective indices in the plotting API start at 1. ZDT1 has only two objectives.
-    if plot3d:
-        ScatterPlot(show_plot=True).plot(model.best_front, objectives=(1, 2, 3))
+    problem = Problem(FloatVar([0, 0], [4, 3], name="location"), objectives=walking_distances)
+    # Eight divisions in three objectives create 45 reference directions.
+    return problem, NSGA3(epoch=30, pop_size=45, n_divisions=8, seed=10)
 
 
 if __name__ == "__main__":
-    run_model(get_simple_problem())
-    run_model(get_zdt1_problem(), plot3d=False)
+    task, solver = build()
+    solver.solve(task)
+    # A minimax preference gives priority to the neighborhood with the longest walk.
+    plan = min(solver.best_front, key=lambda a: max(a.objectives))
+    print("Pickup coordinates", plan.solution, "Distances in km", plan.objectives)
+    # Plot objective distances. The decision itself is a two-dimensional location.
+    ScatterPlot(show_plot=True).plot(solver.best_front, objectives=(1, 2, 3))

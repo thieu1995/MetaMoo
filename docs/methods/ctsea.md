@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_ctsea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_ctsea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CTSEA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The supplied first-stage tournament computes enhanced IGD but then reads a separate constant fitness vector. Here the actual removal deltas drive selection. We switch by generation and keep distinct individuals by identity in the feasibility store, including low-violation backups when no point is feasible.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ctsea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ctsea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ctsea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/ctsea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_ctsea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_ctsea.py) · [Catalogue](index.md)

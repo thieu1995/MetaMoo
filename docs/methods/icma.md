@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_icma.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_icma.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import ICMA, FloatVar, Problem
@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The feasible and infeasible cases of the indicator, reference-zone pruning and shift towards archive mating follow Yuan et al. The implementation uses log differences and stable unit vectors to handle ties and zero directions, caps neighbourhoods for small populations and recomputes minima after deletion.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/icma.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_icma.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_icma.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/icma.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_icma.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_icma.py) · [Catalogue](index.md)

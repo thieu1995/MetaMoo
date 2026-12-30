@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_pocea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_pocea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 import numpy as np
@@ -50,4 +50,4 @@ if __name__ == "__main__":
 
 The authors describe a small set of reference neighborhoods and pairwise parent selection. The competition, velocity step and angle-penalized survival use the MATLAB mechanics. Its linear indexing reads angles from the first column in every region and can draw the same candidate twice. Python uses the actual region column, samples two distinct candidates if possible, and computes the exact feasible ratio. Objective spans of zero use unit scale.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pocea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pocea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pocea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/pocea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_pocea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_pocea.py) · [Catalogue](index.md)

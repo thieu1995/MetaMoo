@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_smoa.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_smoa.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 import numpy as np
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 Takagi et al. estimate outcomes and decisions from direction. The input routine in the supplied code opens a desktop dialog and its fallback uses an undefined M. We take arrays, use a Gaussian radial basis model with an affine tail, and choose a fixed batch on an exact-size simplex lattice. Negative costs are translated before extracting directions. Training evaluations count towards the total.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/smoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_smoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_smoa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/smoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_smoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_smoa.py) · [Catalogue](index.md)

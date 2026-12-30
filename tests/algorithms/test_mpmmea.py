@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MPMMEA
 from metamoo.algorithms.mpmmea import estimate, overlap
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_real_activity_frequencies():
@@ -12,8 +11,8 @@ def test_real_activity_frequencies():
     assert overlap(masks[0], masks.any(0)) == 1
 
 
-def test_restructuring_preserves_odd_budget():
+def test_restructuring_preserves_odd_budget(capacity_problem):
     opt = MPMMEA(5, 13, interval=1, seed=5)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert sum(len(g.agents) for g in opt.groups) == 13
     np.testing.assert_allclose(opt.values * opt.mask, opt.pop.get_solutions())

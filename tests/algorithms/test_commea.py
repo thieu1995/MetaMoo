@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import CoMMEA
 from metamoo.algorithms.commea import harmonic, prune, strength
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_local_strength_preserves_remote_designs():
@@ -13,7 +12,7 @@ def test_local_strength_preserves_remote_designs():
     assert len(prune(x, f, 2, True)) == 2
 
 
-def test_quarter_budget():
+def test_quarter_budget(capacity_problem):
     m = CoMMEA(2, 8, seed=0)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     assert m.nfe_counter == 16 + 20

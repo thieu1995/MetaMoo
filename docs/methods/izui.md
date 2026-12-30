@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_izui.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_izui.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import FloatVar, Izui, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The paper describes adaptive weighting by linear programming. The supplied second LP uses multiples of absolute bounds, which can move directly to a box corner or invert a negative interval. This continuous implementation solves the linearized box subproblem analytically around the incumbent. Nonpositive cost columns are shifted for feasibility. A rejected step leaves the design unchanged.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/izui.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_izui.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_izui.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/izui.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_izui.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_izui.py) · [Catalogue](index.md)

@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import WOF
 from metamoo.algorithms.wof import transform
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_piecewise_endpoints():
@@ -12,8 +11,8 @@ def test_piecewise_endpoints():
 
 
 @pytest.mark.parametrize("base", ["nsga2", "nsga3", "moead", "smpso", "random"])
-def test_real_evaluation_accounting(base):
+def test_real_evaluation_accounting(base, capacity_problem):
     opt = WOF(2, 8, base=base, anchors=1, interval=1, inner=1, weight_size=6, seed=7)
-    opt.solve(get_zdt1_problem())
+    opt.solve(capacity_problem)
     assert opt.nfe_counter == 24 + 12 + 8
     assert opt.pop.get_solutions().shape == (8, 30)

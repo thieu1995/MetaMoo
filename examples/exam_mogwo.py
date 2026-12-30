@@ -1,34 +1,34 @@
-#!/usr/bin/env python
-# Created by "Thieu" at 19:27, 17/12/2024 ----------%
-#       Email: nguyenthieu2102@gmail.com            %
-#       Github: https://github.com/thieu1995        %
-# --------------------------------------------------%
-
-"""Explore a front using grey wolf search with leaders drawn from the archive.
+"""Balance walking distance and distance to a supply depot for a mobile kiosk.
 
 Run from the repository root after installing MetaMoo with
     python examples/exam_mogwo.py
 """
 
-from metamoo import MOGWO, ScatterPlot
-from metamoo.core.benchmark import get_simple_problem, get_zdt1_problem
+import numpy as np
+
+from metamoo import MOGWO, FloatVar, Problem
 
 
-def run_model(problem=None, plot3d=True):
-    SEED = 10
+def build():
+    customers = np.array([[1.0, 1.0], [4.0, 2.0], [2.0, 3.0]])
+    depot = np.array([0.0, 0.0])
 
-    # Each update uses leaders sampled from the current archive of trade-offs.
-    model = MOGWO(epoch=100, pop_size=50, seed=SEED)
+    def distances(location):
+        walk = np.linalg.norm(customers - location, axis=1)
+        return walk.mean(), np.linalg.norm(location - depot)
 
-    # Reuse the same seed when comparing runs on one problem.
-    model.solve(problem)
-
-    model.plot_pareto_front(show_plot=True)
-    # Objective indices in the plotting API start at 1. ZDT1 has only two objectives.
-    if plot3d:
-        ScatterPlot(show_plot=True).plot(model.best_front, objectives=(1, 2, 3))
+    task = Problem(FloatVar([0, 0], [4, 3], name="kiosk"), objectives=distances)
+    # Each wolf follows three leaders sampled from the external archive.
+    return task, MOGWO(epoch=30, pop_size=40, seed=10)
 
 
 if __name__ == "__main__":
-    run_model(get_simple_problem())
-    run_model(get_zdt1_problem(), plot3d=False)
+    task, solver = build()
+    solver.solve(task)
+    # Distances are in km. Prefer the shortest walk within 1.5 km of the depot.
+    nearby = [a for a in solver.best_front if a.objectives[1] <= 1.5]
+    if nearby:
+        plan = min(nearby, key=lambda a: a.objectives[0])
+        print("Kiosk location", plan.solution, "Mean walk and depot distance", plan.objectives)
+    else:
+        print("No archived location is within 1.5 km of the depot.")

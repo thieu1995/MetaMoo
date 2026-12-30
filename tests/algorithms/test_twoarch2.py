@@ -1,12 +1,11 @@
 import numpy as np
 
 from metamoo import Agent, TwoArch2
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
-def test_separate_capacities_and_odd_counts():
+def test_separate_capacities_and_odd_counts(make_service_problem):
     m = TwoArch2(2, 11, capacity=5, seed=0)
-    m.solve(get_dtlz2_problem())
+    m.solve(make_service_problem())
     assert len(m.ca) == 5 and len(m.best_front) <= 11 and m.nfe_counter == 55
 
 

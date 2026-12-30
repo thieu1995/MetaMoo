@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_dnnsga2.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_dnnsga2.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import DNNSGA2, FloatVar, Problem
@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper samples competitors from the remaining population. The supplied tournament samples with replacement and can compare a parent to itself. Python excludes the incumbent and draws distinct opponents. It uses one full generation of children and carries objective crowding from the combined fronts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dnnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dnnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dnnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/dnnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_dnnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_dnnsga2.py) · [Catalogue](index.md)

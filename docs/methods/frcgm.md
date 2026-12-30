@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_frcgm.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_frcgm.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import FRCGM, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 Fletcher and Reeves introduced a scalar optimizer. Multiple simplex weights and geometric backtracking are the supplied multiobjective extension. Python uses only violated residuals for infeasible descent, tests decrease on the projected step and retains the incumbent if every trial fails. Fixed variables have zero derivative and do not trigger evaluations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/frcgm.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_frcgm.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_frcgm.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/frcgm.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_frcgm.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_frcgm.py) · [Catalogue](index.md)

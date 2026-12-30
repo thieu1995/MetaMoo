@@ -1,20 +1,39 @@
 # Algorithm catalogue
 
-MetaMoo 0.3.0 covers **221 entries and 220 distinct optimizer classes** from the reviewed collection. [DP-PPS](dppps.md) and [TriP](trip.md) share one implementation. Choose a Python class below to see its reference, design decisions, example and tests.
+MetaMoo exposes **231 distinct optimizer classes**. Import a class from `metamoo`, set its parameters and call `solve(problem)`. [Choose by problem type](../choosing.md) or look up a name below.
 
-Install with `python -m pip install metamoo==0.3.0`. Copy the Python block from a method page into a script or download the [tagged examples](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/examples). Paths in the run commands are relative to the repository root.
+```python
+from metamoo import NSGA2, NSGA3, MOEAD, MOPSO
 
-## Reading the comparisons
+ranking = NSGA2(epoch=100, pop_size=60, seed=42)
+directions = NSGA3(epoch=100, pop_size=70, n_divisions=4, seed=42)
+decomposition = MOEAD(epoch=100, pop_size=60, n_neighbors=8, seed=42)
+swarm = MOPSO(epoch=100, pop_size=60, inertia_weight=0.5, seed=42)
+```
 
-The reference for the MATLAB review is the 2023 PlatEMO snapshot. We read the algorithms and their helpers, and implement their mathematical mechanisms in MetaMoo's Python API. The examples and tests run without MATLAB or access to the snapshot. A comparison of source and equations does not imply identical stochastic trajectories or a reproduction of a paper's experiments. Where only part of a paper is accessible, the method page describes the scope of the check.
+## Core solvers and variants
 
-Unless a method says otherwise, decision vectors use MetaMoo's encoded space. Selection minimizes internal costs. Reported objectives retain their original signs. A run starts with the initialization evaluations, then performs `epoch` updates. Use `model.nfe_counter` when comparing algorithms whose update sizes differ. Set a seed for repeatable runs within the same software environment.
+These eleven classes have a separate walkthrough or share a family guide. The [alphabetical list](#alphabetical-list) below covers the other 220 classes and one alias.
 
-Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLAB platform for evolutionary multi-objective optimization](https://doi.org/10.1109/MCI.2017.2742868), IEEE Computational Intelligence Magazine 12(4), 2017, pp. 73–87.
+| Class | What it does | Usage |
+| --- | --- | --- |
+| `NSGA1` | Rank selection with uniform mating | [Editing schedules](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_nsga1.py) |
+| `MOPSO` | Sample leaders uniformly from the external archive | [Lighting design](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mopso.py) |
+| `MOGWO` | Move each wolf toward three archived leaders | [Kiosk placement](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mogwo.py) |
+| `IMOPSO` | Select swarm leaders interactively or with a callback | [Training intensity](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_imopso.py) |
+| `NSDE` | Differential evolution with rank and crowding | [Differential evolution](../variants.md) |
+| `NSDER` | Differential evolution with reference directions | [Reference directions](../variants.md) |
+| `SPEA2Plus` | Remove dominated candidates by strength and distance | [Strength selection](../variants.md) |
+| `BalancedNSGA2` | Spread tied slots over distinct objective vectors | [Crowding ties](../variants.md) |
+| `TruthfulNSGA2` | Use normalized Manhattan distances for crowding | [Distance selection](../variants.md) |
+| `CurrentNSGA2` | Refresh crowding after each deletion | [Crowding updates](../variants.md) |
+| `DynamicNSGA2` | Grow the population in stages | [Population scheduling](../choosing.md#similar-names-in-the-nsga-ii-family) |
 
-## Methods
+## Alphabetical list
 
-| MATLAB method | Python class | Main mechanism |
+Click a Python class to open a complete example with its constructor, parameter notes, publication and tests. [DP-PPS](dppps.md) is another name for [TriP](trip.md). Both imports refer to the same class.
+
+| Algorithm | Python class | Main mechanism |
 |---|---|---|
 | A-NSGA-III | [`ANSGA3`](ansga3.md) | Adaptive simplex directions for crowded NSGA-III niches |
 | AB-SAEA | [`ABSAEA`](absaea.md) | Switch from angle-only selection to angle-penalized surrogate infill |
@@ -60,7 +79,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
 | DN-NSGA-II | [`DNNSGA2`](dnnsga2.md) | Compete against nearby decisions and preserve separated designs during survival |
 | DNSGA-II | [`DNSGA2`](dnsga2.md) | Detect environmental changes and restart a fraction of NSGA-II |
-| DP-PPS | [`DPPPS`](dppps.md) | Run the supplied DPPPS configuration of TriP |
+| DP-PPS | [`DPPPS`](dppps.md) | Compatibility name for TriP |
 | DSPCMDE | [`DSPCMDE`](dspcmde.md) | Blend constrained and unconstrained ranks on a cosine schedule |
 | DWU | [`DWU`](dwu.md) | Spread solutions in decision space using dominance weights |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
@@ -154,7 +173,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-PSL | [`MOEAPSL`](moeapsl.md) | Learning sparse Pareto sets in latent spaces |
 | MOEA-RE | [`MOEARE`](moeare.md) | Reevaluate perturbed decisions and select robust archive representatives |
 | MOMBI-II | [`MOMBI2`](mombi2.md) | Rank by the best R2 scalarization position and adapt normalization from nadir history |
-| MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
+| MOPSO with grid archive | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
 | MOPSO-CD | [`MOPSOCD`](mopsocd.md) | Use opposite tails of the crowding distribution for guidance and deletion |
 | MOSD | [`MOSD`](mosd.md) | Seek a common descent direction by minimizing the norm of a gradient combination |
 | MP-MMEA | [`MPMMEA`](mpmmea.md) | Evolve sparse masks across subpopulations that split and merge |
@@ -237,3 +256,9 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | VaEA | [`VaEA`](vaea.md) | Fill angular gaps and replace near-collinear points by better converged neighbors |
 | WOF | [`WOF`](wof.md) | Optimize shared weights for groups of decision variables |
 | WV-MOEA-P | [`WVMOEAP`](wvmoeap.md) | Search several preferred directions with stable matching |
+
+## Implementation notes
+
+The reference for the MATLAB review is the 2023 PlatEMO snapshot. We read the algorithms and their helpers, and implement their mathematical mechanisms in MetaMoo's Python API. The examples and tests run without MATLAB or access to the snapshot. A comparison of source and equations does not imply identical stochastic trajectories or a reproduction of a paper's experiments. Where only part of a paper is accessible, the method page describes the scope of the check.
+
+Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLAB platform for evolutionary multi-objective optimization](https://doi.org/10.1109/MCI.2017.2742868), IEEE Computational Intelligence Magazine 12(4), 2017, pp. 73–87.

@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_s3cmaes.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_s3cmaes.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import S3CMAES, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 Chen et al. combine control-variable analysis, interaction grouping and small CMA searches. The supplied grouping concatenates position variables first, and the sampling operator clips every dimension to [0, 10]. We retain the original coordinate indices and apply the problem bounds. Each subpopulation keeps its best evaluated context across group updates. The restart trigger uses epochs and the archive uses fractional distance.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/s3cmaes.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_s3cmaes.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_s3cmaes.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/s3cmaes.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_s3cmaes.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_s3cmaes.py) · [Catalogue](index.md)

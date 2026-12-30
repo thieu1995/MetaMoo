@@ -1,5 +1,6 @@
 """Every reviewed method has an importable example and repeatable solve."""
 
+import inspect
 import re
 import runpy
 from pathlib import Path
@@ -11,6 +12,26 @@ import metamoo
 
 ROOT = Path(__file__).resolve().parents[1]
 METHODS = sorted(p.stem for p in (ROOT / "docs/methods").glob("*.md") if p.stem != "index")
+
+
+def test_catalogue_includes_all_public_optimizers():
+    public = {
+        name: cls
+        for name, cls in vars(metamoo).items()
+        if not name.startswith("_")
+        and inspect.isclass(cls)
+        and issubclass(cls, metamoo.Optimizer)
+        and not inspect.isabstract(cls)
+    }
+    catalogue = (ROOT / "docs/methods/index.md").read_text(encoding="utf8")
+    # Core solvers have a family guide. Other methods link to individual pages.
+    core = re.findall(r"^\| `(\w+)` \|", catalogue, re.M)
+    linked = re.findall(r"\[`(\w+)`\]\(\w+\.md\)", catalogue)
+    assert sorted(core + linked) == sorted(public)
+    # Count a class with two import names only once.
+    count = len(set(public.values()))
+    assert f"{count} distinct optimizer classes" in catalogue
+    assert f"{count} optimizer classes" in (ROOT / "README.md").read_text(encoding="utf8")
 
 
 def test_catalogue_exports_and_links():

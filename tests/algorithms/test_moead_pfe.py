@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import MOEADPFE
 from metamoo.algorithms.moead_pfe import nondominated_points, supported_rays
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_support_rejects_gaps_and_outside():
@@ -20,8 +19,8 @@ def test_block_filter():
     np.testing.assert_allclose(result, [[0.1, 0.2, 0.3]])
 
 
-def test_radial_estimate_and_true_budget():
+def test_radial_estimate_and_true_budget(make_service_problem):
     opt = MOEADPFE(4, 20, rays=64, frequency=0.25, alpha=np.inf, seed=5)
-    opt.solve(get_dtlz2_problem(n_objs=3))
+    opt.solve(make_service_problem())
     assert opt.nfe_counter == 100 and opt.adjustments == 3
     np.testing.assert_allclose(opt.estimate(np.eye(3)).sum(axis=1), 1)

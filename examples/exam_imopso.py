@@ -6,15 +6,21 @@ Run from the repository root after installing MetaMoo with
 
 import argparse
 
-from metamoo import IMOPSO
-from metamoo.core.benchmark import get_zdt2_problem
+from metamoo import IMOPSO, FloatVar, Problem
 
 
 def main(gui=False):
-    # The callback is repeatable. Pass --gui to choose leaders yourself at each step.
-    selector = None if gui else lambda archive: archive[:2]
+    # Each slider is a training intensity. Balance effort against skills left to learn.
+    task = Problem(FloatVar([0, 0], [1, 1]), objectives=lambda x: (x.mean(), ((1 - x) ** 2).mean()))
+
+    def prefer_moderate_effort(archive):
+        # Steer the swarm towards plans close to a 40% average intensity.
+        return sorted(archive, key=lambda a: abs(a.objectives[0] - 0.4))[:2]
+
+    # Pass --gui to choose leaders yourself at each step.
+    selector = None if gui else prefer_moderate_effort
     model = IMOPSO(epoch=3, pop_size=20, seed=10, leader_selector=selector)
-    model.solve(get_zdt2_problem())
+    model.solve(task)
     model.plot_pareto_front(show_plot=True)
 
 

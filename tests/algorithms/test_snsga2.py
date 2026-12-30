@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import SNSGA2
 from metamoo.algorithms.snsga2 import stripes
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_stripe_coverage():
@@ -11,9 +10,9 @@ def test_stripe_coverage():
     assert mask.sum(axis=0).tolist() == [1] * 8
 
 
-def test_mismatch_preserves_single_active_sibling():
+def test_mismatch_preserves_single_active_sibling(capacity_problem):
     m = SNSGA2(2, 9, seed=3)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     a = np.ones((4, m.problem.n_dims))
     y = m.sparse_cross(a, 1 - a)
     assert np.all(y[:4] + y[4:] == 1)

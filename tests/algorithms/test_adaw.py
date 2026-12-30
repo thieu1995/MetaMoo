@@ -2,7 +2,6 @@ import numpy as np
 
 from metamoo import AdaW
 from metamoo.algorithms.adaw import better, trim_weights
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_objective_sum_tie_break():
@@ -18,9 +17,9 @@ def test_most_shared_tie_break():
     np.testing.assert_array_equal(trim_weights(costs, w, np.zeros(2), 3), [0, 1, 3])
 
 
-def test_adaptation_size():
+def test_adaptation_size(capacity_problem):
     model = AdaW(10, 20, n_neighbors=3, seed=10)
-    model.solve(get_zdt1_problem())
+    model.solve(capacity_problem)
     assert model.additions > 0 and len(model.external) <= 40
     assert model.weights.shape == (20, 2)
     np.testing.assert_allclose(model.pop.get_costs(), model.costs)

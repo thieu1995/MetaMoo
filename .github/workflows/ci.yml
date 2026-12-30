@@ -29,8 +29,6 @@ jobs:
       - if: matrix.python == '3.12'
         run: |
           python -m pip install ruff
-          ruff check metamoo examples tests benchmarks
+          ruff check metamoo examples tests
           python -m pip install -r docs/requirements.txt
           mkdocs build --strict
-          python -m pip install -r benchmarks/requirements.txt
-          python -m pytest -q benchmarks/test_protocol.py

@@ -4,17 +4,25 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_sibea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_sibea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
-from metamoo import SIBEA
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import SIBEA, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x holds the retained detail levels of four image layers, from 0 to 1.
+    # The two normalized costs approximate file size and visible distortion.
+    size = np.array([0.4, 0.3, 0.2, 0.1])
+    salience = np.array([0.55, 0.25, 0.15, 0.05])
+
+    def objectives(x):
+        return size @ x, salience @ (1 - x) ** 2
+
+    problem = Problem(FloatVar([0.0] * 4, [1.0] * 4, name="detail"), objectives=objectives)
 
     # Add a margin of 0.1 to form the reference point for volume loss.
     model = SIBEA(epoch=5, pop_size=24, seed=42, margin=0.1)
@@ -23,16 +31,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Select the closest available design to a desired size and distortion.
+    target = np.array([0.4, 0.2])
+    plan = min(front, key=lambda a: np.linalg.norm(a.objectives - target))
+    print("Detail per layer", plan.solution.round(2))
+    print("Size and distortion", plan.objectives)
 ```
 
 ## Reference and implementation review
@@ -41,4 +47,4 @@ if __name__ == "__main__":
 
 Section 4 of the paper ranks by the number of dominators and recomputes loss after every deletion. The supplied code uses nondomination levels and sorts losses just once. We follow the repeated deletion and random tie rule. Because removing a maximum-rank point cannot remove a dominator of a surviving point, complete lower ranks can be retained directly.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sibea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/sibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_sibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_sibea.py) · [Catalogue](index.md)

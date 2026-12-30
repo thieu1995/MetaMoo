@@ -4,14 +4,22 @@ After installing MetaMoo, run this file from the repository root with
     python examples/algorithms/exam_immoea.py
 """
 
-from metamoo import IMMOEA
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import IMMOEA, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x holds the retained detail levels of four image layers, from 0 to 1.
+    # The two normalized costs approximate file size and visible distortion.
+    size = np.array([0.4, 0.3, 0.2, 0.1])
+    salience = np.array([0.55, 0.25, 0.15, 0.05])
+
+    def objectives(x):
+        return size @ x, salience @ (1 - x) ** 2
+
+    problem = Problem(FloatVar([0.0] * 4, [1.0] * 4, name="detail"), objectives=objectives)
 
     # Use a few groups for a small population. Each region needs at least twice as many designs as
     # objectives to fit its models.
@@ -21,13 +29,11 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Select the closest available design to a desired size and distortion.
+    target = np.array([0.4, 0.2])
+    plan = min(front, key=lambda a: np.linalg.norm(a.objectives - target))
+    print("Detail per layer", plan.solution.round(2))
+    print("Size and distortion", plan.objectives)

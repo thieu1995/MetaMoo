@@ -5,19 +5,29 @@
 [![CI](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml/badge.svg)](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/readthedocs/metamoo?logo=readthedocs&logoColor=white)](https://metamoo.readthedocs.io/en/latest/)
 
-[0.3.0](#030--2026-12-30) · [0.2.0](#020--2026-12-29) · [0.1.0](#010--2026-12-29)
+[Unreleased](#unreleased) · [0.3.0](#030--2026-12-30) · [0.2.0](#020--2026-12-29) · [0.1.0](#010--2026-12-29)
+
+## Unreleased
+
+### 🧭 Choosing and using an optimizer
+
+- Explore all **231 optimizer classes** in the [catalogue](docs/methods/index.md). The [selection guide](docs/choosing.md) groups them by search mechanism, decision variables and problem requirements.
+- Start with [NSGA-II and a print shop](examples/exam_nsga2.py). Reuse a single Pareto front to choose speed settings for different throughput targets and save an annotated plot.
+- Follow the [modeling guide](docs/modeling.md) to define a custom `Problem`, decode named variables and evaluate batches. Learn how to [combine costs, rewards and constraints](docs/directions.md) and [choose a solution](docs/solutions.md).
+- Use the [examples guide](examples/README.md) to find applications in resource allocation, shipping, location planning, lighting and feature selection.
+
+### 🧪 Tests and maintenance
+
+- Run the Python examples in the README and user guides as standalone programs. Check that the catalogue covers every public optimizer, including compatibility names.
+- Use shared server capacity and service allocation problems to test selection, archives, decomposition and evaluation counts.
+- Test decisions in their original units, including delivery days saved, integer parcel counts and a throughput target that no printer setting can meet.
+- Keep historical studies in a [separate archive](benchmarks/README.md) outside the user guide, installation and standard test workflow.
 
 ## 0.3.0 — 2026-12-30
 
 [📦 PyPI](https://pypi.org/project/metamoo/0.3.0/) · [🚀 GitHub Release](https://github.com/thieu1995/MetaMoo/releases/tag/v0.3.0) · [🔍 Compare with 0.2.0](https://github.com/thieu1995/MetaMoo/compare/v0.2.0...v0.3.0) · [📚 Catalogue](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/index.md) · [💻 Examples](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/README.md)
 
-**The 0.3.0 catalogue covers 221 entries and 220 distinct classes.** Each entry has a Python import, annotated example, targeted tests and a review against its publication and the 2023 MATLAB collection. [DP-PPS](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/dppps.md) and [TriP](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/trip.md) in that collection use the same procedure and publication. `DPPPS` is a compatibility alias for `TriP`.
-
-### 🚀 Upgrade
-
-- Install with `python -m pip install --upgrade metamoo==0.3.0` on Python 3.8 or newer. Existing callers can keep using `model.solve(problem)` and `model.best_front`.
-- If a study depends on an exact search trajectory, keep the original environment and package version. Changes to mating, feasibility handling, normalization and truncation affect the sequence of candidates.
-- When comparing methods, budget by `nfe_counter`. In particular, sparse solvers may probe every feature, bilevel solvers run inner searches and surrogate methods can screen many points between observations.
+**MetaMoo 0.3.0 exposes 231 distinct optimizer classes** through a common `solve(problem)` interface. The [method guides](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/index.md) cover 220 of these classes in 221 entries. Each entry links an annotated example, focused tests and the original publication. [DP-PPS](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/dppps.md) and [TriP](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/trip.md) in that collection use the same procedure and publication. `DPPPS` is a compatibility alias for `TriP`.
 
 ### 🧩 Algorithm families
 
@@ -81,11 +91,16 @@
 - [HeE-MOEA](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/heemoea.md) combines nine model and feature combinations. ESBCEO uses local Kriging models and decision entropy. MO-L2SMEA projects observations onto lines and learns scalar surrogates.
 - [KTA2](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/kta2.md) weighs convergence, diversity and uncertainty. [KTS](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/kts.md) switches between objective and constraint searches. [MGSAEA](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/mgsaea.md) adjusts how many constraint responses are modeled as feasibility changes.
 
+### 🚀 Upgrade
+
+- Install with `python -m pip install --upgrade metamoo==0.3.0` on Python 3.8 or newer. Existing callers can keep using `model.solve(problem)` and `model.best_front`.
+- If a study depends on an exact search trajectory, keep the original environment and package version. Changes to mating, feasibility handling, normalization and truncation affect the sequence of candidates.
+
 ### ⚙️ Problem definition and evaluation accounting
 
 - Pass `constraints` or `constraints_batch` for inequalities expressed as signed residuals. A value at or below zero satisfies a constraint. Inspect `agent.violations`, `agent.cv` and `agent.feasible` before selecting a solution. The [NSGA-II example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2.py) combines constraints with a maximized objective.
 - Retrieve population-level residuals with `get_constraints()` and totals with `get_cv()`. Constraint-aware selectors prioritize feasible candidates. Check each method’s page for its treatment of infeasible designs.
-- Use `nfe_counter` when comparing search budgets. Initial designs, single-variable probes, local trials and infill evaluations can make equally long runs cost different amounts. Model predictions do not count as expensive evaluations.
+- Inspect `nfe_counter` to track calls to your objective. Initial designs, single-variable probes, local trials and infill evaluations all count. Surrogate predictions do not increase the counter.
 
 ### 🐛 Selection and numerical fixes
 
@@ -107,25 +122,11 @@
 ### 📚 Documentation
 
 - Link each catalogue entry to its primary publication, source, example and tests. The review notes identify decisions in the Python implementation, differences from the 2023 MATLAB snapshot and limitations of the source comparison.
-- Add a [guide to examples](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/README.md) covering custom problems, mixed directions, seed sweeps, reference directions, expensive evaluations and charts. Each method script explains the problem, its specific settings and how to read the result.
-- Preserve the [30-seed benchmark report](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/results.md) as a record of the 0.2.0 experiments. Its results apply to the solvers and configurations measured there.
+- Add a [guide to examples](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/README.md) covering custom problems, mixed directions, reference directions, expensive evaluations and charts. Each method script explains the problem, its specific settings and how to read the result.
 
 ## 0.2.0 — 2026-12-29
 
 [📦 PyPI](https://pypi.org/project/metamoo/0.2.0/) · [🚀 Release](https://github.com/thieu1995/MetaMoo/releases/tag/v0.2.0) · [🔍 Compare changes](https://github.com/thieu1995/MetaMoo/compare/v0.1.0...v0.2.0)
-
-### 📊 Evaluation and performance
-
-- Add optional `Problem(objectives_batch=...)` for (candidates, variables) matrices and validate finite, consistent objective rows. The counter still counts individual solutions. MOEA/D keeps its immediate replacement schedule.
-- Sort two-objective fronts with a stable O(n log n) sweep. For higher dimensions, stop ranking survivor pools after the splitting front. Preserve tied objective vectors.
-- Vectorize donor sampling, binomial crossover and GDE3 competition. Reuse MOEA/D neighborhood costs and SPEA2 archive distances. Use round-based reference niching.
-- Guard AGE-MOEA-II against nearly singular intercepts found during DTLZ4 benchmarking.
-
-### ⚙️ Defaults and compatibility
-
-- Use bounded SBX and polynomial mutation on continuous generational genetic searches. Retain the previous operator pair for MOEA/D and non-continuous problems. Explicit operator choices still take precedence.
-- Add rank and crowding tournaments for NSGA-II and rank tournaments for NSGA-III. A fixed seed reproduces a run within the same configuration and environment. Trajectories can change across versions.
-- Accept explicit `ref_dirs` in NSGA3 and NSDER. Automatic lattice resolution now limits the number of default directions for high objective counts. Set `n_divisions=10` to request the old resolution.
 
 ### 🧩 Algorithms and problem modeling
 
@@ -133,10 +134,21 @@
 - Add AGE-MOEA-II, SPEA2+, Balanced NSGA-II, Truthful NSGA-II, current crowding NSGA-II and Dynamic NSGA-II with evaluation-based growth.
 - Add NSDE, GDE3 and NSDE-R for differential evolution with crowding, pairwise competition or reference-direction survival.
 
-### 🧪 Validation and benchmarks
+### ⚙️ Batch evaluation and Pareto sorting
 
-- Publish 30-seed ZDT and DTLZ comparisons against pymoo, with raw measurements, reference sets, archived fronts and scripts for pfevaluator replay. Benchmark dependencies stay outside the library.
-- Add 17,700 measured runs for the 0.2.0 comparison, including DTLZ1–4 at 5, 8, 10 and 15 objectives. Report exact paired Wilcoxon tests with Holm correction and separate Monte Carlo HV estimates from exact HV. [Read the full report](https://metamoo.readthedocs.io/en/latest/results/).
+- Add optional `Problem(objectives_batch=...)` for (candidates, variables) matrices and validate finite, consistent objective rows. The counter still counts individual solutions. MOEA/D keeps its immediate replacement schedule.
+- Sort two-objective fronts with a stable O(n log n) sweep. For higher dimensions, stop ranking survivor pools after the splitting front. Preserve tied objective vectors.
+- Vectorize donor sampling, binomial crossover and GDE3 competition. Reuse MOEA/D neighborhood costs and SPEA2 archive distances. Use round-based reference niching.
+- Guard AGE-MOEA-II against nearly singular intercepts during normalization.
+
+### ⚙️ Defaults and compatibility
+
+- Use bounded SBX and polynomial mutation on continuous generational genetic searches. Retain the previous operator pair for MOEA/D and non-continuous problems. Explicit operator choices still take precedence.
+- Add rank and crowding tournaments for NSGA-II and rank tournaments for NSGA-III. A fixed seed reproduces a run within the same configuration and environment. Trajectories can change across versions.
+- Accept explicit `ref_dirs` in NSGA3 and NSDER. Automatic lattice resolution now limits the number of default directions for high objective counts. Set `n_divisions=10` to request the old resolution.
+
+### 🧪 Optimizer tests
+
 - Extend automated checks for geometry, tied objectives, duplicate vectors, phase boundaries, differential donors and equivalence to explicitly negated objectives.
 
 ## 0.1.0 — 2026-12-29
@@ -150,13 +162,13 @@ First packaged release of MetaMoo for Python 3.8 and newer.
 - Include the NSGA1, NSGA2, NSGA3, MOPSO, MOGWO and IMOPSO implementations from the research code.
 - Add SPEA2 with dominance strength, nearest-neighbor density, binary tournaments and lexicographic archive truncation.
 - Add MOEA/D with neighborhood mating, ideal-point updates and weighted Tchebycheff replacement.
-- Add configurable DTLZ2 alongside ZDT1, ZDT2, a three-objective example and the optional speed reducer problem.
+- Include small example problems with two, three or more objectives and an optional speed reducer model.
 
 ### 🔧 Reliability and API changes
 
 - Reset the optimizer, variable and operator random streams on each solve. Accept a per-call seed, including zero.
 - Validate finite objective vectors and their length at evaluation. Lambdas, callable objects and NumPy arrays work without inspecting Python source.
-- Count initial evaluations, reset counters on reuse and expose best_front and optional objective history.
+- Count initial evaluations, reset counters on reuse and expose `best_front` and optional objective history.
 - Share variation across genetic optimizers and velocity updates across swarm variants. Provide default crossover and mutation.
 - Copy skipped crossover parents, fix multi-point slicing, order mutation cuts and respect the requested Gaussian repair scale.
 - Use per-front crowding, simplex directions, perpendicular distances and sampling without replacement in NSGA selection.

@@ -74,7 +74,7 @@ All objectives are minimized. We subtract the per-column minima of the reference
 | SPEA2Plus | SPEA2 | Baseline comparison for the completion variant. |
 | CurrentNSGA2, DynamicNSGA2 | NSGA2 with pruning crowding | Related survival rule. The pymoo control has a fixed population. The dynamic run uses 126 epochs with tau 72, growing from 4 to 36 agents for exactly 3,600 evaluations. |
 
-NSGA1, MOGWO and interactive IMOPSO have no direct counterpart in this pymoo version. We excluded them from the paired report. The controls reused across development variants are repeated baselines, so the preview table should be read by row. See [algorithm sources and adaptations](variants.md).
+NSGA1, MOGWO and interactive IMOPSO have no direct counterpart in this pymoo version. We excluded them from the paired report. The controls reused across development variants are repeated baselines, so the preview table should be read by row. See [algorithm sources and adaptations](../../docs/variants.md).
 
 ### Timing and reproducibility
 

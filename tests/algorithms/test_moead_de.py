@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 
 import metamoo as mm
-from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_target_difference_and_random_reset():
@@ -14,9 +13,9 @@ def test_target_difference_and_random_reset():
     assert 0 < trial[0] < 1 and trial[1] == 0.8
 
 
-def test_replacement_cap():
+def test_replacement_cap(capacity_problem):
     m = mm.MOEADDE(1, 10, max_replacements=2, seed=4)
-    m.solve(get_zdt1_problem())
+    m.solve(capacity_problem)
     child = mm.Agent(np.zeros(30), np.array([-2.0, -1.0]))
     assert len(m.offer(child, np.arange(10))) == 2
     assert m.nfe_counter == 20

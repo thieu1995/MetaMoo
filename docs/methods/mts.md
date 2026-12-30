@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_mts.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_mts.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import MTS, FloatVar, Problem
@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The source uses the three-search grading strategy of Tseng and Chen. The third routine tests whether spacing is below the threshold while reducing it further and discards its grade. This version refines only active coordinates above the tolerance, accumulates the grade, uses scalar bounds and applies constraint dominance. The approximation set is thinned by maximin spacing.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mts.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/mts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_mts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_mts.py) · [Catalogue](index.md)

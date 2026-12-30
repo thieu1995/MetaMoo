@@ -4,17 +4,25 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_ibea.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_ibea.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
-from metamoo import IBEA
-from metamoo.core.benchmark import get_zdt1_problem
+import numpy as np
+
+from metamoo import IBEA, FloatVar, Problem
 
 
 def build():
     """Return the problem and a seeded optimizer without running the search."""
-    # ZDT1 minimizes two conflicting objectives over 30 real variables in [0, 1].
-    problem = get_zdt1_problem()
+    # x holds the retained detail levels of four image layers, from 0 to 1.
+    # The two normalized costs approximate file size and visible distortion.
+    size = np.array([0.4, 0.3, 0.2, 0.1])
+    salience = np.array([0.55, 0.25, 0.15, 0.05])
+
+    def objectives(x):
+        return size @ x, salience @ (1 - x) ** 2
+
+    problem = Problem(FloatVar([0.0] * 4, [1.0] * 4, name="detail"), objectives=objectives)
 
     # A smaller kappa makes large pairwise indicator differences more influential.
     model = IBEA(epoch=5, pop_size=24, seed=42, kappa=0.05)
@@ -23,16 +31,14 @@ def build():
 
 if __name__ == "__main__":
     task, solver = build()
-    # solve() starts a fresh run. best_front uses the archive when the solver maintains one.
     solver.solve(task)
+    # best_front uses the external archive when the optimizer maintains one.
     front = solver.best_front
-    print("Objective evaluations", solver.nfe_counter)
-    print("Returned trade-offs", len(front))
-    # Inspect a trade-off near f1 = 0.5. The analytical ZDT1 front gives the target f2.
-    point = min(front, key=lambda a: abs(a.objectives[0] - 0.5))
-    f1, f2 = point.objectives
-    print("Objectives", point.objectives)
-    print("Gap above the ZDT1 curve", f2 - (1 - f1**0.5))
+    # Select the closest available design to a desired size and distortion.
+    target = np.array([0.4, 0.2])
+    plan = min(front, key=lambda a: np.linalg.norm(a.objectives - target))
+    print("Detail per layer", plan.solution.round(2))
+    print("Size and distortion", plan.objectives)
 ```
 
 ## Reference and implementation review
@@ -41,4 +47,4 @@ if __name__ == "__main__":
 
 Zitzler and Künzli define a single maximum absolute indicator for adaptive scaling. The MATLAB routine computes column-specific maxima but uses the removed row's index into that vector to update every column. Those two operations can disagree. We use one scale, exclude self-contributions and aggregate in log space. Constant objectives contribute zero. Binary tournament winners have smaller log loss.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ibea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/ibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_ibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_ibea.py) · [Catalogue](index.md)

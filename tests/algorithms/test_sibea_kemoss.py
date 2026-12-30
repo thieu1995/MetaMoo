@@ -3,7 +3,6 @@ import pytest
 
 from metamoo import SIBEAkEMOSS
 from metamoo.algorithms.sibea_kemoss import objective_subset
-from metamoo.core.benchmark import get_dtlz2_problem
 
 
 def test_redundant_objectives():
@@ -13,8 +12,8 @@ def test_redundant_objectives():
         objective_subset(x, 4)
 
 
-def test_full_costs_are_preserved():
+def test_full_costs_are_preserved(make_service_problem):
     opt = SIBEAkEMOSS(3, 12, seed=6, period=2)
-    opt.solve(get_dtlz2_problem(4))
+    opt.solve(make_service_problem(services=3, queues=4))
     assert opt.pop.get_costs().shape == (12, 4)
     assert len(set(opt.objective_set)) == 2

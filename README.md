@@ -7,249 +7,165 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://github.com/thieu1995/MetaMoo/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-GPLv3-blue?logo=gnu&logoColor=white)](https://github.com/thieu1995/MetaMoo/blob/main/LICENSE)
 
-**Find a set of trade-offs for competing objectives in Python.** Define a problem once, then try genetic, decomposition, swarm or surrogate-assisted optimizers with the same `solve` interface. Inspect individual decisions, visualize the front and repeat the search with a fixed seed.
+**MetaMoo is a Python library for multi-objective and many-objective optimization.** Define your decision variables, objectives and constraints once. Choose a genetic algorithm, a swarm optimizer, a decomposition method or a specialized solver. Use the Pareto front to decide which trade-off fits your application.
 
-[📚 User guide](https://metamoo.readthedocs.io/en/latest/) · [🧭 Algorithm catalogue](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/index.md) · [💻 Examples](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/README.md) · [📊 Benchmark report](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/results.md) · [📝 ChangeLog](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/ChangeLog.md) · [🚀 Release](https://github.com/thieu1995/MetaMoo/releases/tag/v0.3.0)
+[📚 Documentation](https://metamoo.readthedocs.io/en/latest/) · [🧭 Optimizer catalogue](https://metamoo.readthedocs.io/en/latest/methods/) · [💻 Examples](https://github.com/thieu1995/MetaMoo/tree/main/examples) · [📝 ChangeLog](https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md) · [📦 PyPI](https://pypi.org/project/metamoo/)
 
-**New in [0.3.0](https://pypi.org/project/metamoo/0.3.0/)** · Explore 221 reviewed entries covering 220 distinct optimizer classes. Each entry includes the original reference, implementation notes, a commented example and tests. [DP-PPS](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/dppps.md) is an alias for [TriP](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/trip.md). Count the pair once when comparing methods.
+## 📌 What you can do with MetaMoo
 
-## 📦 Install
+- Choose from **231 optimizer classes** with a shared `solve(problem)` interface.
+- Model real, integer, binary, categorical and permutation decisions. Combine minimization and maximization in the same problem.
+- Solve constrained, sparse, dynamic, multimodal and computationally expensive problems with specialized algorithms.
+- Explore the returned solutions, visualize a Pareto front and select a design using your own priorities.
 
-MetaMoo supports Python 3.8 and newer. For the published package, run
+If you use [MEALPY](https://github.com/thieu1995/mealpy), the problem and optimizer classes will look familiar. In MetaMoo, your objective function returns a vector and `model.best_front` gives you a set of candidate decisions.
+
+## 📦 Installation
+
+Python 3.8 or newer is supported. Install from PyPI with
 
 ```bash
-python -m pip install metamoo
+python -m pip install --upgrade metamoo
 ```
 
-To reproduce this release exactly, install `metamoo==0.3.0`. To edit and run the example files, use a virtual environment and clone the matching tag.
+## 🚀 Solve your first problem
 
-```bash
-git clone --depth 1 --branch v0.3.0 https://github.com/thieu1995/MetaMoo.git
-cd MetaMoo
-python -m pip install -e .
-python examples/algorithms/exam_nsga2.py
-```
-
-The Python package runs independently of MATLAB. Each script has a `build()` function where you can edit the problem, algorithm settings and seed.
-
-## 🚀 First run
-
-Suppose one objective favors designs near zero and another favors designs near one. This example minimizes both squared distances and prints three candidate decisions.
+A print shop can adjust the speed of two printers. Running them faster increases output and draws more power. We want to **minimize power** and **maximize output**. The following model uses illustrative coefficients.
 
 ```python
 from metamoo import FloatVar, NSGA2, Problem
 
+def printing(x):
+    # The two decisions are speed fractions. The outputs are kW and pages/min.
+    a, b = x
+    return 1.5 * a**2 + 0.6 * b**2, 60 * a + 40 * b
+
 problem = Problem(
-    bounds=FloatVar(lb=-2, ub=3),
-    objectives=lambda x: (x[0] ** 2, (x[0] - 1) ** 2),
+    bounds=FloatVar([0, 0], [1, 1], name="speeds"),
+    objectives=printing,
+    directions=("min", "max"),
 )
 model = NSGA2(epoch=40, pop_size=60, seed=42)
-fronts = model.solve(problem)
+model.solve(problem)
 
-# Order the trade-offs by the first objective for display.
-points = sorted(model.best_front, key=lambda a: a.objectives[0])
-for point in (points[0], points[len(points) // 2], points[-1]):
-    print(point.solution, point.objectives)
-print("Designs evaluated", model.nfe_counter)
+# Choose the lowest-power solution that meets the throughput target.
+options = [a for a in model.best_front if a.objectives[1] >= 70]
+if options:
+    plan = min(options, key=lambda a: a.objectives[0])
+    print("Speed settings", problem.decode_solution(plan.solution))
+    print("Power and output", plan.objectives)
+else:
+    print("No plan found at 70 pages/min. Inspect the available speeds.")
 ```
 
-Here the exact Pareto set is the interval [0, 1]. Moving along it improves one objective at the expense of the other. NSGA-II evaluates 60 initial candidates and 40 generations of 60, for **2,460 evaluations**.
+The solver returns a set of trade-offs. Each member of `model.best_front` has a `solution` containing the decision variables and `objectives` in the original units. With `"max"`, you can read throughput directly in pages per minute.
 
-| Read this attribute | What it contains |
-| --- | --- |
-| `fronts[0]` | First nondominated layer of the final population |
-| `model.best_front` | The external archive when a method maintains one, otherwise the first layer |
-| `point.solution` | Encoded decision vector. Call `problem.decode_solution(point.solution)` for named variables |
-| `point.objectives` | Objective values in the units and directions you supplied |
-| `point.cv` | Sum of positive constraint residuals. Zero indicates feasibility |
-| `model.nfe_counter` | Evaluated candidates, including initialization and any true local probes |
+Each dot below represents a pair of speed settings found by NSGA-II. Moving up increases throughput. Moving left saves power. The orange point is the leftmost solution above the target line.
+
+![NSGA-II trade-offs between printer power and throughput with a 70 pages per minute target](https://raw.githubusercontent.com/thieu1995/MetaMoo/main/docs/printing.png)
+
+Change the target to 50 or 90 and reuse the same front. If the target is a hard requirement throughout the search, pass `constraints=lambda x: 70 - printing(x)[1]` to `Problem`. [Run the annotated example](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_nsga2.py) · [Model constraints](https://metamoo.readthedocs.io/en/latest/directions/)
 
 ## 🧭 Choose an optimizer
 
-| Your problem | Classes to try | Worked example |
+| Problem or search strategy | Classes to explore | Example |
 | --- | --- | --- |
-| Two or three competing objectives | `NSGA2`, `SPEA2`, `GDE3` | [Differential evolution](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/gde3.md) |
-| Many objectives and reference directions | `NSGA3`, `RVEA`, `AGEMOEA2`, `ThetaDEA` | [Five-objective DTLZ2](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/nsga3.md) |
-| Explicit scalarization or neighborhood search | `MOEAD`, `MOEADDE`, `MOEADDRA` | [PBI and local replacement](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/moead.md) |
-| A swarm with external memory | `GridMOPSO`, `MOPSOCD`, `SMPSO` | [Speed limits and mutation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/smpso.md) |
-| Feasibility constraints | `NSGA2`, `CTAEA`, `CCMO`, `PPS` | [Two interacting populations](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/ccmo.md) |
-| Expensive, continuous evaluations | `ParEGO`, `KRVEA`, `EIMEGO`, `PBNSGA3` | [Kriging and infill](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/krvea.md) |
-| Many zero decision variables | `SparseEA`, `SparseEA2`, `SNSGA2` | [Joint mask and value mutation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/sparseea2.md) |
-| A preferred part of the front | `GNSGA2`, `RNSGA2`, `ISIBEA` | [Two aspiration points](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/rnsga2.md) |
-| Selection by indicator contribution | `IBEA`, `HypE`, `SMSEMOA` | [Hypervolume selection](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/smsemoa.md) |
-| Knee points for a shorter decision list | `KnEA` | [Adaptive neighborhoods](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/knea.md) |
-| Uncertain decision variables | `MOEARE`, `NSGA2DTI`, `CNSDEDVC` | [Perturbation sensitivity](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/cnsdedvc.md) |
-| Adaptive reference targets | `ARMOEA`, `RPEA`, `MOMBI2` | [Enhanced IGD](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/armoea.md) |
-| Many variables and few active features | `MSKEA`, `MPMMEA`, `PMMOEA` | [Mining mask patterns](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/pmmoea.md) |
-| Grouped real variables | `WOF`, `LCSA`, `LSMOF` | [Group weights](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/wof.md) |
-| Distinct decisions with similar objectives | `CMMO`, `CoMMEA`, `HREA`, `DNNSGA2` | [Sensor placement](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/commea.md) |
-| Changing objectives or constraints | `DNSGA2`, `SGEA` | [A moving target](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/dnsga2.md) |
-| Feature count versus prediction error | `DAEA` | [Binary feature selection](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/daea.md) |
-| Previously evaluated designs | `SMOA`, `ISMOA` | [Fill gaps one design at a time](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/ismoa.md) |
-| Multiple related tasks | `MOMFEA`, `MOMFEAII` | [Learn when to share information](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/momfeaii.md) |
-| Many real variables | `DGEA`, `FLEA`, `FDV` | [Adjust decision precision](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/fdv.md) |
-| Separately modeled constraint violations | `RGAM12`, `RGAM22` | [Model violation separately](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/rgam12.md) |
-| Expensive simulation with constraints | `MGSAEA`, `KTS` | [Switch between surrogate models](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/mgsaea.md) |
-| Hierarchical decisions | `NBLEA`, `BLEAQII` | [Leader and follower objectives](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/nblea.md) |
-| Learning how variables interact | `MOEADVA`, `LMEA`, `LERD` | [Decision variable analysis](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/moeadva.md) |
-| Sparse multimodal fronts | `HHCMMEA`, `SLMEA` | [Cluster active coordinates](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/hhcmmea.md) |
-| Predicting the next front | `OSPNSDE` | [Forecasts and local search](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/ospnsde.md) |
-| Smooth objectives | `FRCGM`, `MOSD`, `Izui` | [Find a common descent direction](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/mosd.md) |
+| Pareto ranking and elitism | `NSGA2`, `SPEA2`, `GDE3` | [Integer shipping decisions](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_spea2.py) |
+| Many objectives and reference directions | `NSGA3`, `RVEA`, `ThetaDEA`, `AGEMOEA2` | [Service capacity](https://metamoo.readthedocs.io/en/latest/methods/nsga3/) |
+| Decomposition into scalar subproblems | `MOEAD`, `MOEADDE`, `MOEADDRA` | [Neighborhood replacement](https://metamoo.readthedocs.io/en/latest/methods/moead/) |
+| Swarm search with an archive | `MOPSO`, `SMPSO`, `MOGWO` | [Lighting design](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mopso.py) |
+| Feasibility constraints | `CCMO`, `CTAEA`, `PPS`, `URCMO` | [Two cooperating populations](https://metamoo.readthedocs.io/en/latest/methods/ccmo/) |
+| Expensive objective evaluations | `ParEGO`, `KRVEA`, `KTA2` | [Surrogate-assisted design](https://metamoo.readthedocs.io/en/latest/methods/krvea/) |
+| Large or sparse decisions | `SparseEA`, `MOEAPSL`, `SGECF`, `WOF` | [Sensor activation](https://metamoo.readthedocs.io/en/latest/methods/sgecf/) |
+| Preferred regions and knee points | `RNSGA2`, `ISIBEA`, `KnEA` | [Aspiration points](https://metamoo.readthedocs.io/en/latest/methods/rnsga2/) |
+| Changing environments | `DNSGA2`, `SGEA` | [Moving objectives](https://metamoo.readthedocs.io/en/latest/methods/dnsga2/) |
+| Related tasks and hierarchical decisions | `MOMFEAII`, `NBLEA`, `BLEAQII` | [Leader and follower](https://metamoo.readthedocs.io/en/latest/methods/nblea/) |
 
-See the [NSGA-II family guide](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/README.md#similar-names-in-the-nsga-ii-family) for the differences between dynamic population growth, environmental change detection and decision-space niching.
-
-### Swap classes on the same problem
+Import classes directly and set their algorithm-specific options in the constructor.
 
 ```python
-from metamoo import MOEAD, NSGA3, RVEA, SMPSO
-from metamoo.core.benchmark import get_dtlz2_problem
+from metamoo import MOEAD, NSGA3, SMPSO
 
-problem = get_dtlz2_problem(n_objs=5)
-solvers = [
-    NSGA3(epoch=10, pop_size=35, n_divisions=3, seed=7),
-    MOEAD(epoch=10, pop_size=35, n_neighbors=7, aggregation="pbi", seed=7),
-    RVEA(epoch=10, pop_size=35, alpha=2, fr=0.2, seed=7),
-    SMPSO(epoch=10, pop_size=35, mutation_fraction=0.15, seed=7),
-]
-for solver in solvers:
-    solver.solve(problem)
-    print(type(solver).__name__, len(solver.best_front), solver.nfe_counter)
+genetic = NSGA3(epoch=100, pop_size=70, n_divisions=4, seed=7)
+decomposition = MOEAD(epoch=100, pop_size=70, n_neighbors=10, aggregation="pbi", seed=7)
+swarm = SMPSO(epoch=100, pop_size=70, mutation_fraction=0.15, seed=7)
 ```
 
-These short runs demonstrate the API. Front size alone cannot tell you which solver converged better. For a benchmark, match evaluation budgets, use the same reference data and run multiple seeds.
+Pass your `Problem` to the chosen optimizer with `swarm.solve(problem)`, for example. A new call to `solve` starts a fresh run. Set `seed=42` on the optimizer or pass `solve(problem, seed=42)` to reproduce a run with the same inputs, settings and software versions.
 
-### Compare two approaches to sparse decisions
+See the [selection guide](https://metamoo.readthedocs.io/en/latest/choosing/) for how the methods work and the [catalogue](https://metamoo.readthedocs.io/en/latest/methods/) for parameters, papers and code.
 
-Some problems allow a variable to be inactive at zero. On ZDT1, every variable except the first is zero on the true Pareto set. Try two ways to learn that structure.
+## 🧩 Define your decision variables
 
-```python
-from metamoo import MOEAPSL, SGECF
-from metamoo.core.benchmark import get_zdt1_problem
+| Type | Example bounds | Typical use |
+| --- | --- | --- |
+| Continuous | `FloatVar([0, 0], [1, 1], name="speeds")` | Equipment settings |
+| Integer | `IntegerVar(1, 12, name="workers")` | Staffing |
+| Binary | `BinaryVar(n_vars=8, name="projects")` | Select a subset |
+| Boolean | `BoolVar(n_vars=4, name="switches")` | Enable features |
+| Categorical | `StringVar(valid_sets=(("air", "rail"),), name="mode")` | Transport mode |
+| Mixed choices | `MixedSetVar(valid_sets=((1, 2, "auto"),), name="level")` | Configuration options |
+| Permutation | `PermutationVar(valid_set=(0, 1, 2, 3), name="order")` | Job sequence |
 
-problem = get_zdt1_problem()
-for solver in (
-    MOEAPSL(epoch=5, pop_size=24, training=10, seed=42),  # Learn latent masks and values.
-    SGECF(epoch=5, pop_size=24, probes=1, seed=42),      # Rank features with singleton probes.
-):
-    solver.solve(problem)
-    # A mask entry is True when its decision variable is active.
-    active = solver.mask.sum(axis=1)
-    print(type(solver).__name__, active.mean(), solver.nfe_counter)
-```
+Use `problem.decode_solution(x)` to recover named values. Match the solver and its operators to your representation. [Learn about mixed variables and batch evaluation](https://metamoo.readthedocs.io/en/latest/modeling/).
 
-The final line reports the mean number of active variables in the population and the total evaluations. [SGECF](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/sgecf.md) evaluates additional designs during initialization. See [MOEA-PSL](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/moeapsl.md) for the alternative based on learned representations.
+### Define a custom problem class
 
-### Set a limit on expensive evaluations
-
-Suppose a simulation takes several minutes. Use a surrogate to explore many candidates between calls. Here the initial design costs 30 evaluations, followed by at most three new designs in each of four rounds.
+A shipping team can upgrade up to 60 parcels on one route and 40 on another. Express shipping costs more and saves delivery time. The optimizer works with encoded vectors, so decode the parcel counts inside the objective function.
 
 ```python
-from metamoo import EDNARMOEA
-from metamoo.core.benchmark import get_zdt1_problem
+from metamoo import IntegerVar, Problem, SPEA2
 
-# Stand in for a costly real-valued problem with two objectives.
-problem = get_zdt1_problem()
-solver = EDNARMOEA(
-    epoch=4, pop_size=24, initial=30, batch=3, seed=42,
-    inner=3, steps=12, draws=10,  # Small network training and prediction budgets for this demo.
+class Shipping(Problem):
+    def objectives(self, x):
+        # Upgrade some parcels on each route to express shipping.
+        north, south = self.decode_solution(x)["express"]
+        return 2 * north + 3 * south, north + 2 * south
+
+problem = Shipping(
+    bounds=IntegerVar([0, 0], [60, 40], name="express"),
+    directions=("min", "max"),  # Extra cost, total delivery days saved
 )
-solver.solve(problem)
-assert solver.nfe_counter <= 42
-print("Real evaluations", solver.nfe_counter)
-print("One evaluated trade-off", solver.best_front[0].objectives)
+model = SPEA2(epoch=25, pop_size=50, archive_size=30, seed=42)
+model.solve(problem)
+for plan in sorted(model.best_front, key=lambda a: a.objectives[0])[:3]:
+    print(problem.decode_solution(plan.solution), plan.objectives)
 ```
 
-`pop_size` controls the number of candidates in each surrogate generation. Increase `inner` to search the surrogate for longer or `draws` to estimate predictive uncertainty with more samples. Both changes cost compute time without increasing the upper bound on real evaluations. See [EDN-ARMOEA](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/ednarmoea.md) for the model assumptions.
-
-### Minimize cost and maximize yield under constraints
+### Optimize five objectives and plot a shortlist
 
 ```python
-from metamoo import CCMO, FloatVar, Problem
+import numpy as np
+from metamoo import FloatVar, NSGA3, ParallelCoordinatePlot, Problem
 
+# Four services compete for capacity. Minimize average cost and four deficits.
 problem = Problem(
-    bounds=FloatVar(lb=[0, 0], ub=[1, 1]),
-    objectives=lambda x: (x.sum(), x.prod()),
-    directions=("min", "max"),
-    # Each residual must be <= 0. Limit total material and require x[0] >= 0.2.
-    constraints=lambda x: (x.sum() - 1.2, 0.2 - x[0]),
+    FloatVar([0] * 4, [1] * 4, name="capacity"),
+    objectives=lambda x: np.r_[x.mean(), (1 - x)**2],
 )
-solver = CCMO(epoch=12, pop_size=30, variation="ga", seed=42)
-solver.solve(problem)
-feasible = [a for a in solver.best_front if a.cv == 0]
-if feasible:
-    preferred = max(feasible, key=lambda a: a.objectives[1])
-    print("Highest feasible yield found", preferred.objectives[1])
-    print("Design", preferred.solution)
+model = NSGA3(epoch=30, pop_size=35, n_divisions=3, seed=7)
+model.solve(problem)
+
+# The costs are all in [0, 1]. Shortlist plans with a small worst cost.
+plans = sorted(model.best_front, key=lambda a: max(a.objectives))
+print("Capacities", plans[0].solution)
+print("Cost and deficits", plans[0].objectives)
+ParallelCoordinatePlot(save_file_path="services.png", show_plot=False).plot(
+    plans[:8], objectives=None
+)
 ```
 
-All objectives default to minimization. Use `directions` to keep rewards positive in results and plots. Return a vector of signed residuals from `constraints` or one row per candidate from `constraints_batch`. Check the method page for constraint support.
+The first plot axis represents average capacity and the next four represent service deficits. Each line is one plan. For two objectives, call `model.plot_pareto_front(show_plot=True)`. See [working with solutions](https://metamoo.readthedocs.io/en/latest/solutions/) for more plots and decision support.
 
-### Add one expensive observation per round
+## 🛠️ Examples and development
 
-```python
-from metamoo import ParEGO
-from metamoo.core.benchmark import get_zdt1_problem
-
-# 16 initial observations plus one true observation per epoch.
-solver = ParEGO(epoch=4, pop_size=20, initial=16, inner=8, seed=0)
-solver.solve(get_zdt1_problem())
-assert solver.nfe_counter == 20
-print("Observed trade-offs", len(solver.best_front))
-```
-
-Here `inner` controls the genetic search on the model. Each predicted candidate costs no additional call to the real objective. For a vectorized objective see the [batch evaluation example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/exam_batch.py).
-
-### Solve two related tasks in one run
-
-Use a separate `Problem` for each task. They can have different numbers of variables and different bounds. The solver shares information through normalized decision coordinates, so put corresponding variables in the same order.
-
-```python
-from metamoo import FloatVar, MOMFEAII, Problem
-
-main = Problem(FloatVar([0, 0], [1, 1]), objectives=lambda x: (x.sum(), (1 - x) @ (1 - x)))
-extra = Problem(FloatVar([0] * 3, [1] * 3), objectives=lambda x: (x.sum(), abs(2 - x.sum())))
-# The two tasks share 24 individuals. Every trial is evaluated on just one task.
-solver = MOMFEAII(epoch=6, pop_size=24, tasks=[extra], seed=42)
-solver.solve(main)
-assert solver.nfe_counter == 24 * 7
-for task, front in zip(("main", "extra"), solver.task_fronts):
-    print(task, "first trade-off", front[0].objectives)
-print("Last transfer probability", solver.transfer[0, 1])
-```
-
-Use [MOMFEA](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/momfea.md) with `rmp=0.3` for a fixed transfer probability. To handle several constraints on one problem, see [MTCMO](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/methods/mtcmo.md). It builds its own auxiliary task.
-
-## 📈 Plot the front and inspect progress
-
-```python
-from metamoo import NSGA2
-from metamoo.core.benchmark import get_zdt1_problem
-
-solver = NSGA2(epoch=30, pop_size=50, seed=42, save_history=True)
-solver.solve(get_zdt1_problem())
-solver.plot_pareto_front(show_plot=False, save_file_path="front.png")
-solver.plot_convergence(show_plot=False, save_file_path="igd.png")
-```
-
-![NSGA-II approaches the analytical ZDT1 front at four recorded epochs](https://raw.githubusercontent.com/thieu1995/MetaMoo/v0.3.0/docs/zdt1.png)
-
-`save_history=True` stores one objective matrix per epoch. The IGD curve needs a reference front. ZDT1 provides one. For your own problem pass `reference=...` to `plot_convergence`. See [plotting examples](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/examples/visualizer) for scatter plots, parallel coordinates and more.
-
-## 🔁 Reproduce a run
-
-`solve(problem, seed=0)` overrides the constructor seed for one run. A new solve resets search state and history. Use deterministic objectives and record the data, seed, custom operator settings, Python version and dependencies. The [user guide](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/README.md) explains operator seed overrides and how to decode mixed variables.
-
-## 📊 Published benchmarks
-
-The [0.2.0 comparison with pymoo](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/results.md) reports HV, IGD, runtime and paired tests for 30 seeds on ZDT1–6, DTLZ1–7 and additional many-objective DTLZ cases. The new 0.3.0 methods are outside that report. [Replay the measurements](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/benchmarks) or explore [changes since 0.1.0](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/variants.md).
-
-## 🛠️ Development
+The [examples guide](https://github.com/thieu1995/MetaMoo/blob/main/examples/README.md) covers custom problems, genetic operators, feature selection, visualization and decision making. To run the scripts from source, use a virtual environment.
 
 ```bash
-python -m pip install -e ".[test]" ruff -r docs/requirements.txt
-python -m pytest -q
-ruff check metamoo examples tests benchmarks
-mkdocs build --strict
+git clone https://github.com/thieu1995/MetaMoo.git
+cd MetaMoo
+python -m pip install -e .
+python examples/exam_nsga2.py --save printing.png
 ```
 
-Read the [contributor guide](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/docs/development.md) before adding an optimizer. [Report an issue](https://github.com/thieu1995/MetaMoo/issues) · [Code of conduct](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/CODE_OF_CONDUCT.md) · [GPL-3.0 license](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/LICENSE)
+[Contributor guide](https://metamoo.readthedocs.io/en/latest/development/) · [Developer tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/README.md) · [Report an issue](https://github.com/thieu1995/MetaMoo/issues) · [Code of conduct](https://github.com/thieu1995/MetaMoo/blob/main/CODE_OF_CONDUCT.md) · [GPL-3.0 license](https://github.com/thieu1995/MetaMoo/blob/main/LICENSE)

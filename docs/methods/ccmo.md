@@ -4,7 +4,7 @@
 
 ## Example
 
-Run `python examples/algorithms/exam_ccmo.py` from an installed checkout. Edit the parameters in `build()` to try a different budget or seed.
+Run `python examples/algorithms/exam_ccmo.py` from the repository root after [installing MetaMoo](../README.md#installation).
 
 ```python
 from metamoo import CCMO, FloatVar, Problem
@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 Algorithm 1 supports weak cooperation through offspring sharing only. The MATLAB helpers implement SPEA2 strength, density and iterative truncation. Constraint violation precedes dominance in the main population, including an objective comparison at equal violation. MetaMoo retains the two evaluation schedules and gives the odd extra GA evaluation to the main population.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ccmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ccmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ccmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/main/metamoo/algorithms/ccmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/main/examples/algorithms/exam_ccmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/main/tests/algorithms/test_ccmo.py) · [Catalogue](index.md)

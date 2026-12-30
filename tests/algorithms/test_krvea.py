@@ -1,7 +1,6 @@
 import numpy as np
 
 from metamoo import KRVEA
-from metamoo.core.benchmark import get_dtlz2_problem
 from metamoo.utils.kriging import Kriging, latin_design
 
 
@@ -19,9 +18,9 @@ def test_stratified_sample():
     assert np.all(np.sort((14 * x).astype(int), axis=0) == np.arange(14)[:, None])
 
 
-def test_training_and_evaluation_sizes():
+def test_training_and_evaluation_sizes(make_service_problem):
     opt = KRVEA(3, 12, initial=16, mu=3, inner=4, seed=8)
-    opt.solve(get_dtlz2_problem(3, k=2))
+    opt.solve(make_service_problem(queues=2))
     assert len(opt.pop.agents) == 16
     assert 19 <= opt.nfe_counter == len(opt.evaluated) <= 25
     assert len({tuple(p.solution) for p in opt.evaluated}) == opt.nfe_counter
