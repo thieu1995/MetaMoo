@@ -128,6 +128,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
 | MOEA-D-VOV | [`MOEADVOV`](moead_vov.md) | Estimate front coverage with projected virtual objective vectors |
 | MOEA-DD | [`MOEADD`](moeadd.md) | Balance dominance ranks with decomposition and isolated regions |
+| MOEA-DVA | [`MOEADVA`](moeadva.md) | Separate diversity variables from interacting convergence groups |
 | MOEA-IGD-NS | [`MOEAIGDNS`](moeaigdns.md) | Truncate the splitting front by enhanced IGD against a diverse archive |
 | MOEA-PC | [`MOEAPC`](moeapc.md) | Assign steady-state differential evolution trials to polar grid cells |
 | MOEA-RE | [`MOEARE`](moeare.md) | Reevaluate perturbed decisions and select robust archive representatives |
