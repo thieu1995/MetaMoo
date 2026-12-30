@@ -24,7 +24,40 @@ def rank_credit(rewards, decay):
     return np.zeros_like(score)
 
 
-class MOEADFRRMAB(MOEADDRA):
+class OperatorMOEAD(MOEADDRA):
+    """Differential operators shared by adaptive selection policies."""
+
+    def __init__(self, epoch, pop_size, *, k=0.5, n_neighbors=None, max_replacements=2, **kwargs):
+        if not 0 <= k <= 1:
+            raise ValueError("k must be in [0, 1]")
+        self.k = k
+        if n_neighbors is None:
+            n_neighbors = min(20, pop_size)
+        if n_neighbors < 6:
+            raise ValueError("Five donors and a separate target are required")
+        super().__init__(
+            epoch, pop_size, n_neighbors=n_neighbors, max_replacements=max_replacements, **kwargs
+        )
+
+    def post_initialization_hook(self):
+        super().post_initialization_hook()
+        if not self.custom_mutation:
+            self.mutator = PolynomialMutator(
+                self.problem.lb, self.problem.ub, self.mutation_rate, self.eta, seed=self.generator
+            )
+
+    def trial(self, i, indices, op):
+        x = self.pop.agents[i].solution
+        donors = [self.pop.agents[j].solution for j in indices[indices != i][:5]]
+        mutant = four_de(op, x, donors, self.scale, self.k)
+        if op < 2:
+            mask = self.generator.random(len(x)) < self.cr
+            mask[self.generator.integers(len(x))] = True
+            mutant = np.where(mask, mutant, x)
+        return self.make_agent(self.mutator.do(Agent(mutant)).solution)
+
+
+class MOEADFRRMAB(OperatorMOEAD):
     """Use a sliding bandit window to learn the most rewarding DE strategy."""
 
     def __init__(
@@ -35,35 +68,22 @@ class MOEADFRRMAB(MOEADDRA):
         window=None,
         exploration=5.0,
         decay=1.0,
-        k=0.5,
-        n_neighbors=None,
-        max_replacements=2,
         **kwargs,
     ):
-        if n_neighbors is None:
-            n_neighbors = min(20, pop_size)
-        if n_neighbors < 6:
-            raise ValueError("Five donors and a separate target are required")
-        super().__init__(
-            epoch, pop_size, n_neighbors=n_neighbors, max_replacements=max_replacements, **kwargs
-        )
+        super().__init__(epoch, pop_size, **kwargs)
         self.window = (pop_size + 1) // 2 if window is None else window
         if (
             not isinstance(self.window, int)
             or self.window < 1
-            or not (0 < decay <= 1 and 0 <= exploration < np.inf and 0 <= k <= 1)
+            or not (0 < decay <= 1 and 0 <= exploration < np.inf)
         ):
             raise ValueError("Invalid bandit parameters")
-        self.exploration, self.decay, self.k = exploration, decay, k
+        self.exploration, self.decay = exploration, decay
 
     def post_initialization_hook(self):
         super().post_initialization_hook()
         self.outcomes = deque(maxlen=self.window)
         self.uses = np.zeros(4, int)
-        if not self.custom_mutation:
-            self.mutator = PolynomialMutator(
-                self.problem.lb, self.problem.ub, self.mutation_rate, self.eta, seed=self.generator
-            )
 
     def select_operator(self):
         counts = np.zeros(4, int)
@@ -76,16 +96,6 @@ class MOEADFRRMAB(MOEADDRA):
             return self.generator.choice(missing)
         bonus = self.exploration * np.sqrt(2 * np.log(counts.sum()) / counts)
         return (rank_credit(rewards, self.decay) + bonus).argmax()
-
-    def trial(self, i, indices, op):
-        x = self.pop.agents[i].solution
-        donors = [self.pop.agents[j].solution for j in indices[indices != i][:5]]
-        mutant = four_de(op, x, donors, self.scale, self.k)
-        if op < 2:
-            mask = self.generator.random(len(x)) < self.cr
-            mask[self.generator.integers(len(x))] = True
-            mutant = np.where(mask, mutant, x)
-        return self.make_agent(self.mutator.do(Agent(mutant)).solution)
 
     def evolve(self, epoch):
         children = []
