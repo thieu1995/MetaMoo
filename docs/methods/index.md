@@ -29,6 +29,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
+| GrEA | [`GrEA`](grea.md) | Use grid dominance, neighborhood crowding and cell position for selection |
 | HypE | [`HypE`](hype.md) | Estimate shared hypervolume for mating and iterative front deletion |
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
