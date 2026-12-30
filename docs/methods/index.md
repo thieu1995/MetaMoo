@@ -26,6 +26,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | BCE-MOEA-D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
 | BiCo | [`BiCo`](bico.md) | Approach constraint boundaries from both feasible and infeasible sides |
 | BiGE | [`BiGE`](bige.md) | Balance proximity and crowding with a second two-goal Pareto sort |
+| c-DPEA | [`CDPEA`](cdpea.md) | Couple strict and regionally penalized populations for constrained problems |
 | C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
 | CCMO | [`CCMO`](ccmo.md) | Coevolve constrained and unconstrained populations with shared offspring |
