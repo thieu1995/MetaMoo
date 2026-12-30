@@ -114,6 +114,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MaOEA-R&D | [`MaOEARD`](maoeard.md) | Find target points in balanced groups and spread solutions inside their objective bounds |
 | MCCMO | [`MCCMO`](mccmo.md) | Merge cooperating constraint populations as their searches stabilize |
 | MCEA-D | [`MCEAD`](mcead.md) | Classifier-assisted decomposition with one margin model per direction |
+| MGSAEA | [`MGSAEA`](mgsaea.md) | Multigranularity surrogates for expensive constraints |
 | MMEA-WI | [`MMEAWI`](mmeawi.md) | Weight the additive epsilon indicator by decision-space proximity |
 | MMOPSO | [`MMOPSO`](mmopso.md) | Alternate decomposition guides and random archive guides with genetic search |
 | MO-CMA | [`MOCMA`](mocma.md) | Adapt one Gaussian mutation distribution per survivor |
