@@ -25,6 +25,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
 | MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
+| MOEA-D-DCWV | [`MOEADDCWV`](moead_dcwv.md) | Control the weight distribution with an intermediate objective value |
 | MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
 | MOEA-D-DQN | [`MOEADDQN`](moead_dqn.md) | Learn operator values with experience replay and a target network |
 | MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
