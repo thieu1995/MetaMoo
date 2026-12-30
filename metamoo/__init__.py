@@ -11,6 +11,7 @@ from metamoo.algorithms.ansga3 import ANSGA3
 from metamoo.algorithms.balanced_nsga2 import BalancedNSGA2
 from metamoo.algorithms.bce_ibea import BCEIBEA
 from metamoo.algorithms.bce_moead import BCEMOEAD
+from metamoo.algorithms.cmoead import CMOEAD
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
 from metamoo.algorithms.dynamic_nsga2 import DynamicNSGA2
 from metamoo.algorithms.gde3 import GDE3
