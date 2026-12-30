@@ -181,6 +181,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | ParEGO | [`ParEGO`](parego.md) | Search for expected improvement under random augmented Chebyshev weights |
 | PB-NSGA-III | [`PBNSGA3`](pbnsga3.md) | Use a Pareto front of convergence and novelty to select expensive evaluations |
 | PB-RVEA | [`PBRVEA`](pbrvea.md) | Pareto-rank trial points by predicted convergence and novelty |
+| PC-SAEA | [`PCSAEA`](pcsaea.md) | Pairwise comparison surrogates for expensive optimization |
 | PeEA | [`PeEA`](peea.md) | Estimate front curvature and reward solutions separated by dimensional margin |
 | PESA-II | [`PESA2`](pesa2.md) | Choose occupied objective cells before choosing parents |
 | PICEA-g | [`PICEAg`](piceag.md) | Coevolve candidate solutions and aspirational objective vectors |

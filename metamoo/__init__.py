@@ -181,6 +181,7 @@ from metamoo.algorithms.ospnsde import OSPNSDE
 from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbnsga3 import PBNSGA3
 from metamoo.algorithms.pbrvea import PBRVEA
+from metamoo.algorithms.pcsaea import PCSAEA
 from metamoo.algorithms.peea import PeEA
 from metamoo.algorithms.pesa2 import PESA2
 from metamoo.algorithms.piceag import PICEAg
