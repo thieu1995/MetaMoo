@@ -76,6 +76,7 @@ from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.icma import ICMA
 from metamoo.algorithms.idbea import IDBEA
 from metamoo.algorithms.immoea import IMMOEA
+from metamoo.algorithms.immoead import IMMOEAD
 from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.imtcmo import IMTCMO
 from metamoo.algorithms.isibea import ISIBEA

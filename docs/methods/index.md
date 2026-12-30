@@ -81,6 +81,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | ICMA | [`ICMA`](icma.md) | Use a constraint-aware ratio indicator and a second mating archive |
 | IM-MOEA | [`IMMOEA`](immoea.md) | Learn inverse Gaussian processes within angular regions |
+| IM-MOEA-D | [`IMMOEAD`](immoead.md) | Route inverse-model trials to their best decomposition neighbourhood |
 | IMTCMO | [`IMTCMO`](imtcmo.md) | Mix angular neighbours and elite differential trials in two tasks |
 | Izui | [`Izui`](izui.md) | Infer scalarization weights by linear programming and take bounded gradient steps |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
