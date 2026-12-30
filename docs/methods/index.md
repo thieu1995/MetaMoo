@@ -60,6 +60,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOPSO | [`GridMOPSO`](gridmopso.md) | Sample swarm leaders by inverse occupancy of repository cells |
 | MOPSO-CD | [`MOPSOCD`](mopsocd.md) | Use opposite tails of the crowding distribution for guidance and deletion |
 | MPSO-D | [`MPSOD`](mpsod.md) | Combine swarm and differential moves within decomposed objective regions |
+| NMPSO | [`NMPSO`](nmpso.md) | Balance convergence and shifted density in a hybrid particle and genetic search |
 | NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | one-by-one EA | [`OneByOneEA`](onebyoneea.md) | Select one point at a time and defer neighbors and dominated points |

@@ -58,6 +58,7 @@ from metamoo.algorithms.mogwo import MOGWO
 from metamoo.algorithms.mopso import MOPSO
 from metamoo.algorithms.mopsocd import MOPSOCD
 from metamoo.algorithms.mpsod import MPSOD
+from metamoo.algorithms.nmpso import NMPSO
 from metamoo.algorithms.nsde import NSDE
 from metamoo.algorithms.nsder import NSDER
 from metamoo.algorithms.nsga1 import NSGA1
