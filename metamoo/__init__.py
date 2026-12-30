@@ -47,6 +47,7 @@ from metamoo.algorithms.ednarmoea import EDNARMOEA
 from metamoo.algorithms.efrrr import EFRRR
 from metamoo.algorithms.eimego import EIMEGO
 from metamoo.algorithms.emcmo import EMCMO
+from metamoo.algorithms.emyoc import EMyOC
 from metamoo.algorithms.ens_moead import ENSMOEAD
 from metamoo.algorithms.epsilonmoea import EpsilonMOEA
 from metamoo.algorithms.frcgm import FRCGM

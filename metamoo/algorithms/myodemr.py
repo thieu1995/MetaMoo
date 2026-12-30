@@ -29,12 +29,15 @@ class MyODEMR(Optimizer):
     def post_initialization_hook(self):
         self.weights = simplex_design(self.problem.n_objs, self.targets)
 
-    def evolve(self, epoch):
+    def trials(self):
         x = self.pop.get_solutions()
         i, j = self.generator.integers(len(x), size=(2, len(x)))
         step = restrict(x[i] - x[j], self.problem.ub - self.problem.lb, self.generator)
         y = x + np.where(self.generator.random(x.shape) < self.cr, step, 0)
-        pool = self.pop.agents + self.make_agents(y)
+        return self.make_agents(y)
+
+    def evolve(self, epoch):
+        pool = self.pop.agents + self.trials()
         fronts = rank_agents(pool, self.pop_size)
         keep = [pool[i] for row in fronts[:-1] for i in row]
         last = [pool[i] for i in fronts[-1]]
