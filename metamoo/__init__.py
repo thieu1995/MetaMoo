@@ -173,6 +173,7 @@ from metamoo.algorithms.rpea import RPEA
 from metamoo.algorithms.rsea import RSEA
 from metamoo.algorithms.rvea import RVEA
 from metamoo.algorithms.rveaa import RVEAa
+from metamoo.algorithms.s3cmaes import S3CMAES
 from metamoo.algorithms.scdas import SCDAS
 from metamoo.algorithms.secso import SECSO
 from metamoo.algorithms.sgea import SGEA
