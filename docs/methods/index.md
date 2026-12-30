@@ -51,6 +51,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | GPSO-M | [`GPSOM`](gpsom.md) | Refine weighted sub-swarm guides with bounded gradient steps |
 | GrEA | [`GrEA`](grea.md) | Use grid dominance, neighborhood crowding and cell position for selection |
+| HREA | [`HREA`](hrea.md) | Preserve separated local Pareto fronts according to a hierarchy of trade-offs |
 | HypE | [`HypE`](hype.md) | Estimate shared hypervolume for mating and iterative front deletion |
 | I-DBEA | [`IDBEA`](idbea.md) | Replace one direction at a time using intercepts and adaptive feasibility tolerance |
 | I-SIBEA | [`ISIBEA`](isibea.md) | Steer hypervolume selection with accepted and rejected trade-offs |

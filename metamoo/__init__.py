@@ -48,6 +48,7 @@ from metamoo.algorithms.gnsga2 import GNSGA2
 from metamoo.algorithms.gpsom import GPSOM
 from metamoo.algorithms.grea import GrEA
 from metamoo.algorithms.gridmopso import GridMOPSO
+from metamoo.algorithms.hrea import HREA
 from metamoo.algorithms.hype import HypE
 from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.idbea import IDBEA
