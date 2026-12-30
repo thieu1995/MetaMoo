@@ -207,6 +207,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | TriMOEA-TA&R | [`TriMOEATAR`](trimoeatar.md) | Recombine locally converged decisions with a diverse trade-off archive |
 | TriP | [`TriP`](trip.md) | Combine push–pull decomposition with two cooperating genetic populations |
 | TS-NSGA-II | [`TSNSGA2`](tsnsga2.md) | Switch from subregion competition to level-based directional sampling |
+| TSTI | [`TSTI`](tsti.md) | Rank proximity, crowding and violation before constrained strength selection |
 | Two_Arch2 | [`TwoArch2`](twoarch2.md) | Couple an indicator archive with a Pareto archive spread by fractional distances |
 | VaEA | [`VaEA`](vaea.md) | Fill angular gaps and replace near-collinear points by better converged neighbors |
 | WOF | [`WOF`](wof.md) | Optimize shared weights for groups of decision variables |
