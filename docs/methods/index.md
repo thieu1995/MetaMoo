@@ -85,6 +85,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | RVEA | [`RVEA`](rvea.md) | Select one representative per occupied reference vector by angle-penalized distance |
 | RVEAa | [`RVEAa`](rveaa.md) | Regenerate empty reference directions to explore irregular fronts |
 | S-ECSO | [`SECSO`](secso.md) | Promote sparse decisions before competitions among three sub-swarms |
+| S-NSGA-II | [`SNSGA2`](snsga2.md) | Sample sparse stripes and vary values separately from zero patterns |
 | SIBEA | [`SIBEA`](sibea.md) | Iteratively remove the least valuable indicator contributor at the worst dominance rank |
 | SIBEA-kEMOSS | [`SIBEAkEMOSS`](sibea_kemoss.md) | Periodically select a small objective subset for SIBEA |
 | SMPSO | [`SMPSO`](smpso.md) | Constrict particle speeds and limit each component to half its search range |

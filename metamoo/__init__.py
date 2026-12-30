@@ -91,6 +91,7 @@ from metamoo.algorithms.sibea_kemoss import SIBEAkEMOSS
 from metamoo.algorithms.smpso import SMPSO
 from metamoo.algorithms.smsego import SMSEGO
 from metamoo.algorithms.smsemoa import SMSEMOA
+from metamoo.algorithms.snsga2 import SNSGA2
 from metamoo.algorithms.spea2 import SPEA2
 from metamoo.algorithms.spea2_plus import SPEA2Plus
 from metamoo.algorithms.spea2_sde import SPEA2SDE
