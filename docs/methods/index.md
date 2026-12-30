@@ -52,6 +52,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | EIM-EGO | [`EIMEGO`](eimego.md) | Evaluate the expected improvement matrix against every current Pareto point |
 | EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
+| FRCG-M | [`FRCGM`](frcgm.md) | Run Fletcher–Reeves conjugate gradients on parallel weighted sums |
 | g-NSGA-II | [`GNSGA2`](gnsga2.md) | Prioritize solutions Pareto-comparable to an aspiration point |
 | GDE3 | [`GDE3`](gde3.md) | Pairwise weak dominance with iterative crowding truncation |
 | GPSO-M | [`GPSOM`](gpsom.md) | Refine weighted sub-swarm guides with bounded gradient steps |

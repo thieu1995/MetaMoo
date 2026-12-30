@@ -48,6 +48,7 @@ from metamoo.algorithms.eimego import EIMEGO
 from metamoo.algorithms.emcmo import EMCMO
 from metamoo.algorithms.ens_moead import ENSMOEAD
 from metamoo.algorithms.epsilonmoea import EpsilonMOEA
+from metamoo.algorithms.frcgm import FRCGM
 from metamoo.algorithms.gde3 import GDE3
 from metamoo.algorithms.gnsga2 import GNSGA2
 from metamoo.algorithms.gpsom import GPSOM
