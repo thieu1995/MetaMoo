@@ -43,6 +43,7 @@ from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lmocso import LMOCSO
 from metamoo.algorithms.mmopso import MMOPSO
+from metamoo.algorithms.mocell import MOCell
 from metamoo.algorithms.moead import MOEAD
 from metamoo.algorithms.moead_awa import MOEADAWA
 from metamoo.algorithms.moead_dae import MOEADDAE
