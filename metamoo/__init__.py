@@ -48,6 +48,7 @@ from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.isibea import ISIBEA
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lmocso import LMOCSO
+from metamoo.algorithms.maoeacss import MaOEACSS
 from metamoo.algorithms.maoeaddfc import MaOEADDFC
 from metamoo.algorithms.maoeaigd import MaOEAIGD
 from metamoo.algorithms.maoeait import MaOEAIT

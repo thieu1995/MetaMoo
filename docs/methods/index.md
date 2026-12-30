@@ -51,6 +51,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
 | M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
+| MaOEA-CSS | [`MaOEACSS`](maoeacss.md) | Coordinate angular diversity and scalar convergence in both selection stages |
 | MaOEA-DDFC | [`MaOEADDFC`](maoeaddfc.md) | Combine directional diversity with favorable convergence |
 | MaOEA-IGD | [`MaOEAIGD`](maoeaigd.md) | Estimate extreme points and assign survivors to an IGD reference plane |
 | MaOEA-IT | [`MaOEAIT`](maoeait.md) | Learn a decision subspace before optimizing reference lines independently |
