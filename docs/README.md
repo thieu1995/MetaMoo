@@ -1,8 +1,29 @@
 # Getting started with MetaMoo
 
-MetaMoo is a Python library for **multi-objective and many-objective optimization**. It offers genetic algorithms, differential evolution, particle swarms, decomposition methods and specialized solvers through a common interface.
+[![GitHub release](https://img.shields.io/github/v/release/thieu1995/MetaMoo?logo=github&color=24292f)](https://github.com/thieu1995/MetaMoo/releases/latest)
+[![PyPI version](https://img.shields.io/pypi/v/metamoo?logo=pypi&logoColor=white)](https://pypi.org/project/metamoo/)
+[![Python versions](https://img.shields.io/pypi/pyversions/metamoo?logo=python&logoColor=white)](https://pypi.org/project/metamoo/#files)
+[![Downloads](https://static.pepy.tech/badge/metamoo)](https://pepy.tech/project/metamoo)
+[![Tests](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml/badge.svg)](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml)
+[![Release workflow](https://github.com/thieu1995/MetaMoo/actions/workflows/release.yml/badge.svg)](https://github.com/thieu1995/MetaMoo/actions/workflows/release.yml)
+[![Documentation](https://readthedocs.org/projects/metamoo/badge/?version=latest)](https://metamoo.readthedocs.io/en/latest/)
+[![Last release](https://img.shields.io/github/release-date/thieu1995/MetaMoo)](https://github.com/thieu1995/MetaMoo/releases)
+[![Contributors](https://img.shields.io/github/contributors/thieu1995/MetaMoo)](https://github.com/thieu1995/MetaMoo/graphs/contributors)
+[![Cite MetaMoo](https://img.shields.io/badge/cite-CITATION.cff-0969da)](https://github.com/thieu1995/MetaMoo/blob/main/CITATION.cff)
+[![MIT license](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/thieu1995/MetaMoo/blob/main/LICENSE)
+
+[🏠 GitHub](https://github.com/thieu1995/MetaMoo) · [🧭 All optimizers](methods/index.md) · [🧩 API reference](api.md) · [💻 Examples](https://github.com/thieu1995/MetaMoo/tree/main/examples) · [📄 Citation](#citing-metamoo) · [📝 ChangeLog](https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md) · [📦 PyPI](https://pypi.org/project/metamoo/)
+
+MetaMoo is a Python library for **multi-objective and many-objective optimization**. Its [231 optimizer classes](methods/index.md) include genetic algorithms, differential evolution, particle swarms, decomposition methods and specialized solvers through a common interface.
 
 Use this guide to solve a first problem. If you already have an objective function, go to [choosing an optimizer](choosing.md) or browse the [catalogue](methods/index.md).
+
+## Explore the library
+
+- [Model your decisions](modeling.md) using continuous, integer, binary, categorical or permutation variables.
+- [Mix costs and rewards](directions.md) and enforce constraints in your own units.
+- [Choose a solver](choosing.md) for many objectives, changing conditions, sparse designs or expensive models.
+- [Work with solutions](solutions.md) by plotting a front, setting priorities and replaying the search with a seed.
 
 ## Installation
 
@@ -62,3 +83,23 @@ Download the [complete example](https://github.com/thieu1995/MetaMoo/blob/main/e
 | Customize the solver or write an algorithm | [API reference](api.md) and [development](development.md) |
 
 The [examples directory](https://github.com/thieu1995/MetaMoo/blob/main/examples/README.md) includes applications, operator choices, decision support and visualizations. All examples use the public Python API.
+
+## Citing MetaMoo
+
+Please cite the version of MetaMoo you used and the original papers for your chosen algorithms. Each method page includes its references. Download [CITATION.cff](https://github.com/thieu1995/MetaMoo/blob/main/CITATION.cff) or use the following BibTeX entry.
+
+```bibtex
+@software{nguyen2026metamoo,
+  author  = {Nguyen, Van Thieu},
+  title   = {{MetaMoo}: Multi-objective and many-objective optimization in Python},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/thieu1995/MetaMoo/releases/tag/v1.0.0}
+}
+```
+
+## Support and development
+
+[Report a problem](https://github.com/thieu1995/MetaMoo/issues) · [Add an optimizer](development.md#add-an-optimizer) · [Testing guide](https://github.com/thieu1995/MetaMoo/blob/main/tests/README.md) · [Release history](https://github.com/thieu1995/MetaMoo/releases) · [MIT license](https://github.com/thieu1995/MetaMoo/blob/main/LICENSE)
+
+For single-objective optimization, see [MEALPY](https://github.com/thieu1995/mealpy) by [Nguyen Van Thieu](https://github.com/thieu1995).

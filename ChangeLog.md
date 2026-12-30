@@ -5,23 +5,40 @@
 [![CI](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml/badge.svg)](https://github.com/thieu1995/MetaMoo/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/readthedocs/metamoo?logo=readthedocs&logoColor=white)](https://metamoo.readthedocs.io/en/latest/)
 
-[Unreleased](#unreleased) · [0.3.0](#030--2026-12-30) · [0.2.0](#020--2026-12-29) · [0.1.0](#010--2026-12-29)
+[1.0.0](#100--2026-12-30) · [0.3.0](#030--2026-12-30) · [0.2.0](#020--2026-12-29) · [0.1.0](#010--2026-12-29)
 
-## Unreleased
+## 1.0.0 — 2026-12-30
+
+[📦 PyPI](https://pypi.org/project/metamoo/1.0.0/) · [🚀 GitHub Release](https://github.com/thieu1995/MetaMoo/releases/tag/v1.0.0) · [📚 Documentation](https://metamoo.readthedocs.io/en/latest/) · [🔍 Changes since 0.3.0](https://github.com/thieu1995/MetaMoo/compare/v0.3.0...v1.0.0)
+
+**MetaMoo 1.0.0** brings the full optimizer catalogue to the [README](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/README.md#optimizer-catalogue), adds software citation metadata and uses the MIT license. Install with `python -m pip install --upgrade metamoo==1.0.0`. Python 3.8 and later remain supported. Existing optimizer imports, `model.solve(problem)` and `model.best_front` still work.
+
+### 📄 License and citation
+
+- Release 1.0.0 under the [MIT license](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/LICENSE). Earlier release artifacts retain their original license files.
+- Include [CITATION.cff](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/CITATION.cff) in the repository, source distribution and wheel. Add BibTeX and links to the code, guides, examples and releases on both landing pages.
+
+### 🛠️ Numerical and plotting fixes
+
+- Use NumPy dot products for the affected matrix operations in reference association, angular selection, decomposition, covariance updates and surrogate training. This avoids spurious arithmetic warnings observed on Apple Silicon with Python 3.9 and 3.10. Check associations and distances against independently computed projections.
+- Draw parallel coordinates on numeric axes with explicit tick labels. Repeated labels retain separate positions, and older Matplotlib versions can save annotated figures without converting arrays to scalars.
+- On Python 3.9, use pyparsing before 3.3 for compatibility with the parser calls made by Matplotlib 3.9.
 
 ### 🧭 Choosing and using an optimizer
 
-- Explore all **231 optimizer classes** in the [catalogue](docs/methods/index.md). The [selection guide](docs/choosing.md) groups them by search mechanism, decision variables and problem requirements.
-- Start with [NSGA-II and a print shop](examples/exam_nsga2.py). Reuse a single Pareto front to choose speed settings for different throughput targets and save an annotated plot.
-- Follow the [modeling guide](docs/modeling.md) to define a custom `Problem`, decode named variables and evaluate batches. Learn how to [combine costs, rewards and constraints](docs/directions.md) and [choose a solution](docs/solutions.md).
-- Use the [examples guide](examples/README.md) to find applications in resource allocation, shipping, location planning, lighting and feature selection.
+- Search all **232 import names** in the README, including the `DPPPS` alias for `TriP`. A generator keeps the table synchronized with the method guides.
+- Explore all **231 optimizer classes** in the [catalogue](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/docs/methods/index.md). The [selection guide](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/docs/choosing.md) groups them by search mechanism, decision variables and problem requirements.
+- Start with [NSGA-II and a print shop](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/examples/exam_nsga2.py). Reuse a single Pareto front to choose speed settings for different throughput targets and save an annotated plot.
+- Follow the [modeling guide](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/docs/modeling.md) to define a custom `Problem`, decode named variables and evaluate batches. Learn how to [combine costs, rewards and constraints](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/docs/directions.md) and [choose a solution](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/docs/solutions.md).
+- Use the [examples guide](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/examples/README.md) to find applications in resource allocation, shipping, location planning, lighting and feature selection.
 
 ### 🧪 Tests and maintenance
 
+- Treat test warnings as errors. Run Linux jobs on Ubuntu 24.04 with Python 3.8–3.14 and add native macOS jobs for Python 3.9 and 3.10. Validate the software citation on CI.
 - Run the Python examples in the README and user guides as standalone programs. Check that the catalogue covers every public optimizer, including compatibility names.
 - Use shared server capacity and service allocation problems to test selection, archives, decomposition and evaluation counts.
 - Test decisions in their original units, including delivery days saved, integer parcel counts and a throughput target that no printer setting can meet.
-- Keep historical studies in a [separate archive](benchmarks/README.md) outside the user guide, installation and standard test workflow.
+- Keep historical studies in a [separate archive](https://github.com/thieu1995/MetaMoo/blob/v1.0.0/benchmarks/README.md) outside the user guide, installation and standard test workflow.
 
 ## 0.3.0 — 2026-12-30
 

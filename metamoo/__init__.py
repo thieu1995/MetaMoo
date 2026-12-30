@@ -4,7 +4,7 @@
 #       Github: https://github.com/thieu1995        %
 # --------------------------------------------------%
 
-__version__ = "0.3.0"
+__version__ = "1.0.0"
 
 from metamoo.algorithms.absaea import ABSAEA
 from metamoo.algorithms.adaw import AdaW

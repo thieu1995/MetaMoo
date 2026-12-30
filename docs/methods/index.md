@@ -17,9 +17,9 @@ These eleven classes have a separate walkthrough or share a family guide. The [a
 
 | Class | What it does | Usage |
 | --- | --- | --- |
-| `NSGA1` | Rank selection with uniform mating | [Editing schedules](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_nsga1.py) |
-| `MOPSO` | Sample leaders uniformly from the external archive | [Lighting design](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mopso.py) |
-| `MOGWO` | Move each wolf toward three archived leaders | [Kiosk placement](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mogwo.py) |
+| `NSGA1` | Nondominated sorting genetic algorithm with uniform mating | [Editing schedules](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_nsga1.py) |
+| `MOPSO` | Multi-objective particle swarm optimization with uniform archive sampling | [Lighting design](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mopso.py) |
+| `MOGWO` | Multi-objective grey wolf optimization with three archived leaders | [Kiosk placement](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_mogwo.py) |
 | `IMOPSO` | Select swarm leaders interactively or with a callback | [Training intensity](https://github.com/thieu1995/MetaMoo/blob/main/examples/exam_imopso.py) |
 | `NSDE` | Differential evolution with rank and crowding | [Differential evolution](../variants.md) |
 | `NSDER` | Differential evolution with reference directions | [Reference directions](../variants.md) |
@@ -44,12 +44,12 @@ Click a Python class to open a complete example with its constructor, parameter 
 | AGE-MOEA-II | [`AGEMOEA2`](age2.md) | Estimate curvature by Newton iteration and approximate geodesic distances |
 | AR-MOEA | [`ARMOEA`](armoea.md) | Adapt reference rays with an archive and enhanced inverted generational distance |
 | BCE-IBEA | [`BCEIBEA`](bce_ibea.md) | Pareto niche exploration coupled to epsilon-IBEA |
-| BCE-MOEA-D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
+| BCE-MOEA/D | [`BCEMOEAD`](bce_moead.md) | Adaptive exploration of sparse Pareto niches alongside decomposition |
 | BiCo | [`BiCo`](bico.md) | Approach constraint boundaries from both feasible and infeasible sides |
 | BiGE | [`BiGE`](bige.md) | Balance proximity and crowding with a second two-goal Pareto sort |
 | BLEAQ-II | [`BLEAQII`](bleaqii.md) | Approximate both the optimal response and the lower optimal value |
 | c-DPEA | [`CDPEA`](cdpea.md) | Couple strict and regionally penalized populations for constrained problems |
-| C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
+| C-MOEA/D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
 | C-TSEA | [`CTSEA`](ctsea.md) | Two-stage constrained search with adaptive references |
 | C3M | [`C3M`](c3m.md) | Process individual constraints in order of difficulty |
@@ -83,14 +83,14 @@ Click a Python class to open a complete example with its constructor, parameter 
 | DSPCMDE | [`DSPCMDE`](dspcmde.md) | Blend constrained and unconstrained ranks on a cosine schedule |
 | DWU | [`DWU`](dwu.md) | Spread solutions in decision space using dominance weights |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
-| EAG-MOEA-D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
+| EAG-MOEA/D | [`EAGMOEAD`](eag_moead.md) | Credit subproblems whose offspring enter an external population |
 | EDN-ARMOEA | [`EDNARMOEA`](ednarmoea.md) | Select expensive evaluations using dropout uncertainty and adaptive reference coverage |
 | EFR-RR | [`EFRRR`](efrrr.md) | Restrict ensemble fitness ranking to the closest reference directions |
 | EIM-EGO | [`EIMEGO`](eimego.md) | Evaluate the expected improvement matrix against every current Pareto point |
 | EMCMO | [`EMCMO`](emcmo.md) | Transfer parents or offspring according to cross-task survival |
 | EMMOEA | [`EMMOEA`](emmoea.md) | Select expensive evaluations by expected indicator improvement |
 | EMyO-C | [`EMyOC`](emyoc.md) | Cluster normalized objective directions and keep the nearest design to the ideal per cluster |
-| ENS-MOEA-D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
+| ENS-MOEA/D | [`ENSMOEAD`](ens_moead.md) | Learn a distribution over MOEA/D neighborhood sizes |
 | ESBCEO | [`ESBCEO`](esbceo.md) | Entropy-guided Bayesian coevolution |
 | FDV | [`FDV`](fdv.md) | Refine a fuzzy grid before switching to full precision |
 | FLEA | [`FLEA`](flea.md) | Sample large decision spaces along reference directions |
@@ -113,7 +113,7 @@ Click a Python class to open a complete example with its constructor, parameter 
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | ICMA | [`ICMA`](icma.md) | Use a constraint-aware ratio indicator and a second mating archive |
 | IM-MOEA | [`IMMOEA`](immoea.md) | Learn inverse Gaussian processes within angular regions |
-| IM-MOEA-D | [`IMMOEAD`](immoead.md) | Route inverse-model trials to their best decomposition neighbourhood |
+| IM-MOEA/D | [`IMMOEAD`](immoead.md) | Route inverse-model trials to their best decomposition neighbourhood |
 | IMTCMO | [`IMTCMO`](imtcmo.md) | Mix angular neighbours and elite differential trials in two tasks |
 | Izui | [`Izui`](izui.md) | Infer scalarization weights by linear programming and take bounded gradient steps |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
@@ -146,26 +146,26 @@ Click a Python class to open a complete example with its constructor, parameter 
 | MO_Ring_PSO_SCD | [`RingPSOSCD`](ringpsoscd.md) | Maintain personal and ring archives using crowding in two spaces |
 | MOCell | [`MOCell`](mocell.md) | Mate inside toroidal neighborhoods and feed archive solutions back to cells |
 | MOCGDE | [`MOCGDE`](mocgde.md) | Combine conjugate gradients on aligned variables with differential trials on conflicting ones |
-| MOEA-D | [`MOEAD`](moead.md) | Neighborhood replacement with five scalarization choices |
-| MOEA-D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
-| MOEA-D-CMA | [`MOEADCMA`](moeadcma.md) | Use covariance adaptation for selected decomposition subproblems |
-| MOEA-D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |
-| MOEA-D-DCWV | [`MOEADDCWV`](moead_dcwv.md) | Control the weight distribution with an intermediate objective value |
-| MOEA-D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
-| MOEA-D-DQN | [`MOEADDQN`](moead_dqn.md) | Learn operator values with experience replay and a target network |
-| MOEA-D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
-| MOEA-D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
-| MOEA-D-DYTS | [`MOEADDYTS`](moead_dyts.md) | Choose reproduction operators with dynamic Thompson sampling |
-| MOEA-D-EGO | [`MOEADEGO`](moeadego.md) | Optimize expected improvement for many subproblems with local Gaussian processes |
-| MOEA-D-FRRMAB | [`MOEADFRRMAB`](moead_frrmab.md) | Select four differential operators by recent fitness-rate rank |
-| MOEA-D-M2M | [`MOEADM2M`](moead_m2m.md) | Solve angular subregions as cooperating multiobjective problems |
-| MOEA-D-MRDL | [`MOEADMRDL`](moead_mrdl.md) | Gate neighborhood replacements by maximum relative diversity loss |
-| MOEA-D-PaS | [`MOEADPaS`](moead_pas.md) | Choose an Lp scalarization separately for each direction |
-| MOEA-D-PFE | [`MOEADPFE`](moead_pfe.md) | Estimate radial front shape and filter directions by an alpha shape |
-| MOEA-D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
-| MOEA-D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
-| MOEA-D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
-| MOEA-D-VOV | [`MOEADVOV`](moead_vov.md) | Estimate front coverage with projected virtual objective vectors |
+| MOEA/D | [`MOEAD`](moead.md) | Multi-objective evolutionary algorithm based on decomposition with five scalarization choices |
+| MOEA/D-AWA | [`MOEADAWA`](moead_awa.md) | Move Chebyshev weights toward sparse parts of the external front |
+| MOEA/D-CMA | [`MOEADCMA`](moeadcma.md) | Use covariance adaptation for selected decomposition subproblems |
+| MOEA/D-DAE | [`MOEADDAE`](moead_dae.md) | Detect constrained stagnation and temporarily relax penalties |
+| MOEA/D-DCWV | [`MOEADDCWV`](moead_dcwv.md) | Control the weight distribution with an intermediate objective value |
+| MOEA/D-DE | [`MOEADDE`](moead_de.md) | Differential trials with local or global bounded replacement |
+| MOEA/D-DQN | [`MOEADDQN`](moead_dqn.md) | Learn operator values with experience replay and a target network |
+| MOEA/D-DRA | [`MOEADDRA`](moead_dra.md) | Dynamic resource allocation by relative scalar improvement |
+| MOEA/D-DU | [`MOEADDU`](moead_du.md) | Distance-based replacement of a single neighboring subproblem |
+| MOEA/D-DYTS | [`MOEADDYTS`](moead_dyts.md) | Choose reproduction operators with dynamic Thompson sampling |
+| MOEA/D-EGO | [`MOEADEGO`](moeadego.md) | Optimize expected improvement for many subproblems with local Gaussian processes |
+| MOEA/D-FRRMAB | [`MOEADFRRMAB`](moead_frrmab.md) | Select four differential operators by recent fitness-rate rank |
+| MOEA/D-M2M | [`MOEADM2M`](moead_m2m.md) | Solve angular subregions as cooperating multiobjective problems |
+| MOEA/D-MRDL | [`MOEADMRDL`](moead_mrdl.md) | Gate neighborhood replacements by maximum relative diversity loss |
+| MOEA/D-PaS | [`MOEADPaS`](moead_pas.md) | Choose an Lp scalarization separately for each direction |
+| MOEA/D-PFE | [`MOEADPFE`](moead_pfe.md) | Estimate radial front shape and filter directions by an alpha shape |
+| MOEA/D-STM | [`MOEADSTM`](moead_stm.md) | Match subproblems and candidate solutions using two preference orders |
+| MOEA/D-UR | [`MOEADUR`](moead_ur.md) | Adjust weights when progress stalls and refine clusters of solutions |
+| MOEA/D-URAW | [`MOEADURAW`](moead_uraw.md) | Initialize random maximin directions and adapt them by sparsity |
+| MOEA/D-VOV | [`MOEADVOV`](moead_vov.md) | Estimate front coverage with projected virtual objective vectors |
 | MOEA-DD | [`MOEADD`](moeadd.md) | Balance dominance ranks with decomposition and isolated regions |
 | MOEA-DVA | [`MOEADVA`](moeadva.md) | Separate diversity variables from interacting convergence groups |
 | MOEA-IGD-NS | [`MOEAIGDNS`](moeaigdns.md) | Truncate the splitting front by enhanced IGD against a diverse archive |
@@ -190,12 +190,12 @@ Click a Python class to open a complete example with its constructor, parameter 
 | NBLEA | [`NBLEA`](nblea.md) | Nest a follower search inside a leader search |
 | NMPSO | [`NMPSO`](nmpso.md) | Balance convergence and shifted density in a hybrid particle and genetic search |
 | NNIA | [`NNIA`](nnia.md) | Clone sparsely surrounded nondominated solutions in proportion to crowding |
-| NSGA-II | [`NSGA2`](nsga2.md) | Elitist selection with constraint dominance and front-local crowding |
+| NSGA-II | [`NSGA2`](nsga2.md) | Nondominated sorting genetic algorithm with elitism, feasibility and crowding |
 | NSGA-II+ARSBX | [`NSGA2ARSBX`](nsga2arsbx.md) | Adapt the share of simulated binary crossovers performed in principal coordinates |
 | NSGA-II-conflict | [`ConflictNSGA2`](conflictnsga2.md) | Cycle between global selection and objective subspaces formed by correlation conflict |
 | NSGA-II-DTI | [`NSGA2DTI`](nsga2dti.md) | Optimize mean effective objectives over perturbations of each design |
 | NSGA-II-SDR | [`NSGA2SDR`](nsga2sdr.md) | Strengthen dominance by comparing convergence within adaptive angular niches |
-| NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
+| NSGA-III | [`NSGA3`](nsga3.md) | Nondominated sorting genetic algorithm with reference-direction niching |
 | NSLS | [`NSLS`](nsls.md) | Search in opposite coordinate directions and keep distant trade-offs |
 | one-by-one EA | [`OneByOneEA`](onebyoneea.md) | Select one point at a time and defer neighbors and dominated points |
 | OSP-NSDE | [`OSPNSDE`](ospnsde.md) | Objective-space prediction for nondominated differential evolution |
@@ -239,7 +239,7 @@ Click a Python class to open a complete example with its constructor, parameter 
 | SparseEA | [`SparseEA`](sparseea.md) | Learn which variables to activate using one-coordinate probes |
 | SparseEA2 | [`SparseEA2`](sparseea2.md) | Link ordered group mutation to sparse mask updates |
 | SPEA-R | [`SPEAR`](spear.md) | Local and global strength in angular subregions |
-| SPEA2 | [`SPEA2`](spea2.md) | Strength fitness and lexicographic archive truncation |
+| SPEA2 | [`SPEA2`](spea2.md) | Strength Pareto evolutionary algorithm with lexicographic archive truncation |
 | SPEA2+SDE | [`SPEA2SDE`](spea2_sde.md) | Shifted neighborhood density for many-objective SPEA2 |
 | SRA | [`SRA`](sra.md) | Stochastically rank solutions by additive epsilon and shift-based density |
 | SSCEA | [`SSCEA`](sscea.md) | Vary convergence and diversity subspaces using two archives |

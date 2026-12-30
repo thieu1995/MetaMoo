@@ -8,7 +8,7 @@ Use a virtual environment. From the repository root run
 
 ```bash
 python -m pip install -e ".[test]"
-python -m pytest -q
+python -m pytest -q -W error
 ```
 
 To work on a single method, run its focused tests first, then its example. For NSGA-II use
@@ -38,5 +38,5 @@ The [shared fixtures](algorithms/conftest.py) supply two inputs for testing algo
 
 1. In `tests/algorithms/test_<module>.py`, build a small input with a known outcome. For example, give a selector tied candidates and check which survive. Include a failure case for invalid settings when applicable.
 2. Use an explicit seed for stochastic tests. Check invariants such as feasibility, archive size, valid masks and evaluation counts. For floating point outputs, state a tolerance appropriate to the quantity.
-3. Add an annotated `examples/algorithms/exam_<module>.py` with a `build()` function and a matching [catalogue](../docs/methods/index.md) page. The integration test runs the same configuration twice and checks the front, decisions, objectives and evaluation count.
-4. Run the full suite before merging. The [CI workflow](../.github/workflows/ci.yml) covers Python 3.8 through 3.14 and builds the documentation in strict mode. See the [development guide](../docs/development.md) for the local checks.
+3. Add an annotated `examples/algorithms/exam_<module>.py` with a `build()` function and a matching [catalogue](../docs/methods/index.md) page. Update the README with `python scripts/update_optimizer_table.py`. The integration test runs the same configuration twice and checks the front, decisions, objectives and evaluation count.
+4. Run the full suite before merging. The [CI workflow](../.github/workflows/ci.yml) covers Python 3.8 through 3.14 on Linux and Python 3.9 and 3.10 on Apple Silicon. It treats warnings as errors and builds the documentation in strict mode. See the [development guide](../docs/development.md) for the local checks.

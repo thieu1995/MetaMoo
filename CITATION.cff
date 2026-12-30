@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the version of MetaMoo you used and the original papers for the algorithms in your work."
+type: software
+title: "MetaMoo: Multi-objective and many-objective optimization in Python"
+authors:
+  - family-names: Nguyen
+    given-names: Van Thieu
+    orcid: "https://orcid.org/0000-0001-9994-8747"
+version: "1.0.0"
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/thieu1995/MetaMoo"
+url: "https://metamoo.readthedocs.io/en/latest/"
+keywords:
+  - multi-objective optimization
+  - many-objective optimization
+  - evolutionary algorithms
+  - swarm intelligence
+  - Pareto optimization
+  - Python

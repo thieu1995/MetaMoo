@@ -29,9 +29,10 @@ jobs:
       - if: matrix.python == '3.12'
         run: |
           python -m pip install ruff
-          ruff check metamoo examples tests
+          ruff check metamoo examples tests scripts
           python -m pip install -r docs/requirements.txt
           mkdocs build --strict
+          pipx run --spec cffconvert==2.0.0 cffconvert --validate
 
   macos:
     runs-on: macos-15

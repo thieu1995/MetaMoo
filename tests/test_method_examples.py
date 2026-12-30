@@ -31,7 +31,18 @@ def test_catalogue_includes_all_public_optimizers():
     # Count a class with two import names only once.
     count = len(set(public.values()))
     assert f"{count} distinct optimizer classes" in catalogue
-    assert f"{count} optimizer classes" in (ROOT / "README.md").read_text(encoding="utf8")
+    readme = (ROOT / "README.md").read_text(encoding="utf8")
+    table = readme.split("<!-- optimizer-table:start -->", 1)[1].split("<!-- optimizer-table:end -->", 1)[0]
+    imports = re.findall(r"^\| \[.+?\]\(https://.+?\) \| `(\w+)` \|", table, re.M)
+    assert sorted(imports) == sorted(public)
+    assert f"{count} optimizer classes" in readme
+    assert f"{len(public)} import names" in readme
+    assert f"{count} optimizer classes" in (ROOT / "docs/README.md").read_text(encoding="utf8")
+
+
+def test_readme_table_is_in_sync_with_method_guides():
+    generator = runpy.run_path(str(ROOT / "scripts/update_optimizer_table.py"))
+    assert generator["render"]() == (ROOT / "README.md").read_text(encoding="utf8")
 
 
 def test_catalogue_exports_and_links():

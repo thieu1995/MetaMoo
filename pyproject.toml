@@ -8,13 +8,21 @@ dynamic = ["version"]
 description = "Multi-objective and many-objective optimization with evolutionary and swarm algorithms"
 readme = "README.md"
 requires-python = ">=3.8"
-license = "GPL-3.0-only"
-authors = [{name = "Thieu Nguyen", email = "nguyenthieu2102@gmail.com"}]
+license = "MIT"
+authors = [{name = "Nguyen Van Thieu", email = "nguyenthieu2102@gmail.com"}]
 keywords = ["multi-objective", "many-objective", "optimization", "metaheuristics", "pareto"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
@@ -34,6 +42,10 @@ engineering = ["enoppy"]
 [project.urls]
 Homepage = "https://github.com/thieu1995/MetaMoo"
 Documentation = "https://metamoo.readthedocs.io/en/latest/"
+Source = "https://github.com/thieu1995/MetaMoo"
+Examples = "https://github.com/thieu1995/MetaMoo/tree/main/examples"
+Optimizers = "https://metamoo.readthedocs.io/en/latest/methods/"
+Citation = "https://github.com/thieu1995/MetaMoo/blob/main/CITATION.cff"
 Issues = "https://github.com/thieu1995/MetaMoo/issues"
 Changelog = "https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md"
 
@@ -41,10 +53,13 @@ Changelog = "https://github.com/thieu1995/MetaMoo/blob/main/ChangeLog.md"
 path = "metamoo/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["/mkdocs.yml", "/metamoo", "/tests", "/examples", "/docs", "/requirements.txt", "/ChangeLog.md", "/CODE_OF_CONDUCT.md"]
+include = ["/mkdocs.yml", "/metamoo", "/tests", "/examples", "/docs", "/requirements.txt", "/ChangeLog.md", "/CODE_OF_CONDUCT.md", "/CITATION.cff", "/scripts/update_optimizer_table.py"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["metamoo"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"CITATION.cff" = "metamoo/CITATION.cff"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
