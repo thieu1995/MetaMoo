@@ -30,6 +30,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | c-DPEA | [`CDPEA`](cdpea.md) | Couple strict and regionally penalized populations for constrained problems |
 | C-MOEA-D | [`CMOEAD`](cmoead.md) | Feasibility-first decomposition with PBI for feasible pairs |
 | C-TAEA | [`CTAEA`](ctaea.md) | Coordinate convergence and diversity archives for constrained search |
+| C-TSEA | [`CTSEA`](ctsea.md) | Two-stage constrained search with adaptive references |
 | C3M | [`C3M`](c3m.md) | Process individual constraints in order of difficulty |
 | CA-MOEA | [`CAMOEA`](camoea.md) | Fit reference points to irregular fronts with Ward clustering |
 | CAEAD | [`CAEAD`](caead.md) | Alternate relaxation and tightening in a constrained helper population |
