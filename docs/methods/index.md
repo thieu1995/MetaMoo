@@ -58,6 +58,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | IBEA | [`IBEA`](ibea.md) | Adaptive additive-epsilon indicator selection |
 | K-RVEA | [`KRVEA`](krvea.md) | Use Kriging uncertainty and reference-vector coverage to select expensive evaluations |
 | KnEA | [`KnEA`](knea.md) | Prefer knees of each nondominated front within adaptive neighborhoods |
+| LCSA | [`LCSA`](lcsa.md) | Alternate decision-space evolution with a search over linear combinations of the population |
 | LMOCSO | [`LMOCSO`](lmocso.md) | Accelerate losing particles using the change in velocity |
 | M-PAES | [`MPAES`](mpaes.md) | Combine local Pareto archived evolution strategies with repeated recombination |
 | MaOEA-CSS | [`MaOEACSS`](maoeacss.md) | Coordinate angular diversity and scalar convergence in both selection stages |
