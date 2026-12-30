@@ -60,6 +60,7 @@ from metamoo.algorithms.ibea import IBEA
 from metamoo.algorithms.idbea import IDBEA
 from metamoo.algorithms.imopso import IMOPSO
 from metamoo.algorithms.isibea import ISIBEA
+from metamoo.algorithms.izui import Izui
 from metamoo.algorithms.knea import KnEA
 from metamoo.algorithms.krvea import KRVEA
 from metamoo.algorithms.lcsa import LCSA
