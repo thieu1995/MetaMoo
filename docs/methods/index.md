@@ -177,6 +177,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | NSGA-III | [`NSGA3`](nsga3.md) | Reference-line niching after non-dominated sorting |
 | NSLS | [`NSLS`](nsls.md) | Search in opposite coordinate directions and keep distant trade-offs |
 | one-by-one EA | [`OneByOneEA`](onebyoneea.md) | Select one point at a time and defer neighbors and dominated points |
+| OSP-NSDE | [`OSPNSDE`](ospnsde.md) | Objective-space prediction for nondominated differential evolution |
 | ParEGO | [`ParEGO`](parego.md) | Search for expected improvement under random augmented Chebyshev weights |
 | PB-NSGA-III | [`PBNSGA3`](pbnsga3.md) | Use a Pareto front of convergence and novelty to select expensive evaluations |
 | PB-RVEA | [`PBRVEA`](pbrvea.md) | Pareto-rank trial points by predicted convergence and novelty |

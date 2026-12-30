@@ -177,6 +177,7 @@ from metamoo.algorithms.nsga2sdr import NSGA2SDR
 from metamoo.algorithms.nsga3 import NSGA3
 from metamoo.algorithms.nsls import NSLS
 from metamoo.algorithms.onebyoneea import OneByOneEA
+from metamoo.algorithms.ospnsde import OSPNSDE
 from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbnsga3 import PBNSGA3
 from metamoo.algorithms.pbrvea import PBRVEA
