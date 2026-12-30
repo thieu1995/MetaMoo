@@ -55,6 +55,7 @@ from metamoo.algorithms.nsder import NSDER
 from metamoo.algorithms.nsga1 import NSGA1
 from metamoo.algorithms.nsga2 import NSGA2
 from metamoo.algorithms.nsga3 import NSGA3
+from metamoo.algorithms.onebyoneea import OneByOneEA
 from metamoo.algorithms.parego import ParEGO
 from metamoo.algorithms.pbrvea import PBRVEA
 from metamoo.algorithms.pocea import POCEA
