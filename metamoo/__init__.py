@@ -147,6 +147,7 @@ from metamoo.algorithms.mtcmo import MTCMO
 from metamoo.algorithms.mts import MTS
 from metamoo.algorithms.multiobjectiveego import MultiObjectiveEGO
 from metamoo.algorithms.myodemr import MyODEMR
+from metamoo.algorithms.nblea import NBLEA
 from metamoo.algorithms.nmpso import NMPSO
 from metamoo.algorithms.nnia import NNIA
 from metamoo.algorithms.nsde import NSDE
