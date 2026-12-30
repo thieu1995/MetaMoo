@@ -24,6 +24,7 @@ from metamoo.algorithms.nsga3 import NSGA3
 from metamoo.algorithms.spea2 import SPEA2
 from metamoo.algorithms.spea2_plus import SPEA2Plus
 from metamoo.algorithms.spea2_sde import SPEA2SDE
+from metamoo.algorithms.spear import SPEAR
 from metamoo.algorithms.truthful_nsga2 import TruthfulNSGA2
 from metamoo.core.crossover import (
     ArithmeticCrossover,
