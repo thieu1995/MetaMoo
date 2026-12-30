@@ -47,4 +47,4 @@ if __name__ == "__main__":
 
 The three mechanisms are neighborhood variation, duplicate analysis and balancing across feature counts. The supplied neighborhood can exceed the number of available parents, and its duplication threshold divides by subset size and D − 1. Python caps neighborhood size, handles empty masks, and restores the requested population size if the search space has fewer distinct bit strings.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/daea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_daea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_daea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/daea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_daea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_daea.py) · [Catalogue](index.md)

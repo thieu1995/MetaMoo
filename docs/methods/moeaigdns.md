@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The 2016 algorithm uses the nondominated archive itself as the distance target. The supplied deletion loop subtracts the distance of a newly assigned point. Here the replacement distance increases the indicator, and the additional penalty disappears once for each new contributor. AR-MOEA shares this corrected deletion calculation but projects targets onto rays. MetaMoo uses constraint-aware sorting and collapses identical reference costs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moeaigdns.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moeaigdns.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moeaigdns.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moeaigdns.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moeaigdns.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moeaigdns.py) · [Catalogue](index.md)

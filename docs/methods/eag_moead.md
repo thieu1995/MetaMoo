@@ -51,4 +51,4 @@ if __name__ == "__main__":
 
 The authors’ description confirms allocation by contribution to the external population. The neighborhood update and smoothing constants follow the MATLAB implementation. Its rolling buffer skips writes on unsuccessful generations, retaining obsolete credit. Here every epoch writes a full count vector, including zero successes. The example uses a binary portfolio and explicitly decodes the decisions.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/eag_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_eag_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_eag_moead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/eag_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_eag_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_eag_moead.py) · [Catalogue](index.md)

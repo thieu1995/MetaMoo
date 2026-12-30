@@ -1,6 +1,8 @@
 # Algorithm catalogue
 
-This catalogue tracks the 0.3.0 review of 221 multi-objective methods. Entries link to runnable examples, targeted tests and primary publications. Each page distinguishes the algorithm in the paper from implementation choices in MetaMoo. Install the development checkout with `python -m pip install -e .`.
+MetaMoo 0.3.0 covers **221 entries and 220 distinct optimizer classes** from the reviewed collection. [DP-PPS](dppps.md) and [TriP](trip.md) share one implementation. Choose a Python class below to see its reference, design decisions, example and tests.
+
+Install with `python -m pip install metamoo==0.3.0`. Copy the Python block from a method page into a script or download the [tagged examples](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/examples). Paths in the run commands are relative to the repository root.
 
 ## Reading the comparisons
 

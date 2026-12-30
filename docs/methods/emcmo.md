@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The IEEE abstract confirms the original and objective-only tasks. The snapshot tests donor survival under the recipient’s selection rule but hard-codes denominators 100 and 50. MetaMoo uses actual parent and offspring counts, and both transfers read the same pre-update populations. This prevents one task using the other’s just-updated parents. The variation is genetic as in the supplied code.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/emcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_emcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_emcmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/emcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_emcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_emcmo.py) · [Catalogue](index.md)

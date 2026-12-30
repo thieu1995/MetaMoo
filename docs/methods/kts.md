@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The supplied code indexes a fixed tail of the quality distribution. We clamp the window, handle zero variance explicitly and refit the constraint models in cooperative mode. The objective search uses the global Kriging predictions and the KTA2 sampling implementation. Both modes remove repeated sites prior to evaluation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/kts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_kts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_kts.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/kts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_kts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_kts.py) · [Catalogue](index.md)

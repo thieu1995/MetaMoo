@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The original method couples variable fitness and sparse masks. The MATLAB code retains dense latent rows for all probes. We evaluate probes in blocks and sample unused coordinates only for survivors. Feature ranks use constraint-aware sorting. As in the snapshot, better variables tend to enter the mask and worse ones tend to leave. If there are too few unique objective rows, we retain some repeats to fill the population.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/sparseea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_sparseea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_sparseea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sparseea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sparseea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sparseea.py) · [Catalogue](index.md)

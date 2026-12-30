@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The supplied Cheng et al. operator uses a zero mean, linear kernel and Gaussian observation noise of 0.01. We compute its rank-one posterior directly. Empty regions leave their slots unused. A remainder is distributed among the first regions so the population never exceeds the requested capacity. Coordinate sampling is capped at the problem dimension.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/immoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_immoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_immoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/immoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_immoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_immoea.py) · [Catalogue](index.md)

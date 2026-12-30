@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 Algorithm 4 draws from the union before the archive fills. The snapshot instead favors high violation in the main population and later indexes a permutation as if it were a density. We follow equation 8 and the discussion after it, choosing the larger k-th angle within each population after joint normalization. This resolves the reversed inequality in line 11 of the paper’s pseudocode. Odd sizes are supported with one child per sampled pair.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/bico.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_bico.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_bico.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/bico.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_bico.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_bico.py) · [Catalogue](index.md)

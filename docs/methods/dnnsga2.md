@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper samples competitors from the remaining population. The supplied tournament samples with replacement and can compare a parent to itself. Python excludes the incumbent and draws distinct opponents. It uses one full generation of children and carries objective crowding from the combined fronts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dnnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dnnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dnnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dnnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dnnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dnnsga2.py) · [Catalogue](index.md)

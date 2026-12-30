@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The paper describes adaptive weighting by linear programming. The supplied second LP uses multiples of absolute bounds, which can move directly to a box corner or invert a negative interval. This continuous implementation solves the linearized box subproblem analytically around the incumbent. Nonpositive cost columns are shifted for feasibility. A rejected step leaves the design unchanged.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/izui.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_izui.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_izui.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/izui.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_izui.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_izui.py) · [Catalogue](index.md)

@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The MATLAB code rounds the population upward to equalize groups and can change the evaluation budget. Here extra slots go to the first groups. The target box, edge midpoints, perturbation and inside/outside cases follow the two-stage design. Closest pairs are recomputed after each removal and zero ranges are safe. Intended for unconstrained real-valued problems.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/maoeard.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_maoeard.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_maoeard.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/maoeard.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_maoeard.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_maoeard.py) · [Catalogue](index.md)

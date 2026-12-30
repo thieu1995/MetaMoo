@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied model sorts negated distances, its vector selector indexes only the parent objectives, and the entropy routine assumes ten variables. Here local fits use nearest sites, both generations participate, and entropy uses every range-scaled coordinate. The distance-minus-entropy acquisition is minimized so smaller distances and higher entropy are rewarded. A finite kernel grid replaces DACE.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/esbceo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_esbceo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_esbceo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/esbceo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_esbceo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_esbceo.py) · [Catalogue](index.md)

@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The cellular method uses neighborhood competition and archive feedback. MATLAB silently rounds the population down to a square and accepts any child with an improvement in one objective when violations tie. Here we preserve the requested size and use local crowding to resolve incomparable parent and child pairs. The archive also includes initial nondominated solutions.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mocell.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mocell.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mocell.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mocell.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mocell.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mocell.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The publication identifies balanceable fitness estimation as the ranking mechanism. The eight weighting cases, randomized coefficients and extra guide-minus-memory velocity term were taken from the MATLAB algorithm description and checked structurally. Their numerical values have not been independently verified against the full article. The code avoids undefined scores at the ideal point, on constant objectives and with a singleton archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nmpso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nmpso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nmpso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nmpso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nmpso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nmpso.py) · [Catalogue](index.md)

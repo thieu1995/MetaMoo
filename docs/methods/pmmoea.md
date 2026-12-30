@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Both containment objectives and balanced bit exchanges follow the supplied implementation. Its independent draws from filtered upper and lower pools can form an incompatible pair. This port samples a compatible pair jointly, defines empty-set similarity and guards pure bit strings. It suppresses duplicate trials, so an epoch may evaluate fewer than half the population. For very wide supports it samples single-coordinate seeds to limit memory.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pmmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pmmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pmmoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pmmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pmmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pmmoea.py) · [Catalogue](index.md)

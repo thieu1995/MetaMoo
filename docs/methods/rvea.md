@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 We checked the translated objectives, angular penalty, and periodic range adaptation against the authors’ environmental selection and adaptation procedures. MATLAB may produce zero vectors for constant columns. We preserve the corresponding original scale, clamp angular roundoff and allow a one-member population to regenerate by mutation. MetaMoo uses an exact-size simplex design by default.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rvea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rvea.py) · [Catalogue](index.md)

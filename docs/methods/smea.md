@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Zhang et al. learn mating relationships on a latent grid. The supplied code changes the population size to fit a regular lattice. We generate an exact-size subset of the lattice, enforce one-to-one association and update using newly admitted designs. When all points are nondominated, we use the shared SMS-EMOA deletion rule with a scale-aware reference.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_smea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_smea.py) · [Catalogue](index.md)

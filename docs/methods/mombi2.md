@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 Algorithm 1 of the GECCO paper calls for per-objective variance across a window and a shared maximum in the high-variance case. The supplied file uses a one-step difference and a componentwise reset. MetaMoo follows the published window rule and uses safe denominators for axial weights and collapsed ranges.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mombi2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mombi2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mombi2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mombi2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mombi2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mombi2.py) · [Catalogue](index.md)

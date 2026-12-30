@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The [authors’ abstract](https://cir.nii.ac.jp/crid/1390009294937756800) describes response-surface estimation and alpha-shape support. MATLAB branches on installed toolboxes for RBF or kriging. Python consistently fits a regularized Gaussian RBF, using local fits beyond 256 unique samples. As in our VOV implementation the design uses a simplex grid or seeded sample. Candidate dominance filtering is blocked to bound memory. Degenerate triangulations fall back to the available rays.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_pfe.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_pfe.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_pfe.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_pfe.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_pfe.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_pfe.py) · [Catalogue](index.md)

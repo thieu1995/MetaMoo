@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The publication abstract confirms online geometric diversity assessment in MOEA/D. Projection ratios, the all-neighbors gate and the predictor follow the MATLAB helpers. An empty first generation leaves the predictor idle. A zero-to-zero projection has ratio one and a collapse from positive distance to zero is rejected. A single observation gives a constant forecast. These choices avoid undefined cosine, mean and least-squares calculations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_mrdl.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_mrdl.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_mrdl.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_mrdl.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_mrdl.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_mrdl.py) · [Catalogue](index.md)

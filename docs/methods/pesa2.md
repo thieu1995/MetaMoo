@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper describes selection on occupied hyperboxes followed by a draw within the chosen box. The MATLAB tournaments and repeated deletion from the fullest boxes implement this idea. We retain its generational update, initial full population and fixed bin count. Flat objectives map to bin zero. MetaMoo also takes constraint violation into account during front extraction.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pesa2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pesa2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pesa2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pesa2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pesa2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pesa2.py) · [Catalogue](index.md)

@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Both folders cite the same article by Ming et al. Comparing all five MATLAB files after removing comments, spaces and the class name gives identical executable statements. The shared implementation preserves that equivalence. This observation concerns the supplied versions only.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dppps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dppps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dppps.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dppps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dppps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dppps.py) · [Catalogue](index.md)

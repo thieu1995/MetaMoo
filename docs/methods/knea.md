@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The MATLAB tournament uses fixed 3–2–1 weights. Equations 1–3 instead weight neighbors by inverse deviation from their mean distance. This port uses the equations with a zero-deviation limit, pairwise dominance and the paper's initial radius and ratio. A greedy neighborhood keeps its best representative even if it is the last candidate. Least squares handles singular extreme matrices.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/knea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_knea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_knea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/knea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_knea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_knea.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper describes accumulated elite voting. The supplied recurrence remembers only the preceding front size, so this version tracks the cumulative number of elite observations. It retains the two 0.618-based transitions, normalizes the relative prior to avoid overflow and uses constrained sorting for the probes and environmental selection. Progress includes the initial probes.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mskea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mskea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mskea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mskea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mskea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mskea.py) · [Catalogue](index.md)

@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 Sun et al. separate convergence and diversity. The supplied subspace routine keeps the first variables by index after counting singular values. This implementation projects trials onto the learned principal directions, centers each variable, clips to its bounds and recomputes the moving scalarization for both parents and children. The per-line budgets are explicit. Use real-valued decision variables.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/maoeait.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_maoeait.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_maoeait.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/maoeait.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_maoeait.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_maoeait.py) · [Catalogue](index.md)

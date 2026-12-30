@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The authors’ abstract confirms adaptation across the Lp family. Exponent trials, perpendicular-distance selection and the decreasing schedule are based on the MATLAB source. That loop holds the ideal fixed over an entire sweep, so better children can give negative bases and invalid odd roots. We update the ideal before comparison, use scaled absolute norms and give flat objectives a unit denominator.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_pas.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_pas.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_pas.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_pas.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_pas.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_pas.py) · [Catalogue](index.md)

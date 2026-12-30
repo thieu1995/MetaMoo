@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 Chen et al. use local hyperplanes to guide selection. In the supplied routine the determinant check skips negative orientations and two neighbours are excluded by row number. This implementation checks rank, accepts either orientation and limits even an oversized set of preferred solutions to the requested population.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/hpaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_hpaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_hpaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/hpaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_hpaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_hpaea.py) · [Catalogue](index.md)

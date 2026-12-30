@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper and MATLAB both use the diagonal projection of a central point. MATLAB divides lower fronts by intercepts before subtracting an unscaled ideal. We translate first and apply the same scale to every front. The shared geometry helper uses distinct axis extremes, full precision, a linear fallback and an exponent cap of 20 for numerical stability.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/agemoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_agemoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_agemoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/agemoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_agemoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_agemoea.py) · [Catalogue](index.md)

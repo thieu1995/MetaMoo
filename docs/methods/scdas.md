@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The publication motivates solution-specific dominance areas without a user-supplied angle. MATLAB sets the axis offset to 0.01 and uses a trigonometric projection. Expanding the sine addition formula gives a comparison of perpendicular distance divided by axial gap. We use this equivalent comparison directly and its continuous extension at axis hits. Each original front is subdivided independently.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/scdas.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_scdas.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_scdas.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/scdas.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_scdas.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_scdas.py) · [Catalogue](index.md)

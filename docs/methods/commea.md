@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Local strength uses decision neighborhoods and the global front gates candidates for the local search. The supplied implementation only assigns its neighbor count on one selection branch. Here every branch returns valid mating scores, even on a collapsed population. The quarter-sized global batch rounds to the nearest positive integer and the diversity batch uses N evaluations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/commea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_commea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_commea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/commea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_commea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_commea.py) · [Catalogue](index.md)

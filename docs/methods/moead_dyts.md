@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Section 3.3 confirms the one-sided uniform move. The MATLAB reward counts every replacement, including ties. Equation 10 in section 3.4 requires strictly positive fitness improvement. The Python policy checks this before capped replacements, uses the same ideal for both scores and updates only the sampled operator.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_dyts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_dyts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_dyts.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_dyts.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_dyts.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_dyts.py) · [Catalogue](index.md)

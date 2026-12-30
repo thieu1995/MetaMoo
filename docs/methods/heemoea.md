@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The PCA threshold of 95%, swarm-selected features and untransformed view follow the supplied ensemble. We implement Gaussian RBF interpolation, clustered radial features and squared epsilon-insensitive kernel regression locally. This changes the MATLAB toolbox and LIBSVM defaults. The feature swarm uses centered pairwise distances, avoiding the scalar matrix norms in the supplied dependence code.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/heemoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_heemoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_heemoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/heemoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_heemoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_heemoea.py) · [Catalogue](index.md)

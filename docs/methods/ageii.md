@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Algorithms 1–3 increment the archive by one grid cell. MATLAB ranks floor-scaled coordinates but then tests the original objectives plus one and keeps multiple representatives per cell. We use one lower corner per cell and shift by epsilon in objective units. Mating retains rank i with probability 1/i, then compares crowding as in section 3.2. The approximation score assumes an unconstrained problem.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ageii.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ageii.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ageii.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ageii.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ageii.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ageii.py) · [Catalogue](index.md)

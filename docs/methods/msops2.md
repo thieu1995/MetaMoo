@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied VADS expression takes a dot product with unnormalized reciprocal weights and scales using infeasible competitors too. Equations 3 and 5 require valid competitors and a unit target. MetaMoo evaluates the ratios in log space, keeps the archive tournament aligned to the corresponding parent and penalizes positive residuals only. A least-violating guide supports an initially infeasible run.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/msops2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_msops2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_msops2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/msops2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_msops2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_msops2.py) · [Catalogue](index.md)

@@ -1,6 +1,6 @@
 # User guide
 
-Start with the [algorithm catalogue](methods/index.md) for working examples and implementation notes on the 0.3.0 development branch. [Compare MetaMoo and pymoo](results.md) on ZDT and DTLZ or explore the [nine algorithms added in 0.2.0](variants.md).
+Start with the [algorithm catalogue](methods/index.md) for working examples and implementation notes in MetaMoo 0.3.0. [Compare MetaMoo and pymoo](results.md) on ZDT and DTLZ or explore the [nine algorithms added in 0.2.0](variants.md).
 
 ## Model a problem
 
@@ -112,4 +112,4 @@ NSGA1 samples parents uniformly and uses elitist rank survival. NSGA2 uses binar
 
 - [Zitzler, Laumanns and Thiele, SPEA2 (2001)](https://www.research-collection.ethz.ch/entities/publication/f42ec779-578b-4233-82d6-4034fa9a44f4)
 - [Zhang and Li, MOEA/D (2007)](https://doi.org/10.1109/TEVC.2007.892759)
-- [Examples](https://github.com/thieu1995/MetaMoo/tree/dev/0.3.0/examples) · [Development](development.md) · [ChangeLog](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/ChangeLog.md)
+- [Examples](https://github.com/thieu1995/MetaMoo/tree/v0.3.0/examples) · [Development](development.md) · [ChangeLog](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/ChangeLog.md)

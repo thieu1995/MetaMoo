@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The source separates the working population from the returned archive and adapts Gaussian width using the projection of first-front points. Its unit-vector calculation can divide by zero if a direction ends at the starting point. Here zero vectors leave polynomial mutation active, and a singleton front has zero projected spread.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dgea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dgea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dgea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dgea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dgea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dgea.py) · [Catalogue](index.md)

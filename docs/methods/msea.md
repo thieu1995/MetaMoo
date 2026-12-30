@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The supplied incremental rank routine uses weak comparisons even for duplicates. MetaMoo recomputes constrained fronts after each accepted trial and explicitly skips equal cost and violation pairs. This retains the stage transitions and replacement tests at a higher sorting cost. Normalization stays fixed within the generation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/msea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_msea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_msea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/msea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_msea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_msea.py) · [Catalogue](index.md)

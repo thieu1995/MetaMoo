@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 Noel’s publication studies a single-objective hybrid. The weighted multiobjective extension and spectral step come from the supplied GPSOM. MATLAB indexes the first swarm when initializing every later guide. Here each group selects from its own first front by weighted cost. We use one-sided differences at bounds and descend total positive violation when infeasible. Zero curvature retains the previous step.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/gpsom.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_gpsom.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_gpsom.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/gpsom.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_gpsom.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_gpsom.py) · [Catalogue](index.md)

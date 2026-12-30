@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The 2005 paper and [2007 journal article](https://doi.org/10.1016/j.ejor.2006.08.008) motivate steady-state S-metric selection. We use the last-front rule and two-dimensional endpoint protection of the snapshot. Its incremental ranking can treat equal objectives as dominance. We recompute ranks, reject duplicate vectors first and add a strictly positive reference margin. Unlike the MATLAB sampling branch we compute three-dimensional contributions exactly.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/smsemoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_smsemoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_smsemoa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/smsemoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_smsemoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_smsemoa.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Algorithm 1 samples mates within the same group. The snapshot draws globally with probability 0.7, which can be requested with `global_rate=0.7`. The default follows the local rule. Algorithm 2 supports random completion of undersized groups. We retain the MATLAB time-dependent genetic operator and translate negative objective columns before angular association as suggested by the paper's nonnegativity assumption.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_m2m.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_m2m.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_m2m.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_m2m.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_m2m.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_m2m.py) · [Catalogue](index.md)

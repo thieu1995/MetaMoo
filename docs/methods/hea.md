@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The comparison ratio, rising threshold and angular coverage follow Liu et al. The supplied fill loop can reuse a selected index or exhaust all degrees. We mask covered indices and backfill by degree from the previous pool. Equal points are handled explicitly and constraints take precedence.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/hea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_hea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_hea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/hea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_hea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_hea.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Section II of Zhang and Li describes weighted sum, Tchebycheff and boundary intersection. MATLAB offers two extra Tchebycheff variants and defaults to PBI. Its cosine expression can divide by zero at the ideal point. We compute the projection and residual directly. Zero ranges use scale one. We floor Tchebycheff weights at 1e-6. MetaMoo retains N subproblems, using uniform weights in two dimensions and seeded simplex weights with axes otherwise, unless directions are supplied.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead.py) · [Catalogue](index.md)

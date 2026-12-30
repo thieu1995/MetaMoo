@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied classifier constructs a quadratic matrix of concatenated ordered decisions. Factoring its Gaussian kernel gives the same two-sided vote without storing those vectors. We use box scaling, treat tied pairs as neutral, maximize agreement when validation is reliable and reverse only on systematic disagreement. The supplied error variables mix accuracy and error. Each epoch selects one real trial.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pcsaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pcsaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pcsaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pcsaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pcsaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pcsaea.py) · [Catalogue](index.md)

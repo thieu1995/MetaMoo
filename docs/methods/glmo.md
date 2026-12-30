@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The [grouping paper](https://ieeexplore.ieee.org/document/7850214) and thesis describe a mutation operator, so this independent implementation installs it on MetaMoo engines. The supplied variant places the entire remainder in the last group. Here balanced groups differ in size by at most one and the count is capped by dimension.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/glmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_glmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_glmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/glmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_glmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_glmo.py) · [Catalogue](index.md)

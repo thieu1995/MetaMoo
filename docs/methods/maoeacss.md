@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied code selects the second parent whenever the first fails either criterion. Python breaks trade-offs randomly to remove ordering bias, then applies rank-dependent acceptance. The threshold rule uses lexicographically sorted neighbor angles with clipping for floating-point error. For negative objectives the scalar weights use translated costs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/maoeacss.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_maoeacss.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_maoeacss.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/maoeacss.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_maoeacss.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_maoeacss.py) · [Catalogue](index.md)

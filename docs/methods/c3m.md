@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The stage sequence, stability test and skipping rule follow the multistage design and supplied constraint-specific populations. The source relies on exact equality with 70% of the evaluation budget. We use a threshold crossing on epoch progress, count restarts and retain only feasible designs in the intermediate archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/c3m.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_c3m.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_c3m.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/c3m.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_c3m.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_c3m.py) · [Catalogue](index.md)

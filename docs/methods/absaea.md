@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The paper describes an adaptive acquisition function and an angle-to-APD switch. We use the snapshot’s cosine schedule and additive variance term, with range scaling for signed objectives. Its training subsampling draws both parts from the elite prefix. We sample the second part without replacement from the remaining observations. We also honor mu in place of the hard-coded five and exclude previously evaluated designs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/absaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_absaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_absaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/absaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_absaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_absaea.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The article describes partitioning objective space and keeping representatives for diversity. The projection divided by the 1.2 power of distance, 90% neighborhood selection and equal PSO/DE split follow the MATLAB implementation. The original ratio is undefined at the ideal point. Here an ideal point wins its region. We include random replacements in the ideal point history and schedule inertia by epoch.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mpsod.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mpsod.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mpsod.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mpsod.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mpsod.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mpsod.py) · [Catalogue](index.md)

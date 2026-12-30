@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The authors describe de-emphasizing angular neighbors after each selection. We use the MATLAB cosine-distance convention (one minus similarity), order of deferrals and exponential adjustment. Zero vectors have finite distances. For small populations we use at least one neighbor in mating, where the snapshot can sum an empty slice.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/onebyoneea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_onebyoneea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_onebyoneea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/onebyoneea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_onebyoneea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_onebyoneea.py) · [Catalogue](index.md)

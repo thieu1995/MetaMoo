@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The sharing-function discussion immediately following the paper’s worked example assigns complementary multipliers of 0.5 and 1.5 at equal proximity. MATLAB gives both members 0.5 in that case. We draw one winner per tied pair as specified by the authors. Range normalization treats constant columns as zero.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/bige.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_bige.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_bige.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/bige.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_bige.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_bige.py) · [Catalogue](index.md)

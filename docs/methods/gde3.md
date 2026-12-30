@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The trial comparison in Section 3 gives priority to the trial on objective equality. The MATLAB code follows this rule and recomputes crowding after each deletion. Its shared variation operator instead uses the target as base with replacement and an extra polynomial mutation. We retain the paper's three distinct donors and forced crossover coordinate, and ignore negative slack when ranking violations. This corrects the 0.2.0 treatment of equal trials and one-shot truncation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/gde3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_gde3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_gde3.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/gde3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_gde3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_gde3.py) · [Catalogue](index.md)

@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Section 2 uses top and bottom portions of the crowding order, fixed inertia 0.4 and unit acceleration coefficients. The MATLAB archive matches both tails but uses random acceleration, random inertia and polynomial mutation. The defaults here use the paper’s motion and a shrinking MOPSO mutation window. We follow MATLAB for batch archive updates, recomputing crowding after each removal, and replace personal bests only on strict improvement.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mopsocd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mopsocd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mopsocd.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mopsocd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mopsocd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mopsocd.py) · [Catalogue](index.md)

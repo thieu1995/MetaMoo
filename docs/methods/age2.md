@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The existing MetaMoo class and the [author’s artifact](https://zenodo.org/records/6462859) use Newton–Raphson and geodesic distance. The MATLAB helper projects a chord midpoint to approximate the arc. We retain that approximation, rescale rows before exponentiation to prevent underflow and guard singular fits. All fronts share normalized units. MATLAB uses raw distances on later fronts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/age2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_age2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_age2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/age2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_age2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_age2.py) · [Catalogue](index.md)

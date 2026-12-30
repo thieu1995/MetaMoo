@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The authors identify VSSPS, S-SBX and S-PM. We use contiguous stripes of varying widths, wrapping at the dimension boundary without the snapshot’s gap filling. The MATLAB swap routine indexes scalar bounds by variable positions. We exchange a random fraction of mismatches directly. Sampling is masked before evaluation and a final odd child is handled without changing the budget.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/snsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_snsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_snsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/snsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_snsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_snsga2.py) · [Catalogue](index.md)

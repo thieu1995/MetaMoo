@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The paper describes competitive acceleration and mutual learning. The adaptive epsilon rule, shared random sign for acceleration and crossover-based cooperative updates follow the MATLAB operators. We use epoch progress for the schedule, preserve velocities by survivor identity and give new genetic candidates zero velocity. The snapshot can return an empty population before finding feasibility. MetaMoo keeps the competitive population available in this case.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/cmocso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_cmocso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_cmocso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmocso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmocso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmocso.py) · [Catalogue](index.md)

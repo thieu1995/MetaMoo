@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 He et al. reformulate variable analysis as two-objective mask search. The supplied binary operator produces twice as many rows as its scoring loop processes. We evaluate both children, count all probes and handle empty masks. Noise is anchored to the lower bound for nonzero decision ranges. MOEA/D weights scale with the current objective range.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lerd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lerd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lerd.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lerd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lerd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lerd.py) · [Catalogue](index.md)

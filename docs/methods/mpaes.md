@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Figures 1 and 2 combine a local history, a global archive and crowding tests. The MATLAB archive test uses non-strict inequalities in both directions and can miss dominance on tied coordinates. We use Pareto dominance with deduplication and recompute grid occupancies for the final archive tournament. Local moves use the configured MetaMoo mutator, which defaults to polynomial mutation on continuous problems.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mpaes.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mpaes.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mpaes.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mpaes.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mpaes.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mpaes.py) · [Catalogue](index.md)

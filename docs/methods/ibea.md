@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Zitzler and Künzli define a single maximum absolute indicator for adaptive scaling. The MATLAB routine computes column-specific maxima but uses the removed row's index into that vector to update every column. Those two operations can disagree. We use one scale, exclude self-contributions and aggregate in log space. Constant objectives contribute zero. Binary tournament winners have smaller log loss.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ibea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ibea.py) · [Catalogue](index.md)

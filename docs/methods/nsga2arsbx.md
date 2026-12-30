@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The article motivates adaptive recombination for rotated problems. We follow the snapshot’s logistic adaptation, covariance basis, SBX distribution index 2 and polynomial mutation. Rounding two independent pair counts can give more or fewer than N children. We allocate pairs once and trim one final child when N is odd. Inverse projection precedes bounded mutation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nsga2arsbx.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nsga2arsbx.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nsga2arsbx.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nsga2arsbx.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2arsbx.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nsga2arsbx.py) · [Catalogue](index.md)

@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied conflict test checks whether a coordinate has both positive and negative objective derivatives. This is retained with a zero-conflict guard. Failed searches restart from the archive, clearing conjugate history. Constraint restoration uses the sum of gradients of violated residuals. All gradient probes and line-search trials are counted.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mocgde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mocgde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mocgde.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mocgde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mocgde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mocgde.py) · [Catalogue](index.md)

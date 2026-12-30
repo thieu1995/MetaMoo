@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied main loop only computes mating ranks before entering the evolutionary loop. This implementation carries updated restricted ensemble ranks with the survivors, so the next tournament uses the current individuals. Positive floors on axial weights prevent zero denominators.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/efrrr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_efrrr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_efrrr.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/efrrr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_efrrr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_efrrr.py) · [Catalogue](index.md)

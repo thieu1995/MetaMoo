@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The GECCO paper motivates local Kriging and an augmented achievement scalarizing function. In MATLAB the constraint flag can only become true for a single observation, and the residual sign convention conflicts with MetaMoo. We explicitly penalize positive residuals above the worst feasible scalar value and permit a fully infeasible training subset. Distances use the observed ideal as origin. A near repeat triggers maximin infill.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/multiobjectiveego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_multiobjectiveego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_multiobjectiveego.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/multiobjectiveego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_multiobjectiveego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_multiobjectiveego.py) · [Catalogue](index.md)

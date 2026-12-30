@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied SSCEA code calls VariableClustering without a local definition. The matching routine in LMEA supplies the response analysis, now shared by both implementations. We retain the growing indicator archive and angular diversity selection described by Liu et al., map extreme indices back to the complete front and fall back to the other subspace when one is empty.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/sscea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_sscea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_sscea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sscea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sscea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sscea.py) · [Catalogue](index.md)

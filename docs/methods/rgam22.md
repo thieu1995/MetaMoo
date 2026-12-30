@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The aggregate constraint variant in Deb et al. and the supplied code both sum normalized positive residuals before model fitting. A constraint with no variation contributes zero. The training population, screening of repeated sites and archive follow the M1-2 implementation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rgam22.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rgam22.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rgam22.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rgam22.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rgam22.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rgam22.py) · [Catalogue](index.md)

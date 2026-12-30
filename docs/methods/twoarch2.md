@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper separates convergence and diversity into two archives. The MATLAB convergence update normalizes contributions by destination column at initialization but by deleted row during removal. We retain column normalization throughout. Fractional distance comparisons omit the monotone final root. We generate exactly N children per operator, including for odd N.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/twoarch2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_twoarch2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_twoarch2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/twoarch2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_twoarch2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_twoarch2.py) · [Catalogue](index.md)

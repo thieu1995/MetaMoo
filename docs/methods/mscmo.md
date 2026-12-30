@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Ma et al. rank constraints by estimated difficulty. The supplied implementation can remain at zero active constraints when the hardest one is already satisfied and can divide by zero on flat columns. We always activate the first available constraint after restarting, normalize safely and fill a short feasible archive by directional occupancy.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mscmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mscmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mscmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mscmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mscmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mscmo.py) · [Catalogue](index.md)

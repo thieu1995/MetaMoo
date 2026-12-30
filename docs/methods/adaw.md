@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Sections 3.2–3.6 agree with the two niche radii in the snapshot. Its admission test accepts any equality and its mode operation checks only one duplicate group. MetaMoo applies the objective-sum tie break in equation 4 and compares the worst weights across all groups tied for maximum multiplicity as specified after equation 7. A singleton archive has no measurable niche radius and skips adaptation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/adaw.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_adaw.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_adaw.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/adaw.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_adaw.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_adaw.py) · [Catalogue](index.md)

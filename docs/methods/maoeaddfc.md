@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The MATLAB boundary test compares already shifted coordinates to the original ideal. This can divide by zero on translated problems. Python evaluates the equivalent reciprocal sum with an explicit boundary limit. It preserves the inverse-weight lottery and uses a guarded intercept fit for singular fronts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/maoeaddfc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_maoeaddfc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_maoeaddfc.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/maoeaddfc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_maoeaddfc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_maoeaddfc.py) · [Catalogue](index.md)

@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The supplied NSGA-II-DTI calls a problem-specific perturbation function outside its folder. We provide Latin hypercube sampling inside the intersection of a bounded neighborhood and the decision box. The means of signed residuals are taken before the violation test, as in the MATLAB helper. Each nominal evaluation and every probe is charged once, and retained parents keep their estimates.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nsga2dti.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nsga2dti.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nsga2dti.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nsga2dti.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2dti.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nsga2dti.py) · [Catalogue](index.md)

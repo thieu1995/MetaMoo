@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper introduces adaptive angular niches. We follow the MATLAB sum-distance criterion and conditional range scaling. The angle order statistic is taken over unique nearest angles as in the source, excluding self-pairs. A positive floor handles coincident directions. Rounded duplicates are removed when enough distinct survivors remain, preserving the requested size even on constant objectives.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nsga2sdr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nsga2sdr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nsga2sdr.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nsga2sdr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nsga2sdr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nsga2sdr.py) · [Catalogue](index.md)

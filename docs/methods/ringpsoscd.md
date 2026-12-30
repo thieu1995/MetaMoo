@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 In Figure 3 the decision-space boundary receives twice its normalized nearest gap. The MATLAB helper applies the objective boundary rule to both spaces. We implement the separate rules, give constant coordinates zero contribution and deduplicate by decision vector. Following the paper’s pseudocode we rebuild neighborhoods from current personal archives after each move. This includes the final offspring, which can be missing from the snapshot’s last neighborhood output.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ringpsoscd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ringpsoscd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ringpsoscd.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ringpsoscd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ringpsoscd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ringpsoscd.py) · [Catalogue](index.md)

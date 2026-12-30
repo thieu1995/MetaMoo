@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The original selection procedure compares changes in the number of inactive fixed vectors. It uses average predictive standard deviation for exploration, while the supplied code averages variances. We follow the paper and count actual insertions when shrinking the training set. The Gaussian models use a linear trend when identifiable and likelihood selection over isotropic scales instead of DACE’s continuous anisotropic fit. Duplicate training sites are merged.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/krvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_krvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_krvea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/krvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_krvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_krvea.py) · [Catalogue](index.md)

@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied algorithm uses projected distances and recomputes the enhanced IGD effect after each deletion. Its mating loop subtracts the runner-up distance where the environmental loop adds it. Both Python phases use the actual indicator after removal, including the change in the set of noncontributors. A missing feasible archive falls back to violation tournaments. Constant coordinates use unit scale.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/armoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_armoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_armoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/armoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_armoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_armoea.py) · [Catalogue](index.md)

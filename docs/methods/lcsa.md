@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Zille describes a linear combination search. The supplied code implements separate branches for SMPSO and both NSGA variants. Python reuses the MetaMoo solvers in both spaces with a fixed basis per block. It counts a complete interval of ordinary generations before the first block, restores the original decision vectors at exchange and keeps swarm velocity state separate.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lcsa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lcsa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lcsa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lcsa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lcsa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lcsa.py) · [Catalogue](index.md)

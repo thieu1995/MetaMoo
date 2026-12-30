@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The three populations and overlap-dependent penalization follow Ming et al. The supplied final phase can set epsilon to zero without enabling the pull comparisons. The shared PPS engine explicitly enters pull at its cutoff. The penalty exponent is bounded for stability and schedules use generation fractions.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/trip.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_trip.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_trip.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/trip.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_trip.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_trip.py) · [Catalogue](index.md)

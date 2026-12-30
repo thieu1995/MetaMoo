@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The source implements the local principal-component model in Zhang et al. Its volume normalization is undefined if every cluster collapses. Here volumes fall back to equal weights, subspaces are capped at the decision dimension and the SVD residual replaces a full covariance eigendecomposition.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rmmeda.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rmmeda.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rmmeda.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rmmeda.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rmmeda.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rmmeda.py) · [Catalogue](index.md)

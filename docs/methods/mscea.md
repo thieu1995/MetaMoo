@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Zhang et al. analyze helper-problem selection. The two branches in the source use the objective matrix or shifted density depending on how many candidates pass the current limits. We compute the exponential schedule in normalized time, keep separate delays and fall back to the primary front when the feasible archive is empty.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mscea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mscea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mscea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mscea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mscea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mscea.py) · [Catalogue](index.md)

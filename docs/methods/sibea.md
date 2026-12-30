@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Section 4 of the paper ranks by the number of dominators and recomputes loss after every deletion. The supplied code uses nondomination levels and sorts losses just once. We follow the repeated deletion and random tie rule. Because removing a maximum-rank point cannot remove a dominator of a surviving point, complete lower ranks can be retained directly.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/sibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_sibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_sibea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sibea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sibea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sibea.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The authors’ method combines vector-angle association and replacement. We use the threshold and neighborhood check in the MATLAB source. Its initial union of extremes and low-sum points can exceed N on small populations. Python caps the seed set, uses normalized coordinates consistently and locks already accepted earlier fronts.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/vaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_vaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_vaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/vaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_vaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_vaea.py) · [Catalogue](index.md)

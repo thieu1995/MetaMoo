@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Equation 11 and section 3.1 prescribe ceiling quotas and twice the largest interior crowding distance for boundaries. MATLAB applies this rule, with uniform weights for all-infinite crowding. We include a fallback for zero total distance as well. Each clone mates with a random active antibody, with mutation independent of fitness.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nnia.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nnia.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nnia.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nnia.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nnia.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nnia.py) · [Catalogue](index.md)

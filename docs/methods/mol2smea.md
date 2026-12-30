@@ -31,8 +31,8 @@ if __name__ == "__main__":
 
 ## Reference and implementation review
 
-[S. Si, X. Zhang, Y. Tian, S. Yang, L. Zhang, and Y. Jin, Linear Subspace Surrogate Modeling for Large-Scale Expensive Single/Multiobjective Optimization, IEEE Transactions on Evolutionary Computation, 2025](https://doi.org/10.1109/TEVC.2023.3319640).
+[L. Si, X. Zhang, Y. Tian, S. Yang, L. Zhang, and Y. Jin, Linear Subspace Surrogate Modeling for Large-Scale Expensive Single/Multiobjective Optimization, IEEE Transactions on Evolutionary Computation, 2025](https://doi.org/10.1109/TEVC.2023.3319640).
 
 The supplied candidate selector slices an empty objective block after appending uncertainty. We keep predictions and uncertainty separate, intersect lines with the box analytically and select a novel lower-confidence trial per sector. MetaMoo's Gaussian strategy updates from scalarized local rankings. Initial size is configurable, including the paper-style twice-dimension design.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mol2smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mol2smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mol2smea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mol2smea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mol2smea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mol2smea.py) · [Catalogue](index.md)

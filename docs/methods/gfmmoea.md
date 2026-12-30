@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The generic model and the two selection terms match Tian et al. The supplied radial gradient iteration accepts updates using a population-wide error. Here each nonzero ray is intersected independently by bisection. Bounded least squares keeps parameters positive, the ideal maps to itself and protection of extremes relaxes if they alone exceed the capacity.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/gfmmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_gfmmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_gfmmoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/gfmmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_gfmmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_gfmmoea.py) · [Catalogue](index.md)

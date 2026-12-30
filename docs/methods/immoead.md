@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The clustering and post-generation assignment to scalar subproblems match the supplied Farias and Araujo variant. We update the ideal from the complete batch before matching. The common inverse operator uses an analytic linear-kernel posterior and the shared decomposition engine keeps a bounded archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/immoead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_immoead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_immoead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/immoead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_immoead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_immoead.py) · [Catalogue](index.md)

@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The paper abstract describes dynamic problem transformation for crossing infeasible regions. MATLAB supplies the exponential schedule and the two selection cases. We evaluate it in terms of epoch fraction to avoid an ill-conditioned intermediate division, set the final boundary exactly to zero and use MetaMoo’s guarded hyperplane fit. A constraint with no initial violation gets a unit scale as in the snapshot.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dcnsga3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dcnsga3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dcnsga3.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dcnsga3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dcnsga3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dcnsga3.py) · [Catalogue](index.md)

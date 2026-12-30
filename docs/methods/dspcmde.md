@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The two rankings and dynamic preference follow Yu et al. In one supplied mutation branch the second donor remains in the candidate list when the third is drawn. We exclude the target and sample three distinct donors without replacement. At least one mutant coordinate enters binomial crossover.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dspcmde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dspcmde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dspcmde.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dspcmde.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dspcmde.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dspcmde.py) · [Catalogue](index.md)

@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The reference generation and distance-based selection reflect the paper's adaptive clustering design. The MATLAB loop assumes that a maximum cluster count always yields that count. SciPy's Ward tree is cut by count and means are taken only for occupied groups. Flat objectives normalize to zero. Secondary sampling uses the supplied group-size threshold of three.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/camoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_camoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_camoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/camoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_camoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_camoea.py) · [Catalogue](index.md)

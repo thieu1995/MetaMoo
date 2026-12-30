@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The authors describe pairwise learning in the current swarm. The ten-leader cutoff, coordinate-wise acceleration and lexicographic nearest-neighbor deletion come from the MATLAB operators. Its fixed ten indices can overrun small swarms. We cap the pool, define a right angle for zero vectors and use unit scale for flat first-front columns.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/cmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_cmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_cmopso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmopso.py) · [Catalogue](index.md)

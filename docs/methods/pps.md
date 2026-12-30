@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 Fan et al. use a change threshold of 0.001 and decay rate 0.1 in the paper. The supplied MATLAB file uses 0.1 and 0.05 respectively. It can stay in push after the cutoff if the threshold was never reached. We use the published threshold and decay by default, retain a fractional cutoff for different budgets, and force pull by the cutoff. Magnitudes in the change denominator handle negative costs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pps.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pps.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pps.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pps.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The supplied search reformulates decision vectors as lengths from opposite bounds and maximizes hypervolume against the population's worst costs. Python uses explicit counts of reduced generations, handles anchor points on the bounds and excludes infeasible designs from the volume. The final search uses constrained Pareto ranks and crowding. All decoded designs count toward the budget.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lsmof.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lsmof.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lsmof.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lsmof.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lsmof.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lsmof.py) · [Catalogue](index.md)

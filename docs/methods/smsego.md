@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper motivates the model-assisted S-metric and lower confidence bounds. We retain the snapshot’s epsilon schedule and use a configurable confidence multiplier (default 1.96). Its special two-dimensional endpoint formula can include area already covered. We subtract the exact overlap, treat weakly dominated points consistently, and add a positive margin to the reference point even when all costs are negative.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/smsego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_smsego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_smsego.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/smsego.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_smsego.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_smsego.py) · [Catalogue](index.md)

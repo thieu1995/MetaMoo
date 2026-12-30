@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Qin et al. propose expected improvement of a performance indicator. The supplied implementation can repeatedly nominate an existing point, and identical outcomes leave the spacing term infinite. We filter known sites before infill, set missing spacing to zero and use the deterministic improvement limit at zero predictive variance.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/emmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_emmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_emmoea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/emmoea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_emmoea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_emmoea.py) · [Catalogue](index.md)

@@ -34,4 +34,4 @@ if __name__ == "__main__":
 
 Gupta et al. use factorial ranks, assortative mating and task inheritance. The supplied code stores the skill factor as the last decision. Here task identity is separate from the normalized genes so neither crossover nor repair can overwrite it. Each offspring is evaluated on its inherited task only and constrained selection takes place within tasks.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/momfea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_momfea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_momfea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/momfea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_momfea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_momfea.py) · [Catalogue](index.md)

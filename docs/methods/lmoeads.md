@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Qin et al. use directed sampling and two stages of reproduction. We retain the two-thirds occupancy switch, one winner per occupied region in decomposition mode and duplicate filtering before each offspring evaluation. Zero-length rays remain at their bound. Both passes use the library's bounded crossover and mutation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lmoeads.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lmoeads.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lmoeads.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lmoeads.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lmoeads.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lmoeads.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The proceedings citation identifies the decision-space uniformity method. The exact weighting and initial pair here follow the supplied routine. Its nearest-neighbour search includes unfilled zero rows in the selected matrix. We restrict distances to actual survivors and mask the diagonal when choosing the first pair.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dwu.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dwu.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dwu.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dwu.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dwu.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dwu.py) · [Catalogue](index.md)

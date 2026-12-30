@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The clustering, sign-change detection, alternating convergence and distribution steps follow Zhang et al. We use seeded clustering, bounded polynomial mutation and explicit handling of constant objective columns. Distribution updates are skipped for empty position sets. When all variables are positional, only distribution search runs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lmea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lmea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lmea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lmea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lmea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lmea.py) · [Catalogue](index.md)

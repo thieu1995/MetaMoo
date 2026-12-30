@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied code generates NGoal vectors but retains only N after selection. Python preserves the configured goal count independently of population size. A range-based margin avoids reversed sampling bounds with negative costs. The archive uses MetaMoo's normalized nearest-neighbor truncation and only contains nondominated solutions.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/piceag.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_piceag.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_piceag.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/piceag.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_piceag.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_piceag.py) · [Catalogue](index.md)

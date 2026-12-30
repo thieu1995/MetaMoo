@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The radar projection, cell-first tournaments and quadratic convergence schedule follow the supplied approach. New children can improve on the old ideal, so the split uses an updated lower bound. Zero-mass points project to the center. Axis extremes only fill available slots, avoiding population growth when many axes compete for the last slot.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rsea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rsea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rsea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rsea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rsea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rsea.py) · [Catalogue](index.md)

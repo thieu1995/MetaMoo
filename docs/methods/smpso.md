@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The snapshot implements the paper’s constriction and half-range cap, including 0.001 boundary damping and a 15% mutation gate. We retain its positive constriction magnitude, independent particle gates and preference for a new personal best on incomparable costs. MetaMoo collapses duplicate objective vectors in the repository and considers feasibility.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/smpso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_smpso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_smpso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/smpso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_smpso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_smpso.py) · [Catalogue](index.md)

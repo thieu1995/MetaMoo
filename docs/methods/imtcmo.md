@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 The improved framework adds two differential strategies to [MTCMO](mtcmo.md). We retain the supplied discrete scale and crossover pools, cap the ten-neighbour list to exclude the base, support odd populations and update the ideal of each task separately. The relaxation follows epoch progress with two initial populations.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/imtcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_imtcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_imtcmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/imtcmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_imtcmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_imtcmo.py) · [Catalogue](index.md)

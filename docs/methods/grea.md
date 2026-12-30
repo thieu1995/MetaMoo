@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper’s three-level ordering and penalties M+2 for the same cell, M for grid dominance and up to M−1 for neighbors agree with the MATLAB routines. We propagate the largest neighbor penalty to grid-dominated points and give constant objective columns zero cell offset. The original population order is independent of tournament outcome categories.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/grea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_grea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_grea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/grea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_grea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_grea.py) · [Catalogue](index.md)

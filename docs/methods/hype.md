@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper’s order-dependent coefficients agree with the supplied CalHV routine. MATLAB’s initial maximum times 1.2 can exclude all points in a negative objective. The default here adds a range-based margin at initialization and expands it when needed. A supplied reference stays fixed. Sampling is blocked to limit working memory.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/hype.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_hype.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_hype.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/hype.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_hype.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_hype.py) · [Catalogue](index.md)

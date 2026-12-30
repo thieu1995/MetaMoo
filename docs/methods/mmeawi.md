@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The source masks the objective matrix twice during archive pruning and keeps deleted decision neighbors. MetaMoo recomputes both sets over the remaining entries. Weighted indicator losses are also updated over surviving candidates, with constant decision ranges and zero indicator columns guarded. Distinct decisions at equal cost remain in the archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mmeawi.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mmeawi.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mmeawi.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mmeawi.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mmeawi.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mmeawi.py) · [Catalogue](index.md)

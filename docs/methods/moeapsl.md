@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The reference separates variable supports from latent decisions and learns only the changing mask columns. We train with minibatch-free CD-1 and a standardized denoising network using Adam. Bounded SBX works in latent coordinates and direct coordinates. Each child chooses its route independently, so odd population sizes are supported.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moeapsl.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moeapsl.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moeapsl.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moeapsl.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moeapsl.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moeapsl.py) · [Catalogue](index.md)

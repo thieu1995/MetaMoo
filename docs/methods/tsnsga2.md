@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The article specifies a convergence phase followed by level-based diversity selection. MATLAB implements the first stage with the same PBI comparison used in RPD-NSGA-II. Its second stage checks the row count of a row vector, so it can accidentally admit every level. We count candidates, keep ties at the cutoff and rescale after each direction as in the snapshot. The level intervals start at the ideal.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/tsnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_tsnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_tsnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/tsnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_tsnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_tsnsga2.py) · [Catalogue](index.md)

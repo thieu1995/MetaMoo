@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Li and Zhang's Steps 2.1–2.5 use the target as the DE base, add mutation, then randomly reset invalid coordinates. The MATLAB operator clips before bounded mutation. The Python default follows the paper's mutation and random reset. A supplied repairer overrides the reset, and a supplied mutator overrides polynomial perturbation. As in the snapshot the donor set can contain the target.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_de.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_de.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_de.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_de.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_de.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_de.py) · [Catalogue](index.md)

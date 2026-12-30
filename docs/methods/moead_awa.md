@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The article abstract confirms the geometric initialization and periodic redistribution. The distance-product rule and allocation schedule follow the MATLAB source. That loop retains only the last offspring batch, leaves stale neighbor indices after moving weights and can divide by zero at the ideal. We collect all five batches, rebuild neighborhoods and utility baselines, and floor denominators. Adjustments occur at epoch boundaries, after at least the specified interval.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_awa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_awa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_awa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_awa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_awa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_awa.py) · [Catalogue](index.md)

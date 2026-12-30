@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied implementation separates constant masks and groups mixed coordinates by their Jaccard distance to a balanced column. We follow its CPU path with vectorized reductions, preserving score-to-mask alignment. Zero unions and batches with only one variation type have explicit handling. No GPU runtime is needed.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/slmea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_slmea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_slmea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/slmea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_slmea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_slmea.py) · [Catalogue](index.md)

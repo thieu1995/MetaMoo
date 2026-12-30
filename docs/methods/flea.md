@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The MATLAB routine has both neighbourhoods and the angle-penalized reference selection of Li et al. Rounding both local quotas upward can give a negative number of global trials. We cap their combined quota and sample exactly `pop_size` trials. The example exercises the method on a small problem and makes no million-dimensional performance claim.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/flea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_flea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_flea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/flea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_flea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_flea.py) · [Catalogue](index.md)

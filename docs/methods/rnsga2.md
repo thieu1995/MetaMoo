@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper orders Pareto-incomparable candidates by relative closeness. We reproduce the snapshot’s linear reduction of the threshold, front-local crowding and best rank across points. Within each eligible Pareto set, we keep distances within the threshold of its nearest member, then reconsider deferred members. Flat objective spans and zero distance ranges remain finite. This implements r-dominance, distinct from Deb’s reference-point niching.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rnsga2.py) · [Catalogue](index.md)

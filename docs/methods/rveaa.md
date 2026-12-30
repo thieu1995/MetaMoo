@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Section VI and Algorithm 4 describe preserving occupied exploratory vectors and regenerating empty ones in the translated objective range. We retain MATLAB’s angular truncation and filter by constrained dominance to avoid losing feasible points to infeasible dominators. We normalize regenerated vectors and use positive fallback spans when objectives collapse.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rveaa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rveaa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rveaa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rveaa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rveaa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rveaa.py) · [Catalogue](index.md)

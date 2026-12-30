@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The iterative update in Takagi et al. resamples the largest predicted gap after every true evaluation. The MATLAB loop tests the size of a population object against a global budget. Here an explicit epoch counts one new evaluation. Data input, signed costs, exact-size direction set and radial model use the [SMOA](smoa.md) conventions.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ismoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ismoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ismoa.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ismoa.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ismoa.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ismoa.py) · [Catalogue](index.md)

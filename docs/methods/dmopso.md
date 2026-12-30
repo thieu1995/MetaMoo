@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Equation 5 of the GECCO paper really does center the normal distribution on half the difference of the two positions. We keep this unusual convention. MATLAB omits the shuffle in step 2 and leaves stale personal memory at restarts. We shuffle guides and clear velocity, age and memory on restart. Like the snapshot, we update the ideal point in batches, and allocate each candidate index to at most one direction.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dmopso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dmopso.py) · [Catalogue](index.md)

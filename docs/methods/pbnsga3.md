@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The paper presents a generic bi-indicator framework and studies a reference-vector instantiation. The snapshot instantiates it with NSGA-III. Both indicator distances are measured after joint normalization. We reuse MetaMoo’s Kriging, intercept normalization and niche selector, exclude previously evaluated designs before the indicator sort and sample one replacement if none remain. Only true evaluations reach the public archive.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pbnsga3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pbnsga3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pbnsga3.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pbnsga3.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pbnsga3.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pbnsga3.py) · [Catalogue](index.md)

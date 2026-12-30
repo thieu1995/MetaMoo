@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper defines a preference class from comparison with a reference point. MATLAB adds a fixed 10¹⁰ penalty to the other group. We order the groups directly so preference works at large scales without loss of precision. Feasibility takes precedence. Internal costs and the supplied point both respect maximization flags.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/gnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_gnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_gnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/gnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_gnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_gnsga2.py) · [Catalogue](index.md)

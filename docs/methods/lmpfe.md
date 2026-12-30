@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied allocation routine starts with no assigned rows and tests only previously assigned rows, effectively using the nearest center alone. Here a point first considers covering regions, falling back to the nearest center. Local exponents use bounded least squares. Ray intersections use bisection and the spacing calculation tolerates one neighbor. Unsplit coincident groups need fewer models.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/lmpfe.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_lmpfe.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_lmpfe.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/lmpfe.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_lmpfe.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_lmpfe.py) · [Catalogue](index.md)

@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper assigns particles to scalar subproblems and combines multiple searches. The supplied implementation samples the global guide with `size(Archive,1)`. For a row of solutions that expression always returns one. We sample all archive positions uniformly. PBI distances use an explicit perpendicular residual to avoid square roots of negative roundoff. The initial direction classification and motion coefficients follow the snapshot.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/mmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_mmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_mmopso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/mmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_mmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_mmopso.py) · [Catalogue](index.md)

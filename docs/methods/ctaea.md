@@ -49,4 +49,4 @@ if __name__ == "__main__":
 
 Algorithms 1–5 specify angular association, inverse Chebyshev scoring and restricted mating. MATLAB computes the second parent’s probability within CA alone, and an infeasible pair can return a third individual. We use the CA share of the combined population that is nondominated, and break tournament ties within the drawn pair. Only the diagonal is masked when measuring neighbor distance, so equal points can be pruned.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ctaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ctaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ctaea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ctaea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ctaea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ctaea.py) · [Catalogue](index.md)

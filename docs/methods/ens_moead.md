@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The article metadata and the [CEC tutorial, slides 113–115](https://cec2017.org/files/tutorials/DEET.pdf#page=113) support per-subproblem sampling and success probabilities. MATLAB resets counts at block boundaries and can divide by zero for unused sizes. MetaMoo uses a rolling learning window, uniform fallback if no size succeeded, and a small probability floor. Explicit sizes must fit the population.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/ens_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_ens_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_ens_moead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/ens_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_ens_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_ens_moead.py) · [Catalogue](index.md)

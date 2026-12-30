@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Algorithm 1 of the CEC paper minimizes delta over candidate additions, matching the supplied reduction logic. The snapshot computes hypervolume loss once on a reduced splitting front. MetaMoo applies SIBEA’s iterative loss update in the selected subspace. Reusing a weak dominance mask avoids rebuilding each candidate’s full comparison tensor.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/sibea_kemoss.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_sibea_kemoss.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_sibea_kemoss.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sibea_kemoss.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sibea_kemoss.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sibea_kemoss.py) · [Catalogue](index.md)

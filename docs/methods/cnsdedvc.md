@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The variance test and the 10 to 2 subgeneration schedule come from the supplied implementation. This continuous adaptation uses uniform perturbations clipped to problem bounds in place of the scheduling problem's disturbance model. Every probe is counted. The robustness residual augments any user constraints. Reported costs are nominal.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/cnsdedvc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_cnsdedvc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_cnsdedvc.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cnsdedvc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cnsdedvc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cnsdedvc.py) · [Catalogue](index.md)

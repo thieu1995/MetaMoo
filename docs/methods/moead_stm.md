@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The MATLAB selection agrees with equations 5–7 and Algorithm 3 on the two preference orders. It can draw three parents from a neighborhood of size two, and its utility update depends on a rounded evaluation count. MetaMoo enforces the sample size, updates utility on a subgeneration clock and resolves tied offers in queue order. Like the supplied code it defaults to inverse Tchebycheff and uses the preceding population to estimate the nadir. Zero ranges have unit scale.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_stm.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_stm.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_stm.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_stm.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_stm.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_stm.py) · [Catalogue](index.md)

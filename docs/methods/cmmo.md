@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The supplied helper compares both directions to positive epsilon, so swapping two rows may reverse the outcome. Here dominance requires a margin in the improving direction, symmetrically. Decision density leads both mating tournaments and crowding is evaluated in the two relevant spaces. Integer batch sizes preserve the total offspring budget for odd N.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/cmmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_cmmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_cmmo.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmmo.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmmo.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmmo.py) · [Catalogue](index.md)

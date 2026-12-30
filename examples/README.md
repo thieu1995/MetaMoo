@@ -19,6 +19,11 @@ python examples/algorithms/exam_nsga2.py
 | Search five objectives | [NSGA-III](algorithms/exam_nsga3.py) | Change `n_objs`, population size and reference divisions together |
 | Use a small evaluation budget | [ParEGO](algorithms/exam_parego.py) | Count initial designs and infill separately from predictions |
 | Batch expensive evaluations | [EDN-ARMOEA](algorithms/exam_ednarmoea.py) | Check that only actual observations reach the archive |
+| Forecast the front | [OSP-NSDE](algorithms/exam_ospnsde.py) | Check `solver.forecasts` alongside `solver.nfe_counter` to see the cost of local search |
+| Learn sparse masks | [MOEA-PSL](algorithms/exam_moeapsl.py) | Compare the final `solver.rho` with its initial value of 0.5 |
+| Share variation across variables | [GLMO](algorithms/exam_glmo.py) | Change `grouping` between `ordered`, `consecutive` and `random` |
+| Model expensive constraints | [MGSAEA](algorithms/exam_mgsaea.py) | Print `solver.modes` to see when constraint predictions begin |
+| Compare archive sampling rules | [KTA2](algorithms/exam_kta2.py) | Check the sizes of the convergence and diversity archives, `ca` and `da` |
 | Find knee points | [KnEA](algorithms/exam_knea.py) | Match `solver.knees` to the order of `solver.pop.agents` |
 | Perturb uncertain inputs | [MOEA-RE](algorithms/exam_moeare.py) | Compare nominal outputs with the sums stored in `solver.records` |
 | Explore two constrained populations | [c-DPEA](algorithms/exam_cdpea.py) | Compare `solver.pop.get_cv()` and `solver.auxiliary.get_cv()` |

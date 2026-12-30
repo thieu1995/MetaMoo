@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 Algorithms 1 and 2 describe mean-based dropout, RBF optimization, late mutation and replacement in elite solutions. The MATLAB loop filters its guide array without restoring one guide per particle. We refresh and resample the predicted front at every inner step, clip reduced variables before prediction and use the true evaluation count for the 75% mutation threshold. We break tied feature ranks stably and use least squares to handle singular designs.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/adsapso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_adsapso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_adsapso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/adsapso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_adsapso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_adsapso.py) · [Catalogue](index.md)

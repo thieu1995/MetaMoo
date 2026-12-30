@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The CEC 2009 procedure reserves extreme directions and redistributes effort according to recent improvement. MATLAB groups five batches and triggers updates from a rounded evaluation count. Here an explicit subgeneration clock avoids skipped or repeated refreshes for small N. The update protects zero baselines and bounds utility below by zero. Sampling for a batch excludes already selected indices. The differential variation follows [MOEA/D-DE](moead_de.md).
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_dra.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_dra.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_dra.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_dra.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_dra.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_dra.py) · [Catalogue](index.md)

@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The published abstract confirms treating convergence and diversity as two objectives. The exact indicators are taken from the supplied implementation. It depends on an archive helper located in K-RVEA and may evaluate an existing decision again. We share that selection mechanism in Python, filter already sampled decisions and fit constant-trend Kriging on the full history. Distances use a shared normalization with zero-range safeguards.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/pbrvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_pbrvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_pbrvea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/pbrvea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_pbrvea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_pbrvea.py) · [Catalogue](index.md)

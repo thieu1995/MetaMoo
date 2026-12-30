@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The algorithm of Liu et al. initializes on occupied directions and extrapolates boundary nodes of a growing graph. We track inactivity by samples since the last nearest-pair match, replacing the source's unchanged aggregate edge age. A final freeze augments the directions with archive rays. Overflow is trimmed by extremes and maximin distance.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rveaigng.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rveaigng.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rveaigng.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rveaigng.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rveaigng.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rveaigng.py) · [Catalogue](index.md)

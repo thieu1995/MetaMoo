@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The MATLAB key-point loop repeats one scalarization and indexes the resulting matrix as a vector. MetaMoo evaluates the entire normalized cost vector at the diagonal key point. Its Euclidean length times the square root of M determines the switch. The margin measure and square-root neighbor index follow the supplied code. Collapsed axes use safe scales.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/peea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_peea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_peea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/peea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_peea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_peea.py) · [Catalogue](index.md)

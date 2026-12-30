@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 Section IV of Jain and Deb compares two infeasible points strictly by violation. The MATLAB Boolean expression also allows PBI to break equal positive violations. Here an equal-violation infeasible incumbent stays. For feasible pairs we require a strict scalar improvement. The PBI calculation uses the stable projected residual from [MOEA/D](moead.md).
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/cmoead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_cmoead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_cmoead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/cmoead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_cmoead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_cmoead.py) · [Catalogue](index.md)

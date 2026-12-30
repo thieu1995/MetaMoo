@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The four formulas, including the sign of the target term, follow section IV of the paper. MATLAB can include the target among the five donors. Here all donor indices differ from the target and the first two operators always cross at least one coordinate. An untried operator gets priority. A zero reward window uses zero credits and finite exploration scores, avoiding 0/0.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_frrmab.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_frrmab.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_frrmab.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_frrmab.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_frrmab.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_frrmab.py) · [Catalogue](index.md)

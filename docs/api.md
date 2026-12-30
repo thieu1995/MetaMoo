@@ -36,6 +36,18 @@ Standard genetic optimizers accept `crossover` and `mutator`. With only FloatVar
 
 For [the nine algorithms added in 0.2.0](variants.md) see their parameter descriptions and references. The DE variants and DynamicNSGA2 require at least four agents. For mixed directions see [minimizing cost and maximizing reward](directions.md).
 
+### Specialized optimizers in 0.3.0
+
+| Task | Starting point | Inspect after `solve` |
+| --- | --- | --- |
+| Learn reference directions | [CLIA](methods/clia.md) | `rays` contains the current directions |
+| Optimize costly constraints | [MGSAEA](methods/mgsaea.md) or [KTS](methods/kts.md) | `modes` identifies the policy used in each epoch |
+| Compare expensive designs | [PCSAEA](methods/pcsaea.md) or [REMO](methods/remo.md) | `evaluated` lists the observations used to update the archive |
+| Learn sparse masks | [MOEAPSL](methods/moeapsl.md) or [SGECF](methods/sgecf.md) | `mask` and `values` reconstruct the current decisions |
+| Transfer between related problems | [MOMFEAII](methods/momfeaii.md) | `task_fronts` stores a separate front for each task |
+
+For a full list, see the [catalogue](methods/index.md). Check the problem representation and constraint support on each method page before changing solvers.
+
 ## Operators
 
 - Crossover classes include UniformCrossover, ArithmeticCrossover, OnePointCrossover and MultiPointsCrossover. Call `do([parent1, parent2])` to create an independent child.

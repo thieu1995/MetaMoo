@@ -38,4 +38,4 @@ if __name__ == "__main__":
 
 Sinha, Malo and Deb describe a nested evolutionary baseline. The source uses a missing first objective to indicate follower evaluation. We select the relevant cost and constraint slice explicitly. A joint MetaMoo callback evaluates both values, and the two counters identify which level requested each evaluation. Three parent-centric offspring compete with two random incumbents per update. `best_front` contains the leader alone.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/nblea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_nblea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_nblea.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/nblea.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_nblea.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_nblea.py) · [Catalogue](index.md)

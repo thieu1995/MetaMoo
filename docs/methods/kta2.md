@@ -35,4 +35,4 @@ if __name__ == "__main__":
 
 The supplied tail slices have different lengths and the convergence calculation subtracts the ideal twice. We use symmetric subsets, joint range normalization and a paired Wilcoxon test on sorted distances. Fractional-distance spanning tree length approximates the supplied pure-diversity routine. Previously sampled designs are filtered before evaluation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/kta2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_kta2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_kta2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/kta2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_kta2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_kta2.py) · [Catalogue](index.md)

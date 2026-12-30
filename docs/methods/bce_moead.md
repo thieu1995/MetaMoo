@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The paper's MOEA/D experiments divide by the weights in TCH and also evaluate PBI. The MATLAB version implements the inverse TCH case with one global replacement for a Pareto child. We preserve its two-way exchange and expose both scalarizations. The neighborhood floor avoids invalid two-parent draws for small N. The [BCE-IBEA](bce_ibea.md) niche safeguards apply here too.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/bce_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_bce_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_bce_moead.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/bce_moead.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_bce_moead.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_bce_moead.py) · [Catalogue](index.md)

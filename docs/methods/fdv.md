@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The fuzzy membership comparison in Yang et al. and the MATLAB routine chooses the nearer decimal grid boundary in normalized coordinates. We compute this directly with upward ties to avoid reciprocal singularities. A shared repair step covers all five engines, including CMOPSO whose supplied call omits the problem. The schedule uses epoch progress and MetaMoo's native engines.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/fdv.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_fdv.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_fdv.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/fdv.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_fdv.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_fdv.py) · [Catalogue](index.md)

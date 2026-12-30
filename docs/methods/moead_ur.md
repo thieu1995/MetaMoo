@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The accessible publisher summary describes improvement-triggered updates and objective space division. The fitted polynomials, column normalization and shifted reciprocal weights come from the MATLAB implementation. It tests exact equality of a variable evaluation count with a start generation, which can leave the schedule undefined. MetaMoo tracks sweeps separately, bounds group count by distinct points, and refreshes the baseline after local search.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_ur.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_ur.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_ur.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_ur.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_ur.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_ur.py) · [Catalogue](index.md)

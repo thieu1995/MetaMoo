@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The article’s Figure 4 and the MATLAB grouped operator align on the ordering, shared random variate and restriction of the mask tournament. We limit the group count to the dimension so short vectors do not acquire empty groups. On binary-only inputs we preserve the supplied crossover-only mask variation and skip real mutation.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/sparseea2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_sparseea2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_sparseea2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/sparseea2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_sparseea2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_sparseea2.py) · [Catalogue](index.md)

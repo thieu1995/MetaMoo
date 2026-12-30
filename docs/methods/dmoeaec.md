@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied assignment divides by a slack sum that can be zero at an exact grid point. Here the tightest satisfied box wins directly. The grid is sampled evenly in index space when its size exceeds N and neighborhoods contain at least two donors. The five batches partition N trials, including remainders. Archive extremes precede maximin completion.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/dmoeaec.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_dmoeaec.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_dmoeaec.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/dmoeaec.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_dmoeaec.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_dmoeaec.py) · [Catalogue](index.md)

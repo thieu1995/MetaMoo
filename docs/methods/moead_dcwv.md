@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 Equations 3–7 support both the MATLAB piecewise map and projection of the nearest point on the central ray. The snapshot computes neighbors only once. We rebuild them after each transformation and always transform the original design. Projection via the row mean and guarded inverse weights avoid undefined cosine values at the origin and zero denominators at the endpoints.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_dcwv.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_dcwv.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_dcwv.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_dcwv.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_dcwv.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_dcwv.py) · [Catalogue](index.md)

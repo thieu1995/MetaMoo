@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied code pools the extreme searches and disables its exact assignment branch. Following Algorithms 3 and 6, MetaMoo optimizes each extreme separately and uses SciPy's minimum-cost linear assignment on a uniform sample of targets. Equal costs remain eligible so rounding cannot shrink the population. The proximity distances assume objectives with a meaningful zero, as in the paper.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/maoeaigd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_maoeaigd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_maoeaigd.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/maoeaigd.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_maoeaigd.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_maoeaigd.py) · [Catalogue](index.md)

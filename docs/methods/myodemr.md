@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied code perturbs the difference vector before restriction and does not force crossover at any coordinate. MetaMoo keeps that order, uses stable nearest-available target matching, and applies constraint-aware Pareto ranks before truncation. A constant objective maps to zero during normalization.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/myodemr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_myodemr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_myodemr.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/myodemr.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_myodemr.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_myodemr.py) · [Catalogue](index.md)

@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The original Algorithm 1 separates offspring and archive sizes. The MATLAB code specializes them to equal sizes. Its sum of dominator strengths, inverse density from the floor of the square root of the pool size, and lexicographic removal all match the report. MetaMoo supports the separate capacities and samples tournament participants with replacement. The distance diagonal is infinite, so a point never counts itself among its neighbors.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/spea2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_spea2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_spea2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/spea2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_spea2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_spea2.py) · [Catalogue](index.md)

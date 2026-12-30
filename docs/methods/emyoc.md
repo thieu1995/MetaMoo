@@ -43,4 +43,4 @@ if __name__ == "__main__":
 
 The supplied cluster distance averages point-to-point distances but updates only one side of the matrix after merging. SciPy's symmetric average-linkage tree maintains consistent distances. Directions use the running ideal, with the origin mapped to zero. Variation is shared with MyO-DEMR.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/emyoc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_emyoc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_emyoc.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/emyoc.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_emyoc.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_emyoc.py) · [Catalogue](index.md)

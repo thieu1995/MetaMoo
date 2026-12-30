@@ -48,4 +48,4 @@ if __name__ == "__main__":
 
 The article abstract confirms the feasibility and violation-change triggers. Penalty mixing, thresholds and a temporary population follow the supplied implementation. The strict MATLAB test excludes zero change, so exact stagnation cannot end escape. We include zero, ensure nonnegative decay and compare both candidates to the same epsilon. A simultaneous zero penalty and objective scale is guarded. The three-or-more objective archive uses the mean third-neighbor niche radius.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/moead_dae.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_moead_dae.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_moead_dae.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/moead_dae.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_moead_dae.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_moead_dae.py) · [Catalogue](index.md)

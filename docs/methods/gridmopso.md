@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
 The 2002 proposal uses an external repository. The [authors’ extended paper](https://doi.org/10.1109/TEVC.2004.826067) details inverse-occupancy roulette. The snapshot passes raw counts to a platform roulette helper outside the method directory. We make the inverse probability explicit, retain its most-crowded-cell deletion and random personal-best tie break, initialize speeds to zero and reverse the affected components on boundary hits. No later mutation schedule is applied.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/gridmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_gridmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_gridmopso.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/gridmopso.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_gridmopso.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_gridmopso.py) · [Catalogue](index.md)

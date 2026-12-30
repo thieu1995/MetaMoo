@@ -42,4 +42,4 @@ if __name__ == "__main__":
 
 The original reference-point dominance relation orders nondominated candidates sharing a direction. The MATLAB scan interleaves Pareto and regional comparisons and can ignore candidates already marked earlier in the pass. We first find the currently nondominated set and then take all tied best PBI scores per direction. As in MATLAB, maximal first-front coordinates are protected by zeroing their distances.
 
-[Python implementation](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/metamoo/algorithms/rpdnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/examples/algorithms/exam_rpdnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/dev/0.3.0/tests/algorithms/test_rpdnsga2.py) · [Catalogue](index.md)
+[Python implementation](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/metamoo/algorithms/rpdnsga2.py) · [Example](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/examples/algorithms/exam_rpdnsga2.py) · [Tests](https://github.com/thieu1995/MetaMoo/blob/v0.3.0/tests/algorithms/test_rpdnsga2.py) · [Catalogue](index.md)
