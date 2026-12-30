@@ -12,7 +12,7 @@ def credit(f, goals):
     met = (f[:, None, :] <= goals).all(2)
     count = met.sum(0)
     solution = (met / np.maximum(count, 1)).sum(1)
-    goal = np.where(count > 0, 1 / (1 + (count - 1) / (len(f) - 1)), 0.5)
+    goal = np.where(count > 0, 1 / (1 + np.maximum(count - 1, 0) / max(1, len(f) - 1)), 0.5)
     return solution, goal
 
 

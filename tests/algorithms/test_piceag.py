@@ -6,7 +6,8 @@ from metamoo.core.benchmark import get_zdt1_problem
 
 
 def test_shared_credit_and_goal_rarity():
-    s, g = credit(np.eye(2), np.array([[0, 0], [1, 0], [1, 1]]))
+    with np.errstate(divide="raise"):
+        s, g = credit(np.eye(2), np.array([[0, 0], [1, 0], [1, 1]]))
     np.testing.assert_allclose(s, [1.5, 0.5])
     np.testing.assert_allclose(g, [0.5, 1, 0.5])
 
