@@ -34,6 +34,7 @@ from metamoo.algorithms.commea import CoMMEA
 from metamoo.algorithms.conflictnsga2 import ConflictNSGA2
 from metamoo.algorithms.ctaea import CTAEA
 from metamoo.algorithms.current_nsga2 import CurrentNSGA2
+from metamoo.algorithms.daea import DAEA
 from metamoo.algorithms.dcnsga3 import DCNSGA3
 from metamoo.algorithms.dmopso import DMOPSO
 from metamoo.algorithms.dynamic_nsga2 import DynamicNSGA2

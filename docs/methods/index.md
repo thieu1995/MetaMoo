@@ -39,6 +39,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | CMOPSO | [`CMOPSO`](cmopso.md) | Choose a guide for each particle by angular competition between elites |
 | CNSDE-DVC | [`CNSDEDVC`](cnsdedvc.md) | Classify variables by perturbation sensitivity and alternate two differential searches |
 | CoMMEA | [`CoMMEA`](commea.md) | Search for global and local Pareto sets with two cooperating populations |
+| DAEA | [`DAEA`](daea.md) | Select binary feature subsets while limiting duplicate objective pairs |
 | DCNSGA-III | [`DCNSGA3`](dcnsga3.md) | Tighten a separate dynamic boundary for each constraint |
 | dMOPSO | [`DMOPSO`](dmopso.md) | Decompose by PBI and restart stagnant particles using Gaussian samples |
 | e-MOEA | [`EpsilonMOEA`](epsilonmoea.md) | Evolve a steady-state population alongside an epsilon-box archive |
