@@ -129,6 +129,7 @@ from metamoo.algorithms.mosd import MOSD
 from metamoo.algorithms.mpaes import MPAES
 from metamoo.algorithms.mpmmea import MPMMEA
 from metamoo.algorithms.mpsod import MPSOD
+from metamoo.algorithms.mscmo import MSCMO
 from metamoo.algorithms.msea import MSEA
 from metamoo.algorithms.mskea import MSKEA
 from metamoo.algorithms.msops2 import MSOPS2

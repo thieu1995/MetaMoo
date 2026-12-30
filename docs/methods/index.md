@@ -131,6 +131,7 @@ Platform reference — Y. Tian, R. Cheng, X. Zhang and Y. Jin, [PlatEMO, a MATLA
 | MOSD | [`MOSD`](mosd.md) | Seek a common descent direction by minimizing the norm of a gradient combination |
 | MP-MMEA | [`MPMMEA`](mpmmea.md) | Evolve sparse masks across subpopulations that split and merge |
 | MPSO-D | [`MPSOD`](mpsod.md) | Combine swarm and differential moves within decomposed objective regions |
+| MSCMO | [`MSCMO`](mscmo.md) | Introduce complex constraints according to observed feasibility rates |
 | MSEA | [`MSEA`](msea.md) | Switch steady-state selection between convergence, spacing and joint improvement |
 | MSKEA | [`MSKEA`](mskea.md) | Combine single-coordinate probes, front variation and elite mask votes in stages |
 | MSOPS-II | [`MSOPS2`](msops2.md) | Generate target directions and compare solutions with their best valid competitors |
