@@ -30,6 +30,34 @@ def test_save(plot, tmp_path):
     assert not plt.get_fignums()
 
 
+@pytest.mark.parametrize(
+    "size, sampling, expected_faces",
+    [
+        (100, {}, 50 * 50),
+        (12, {"rstride": 3, "cstride": 4}, 4 * 3),
+        (100, {"rcount": 10, "ccount": 20}, 10 * 20),
+    ],
+)
+def test_surface_projects_complete_faces_at_grid_edges(tmp_path, size, sampling, expected_faces):
+    def height(x, y):
+        assert x.shape == y.shape == (size, size)
+        z = np.zeros_like(x)
+        z[-1, -1] = 4
+        return z
+
+    fig = mm.SurfacePlot(show_plot=False, save_file_path=tmp_path / "surface.png").plot(
+        [[0, 0], [1, 1]], z_func=height, n_z_point=size, **sampling
+    )
+    surface = fig.axes[0].collections[0]
+    paths = surface.get_paths()
+    assert len(paths) == expected_faces
+    # Each projected face is a closed quadrilateral, including the last row and column.
+    assert all(len(path.vertices) == 5 and np.isfinite(path.vertices).all() for path in paths)
+    # The far corner contributes to the mean height of exactly one face.
+    assert np.count_nonzero(surface.get_array()) == 1
+    assert surface.get_array().max() == pytest.approx(1)
+
+
 def test_progress(tmp_path):
     p = get_zdt1_problem()
     model = mm.NSGA2(5, 12, seed=0, save_history=True)

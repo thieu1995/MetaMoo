@@ -20,6 +20,8 @@
 
 ### 🛠️ Numerical and plotting fixes
 
+- On December 31, 2026, we refreshed the GitHub files for 1.0.0 to match the first PyPI upload. If you downloaded the December 30 wheel, reinstall with `python -m pip install --force-reinstall --no-deps metamoo==1.0.0` to get the corrected surface renderer.
+- Draw complete quadrilaterals along the edges of a sampled `SurfacePlot` grid. This prevents a projection overflow seen with Matplotlib 3.11 on Python 3.14 when saving a figure. Contours still use the full grid.
 - Use NumPy dot products for the affected matrix operations in reference association, angular selection, decomposition, covariance updates and surrogate training. This avoids spurious arithmetic warnings observed on Apple Silicon with Python 3.9 and 3.10. Check associations and distances against independently computed projections.
 - Draw parallel coordinates on numeric axes with explicit tick labels. Repeated labels retain separate positions, and older Matplotlib versions can save annotated figures without converting arrays to scalars.
 - On Python 3.9, use pyparsing before 3.3 for compatibility with the parser calls made by Matplotlib 3.9.

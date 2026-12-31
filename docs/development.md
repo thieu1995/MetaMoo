@@ -27,7 +27,9 @@ For products of vectors and matrices, the geometry and surrogate routines use `n
 
 ## Release
 
-Update the version in `metamoo/__init__.py` and update `CITATION.cff`, the citation examples in the README and this guide’s [home page](README.md#citing-metamoo), and the ChangeLog. Check the citation with `cffconvert --validate`. Verify the CI matrix and inspect both distributions. A matching `vX.Y.Z` tag runs [release.yml](https://github.com/thieu1995/MetaMoo/blob/main/.github/workflows/release.yml). The build feeds separate GitHub and PyPI jobs. PyPI uses [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) for the workflow in the `pypi` environment. If authorization is configured after the first attempt, rerun only the failed job for the original tag.
+Update the version in `metamoo/__init__.py` and update `CITATION.cff`, the citation examples in the README and this guide’s [home page](README.md#citing-metamoo), and the ChangeLog. Check the citation with `cffconvert --validate`. Verify the CI matrix and inspect both distributions.
+
+A matching `vX.Y.Z` tag runs [release.yml](https://github.com/thieu1995/MetaMoo/blob/main/.github/workflows/release.yml). GitHub Actions builds the wheel and source distribution once. PyPI accepts them through [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) in the `pypi` environment. The GitHub job then attaches those same files to the release, replacing any earlier files of the same name. If a job fails, fix the cause and rerun only the failed jobs for the original tag to avoid resubmitting an accepted PyPI upload.
 
 ## Documentation
 

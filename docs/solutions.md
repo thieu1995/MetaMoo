@@ -49,6 +49,8 @@ Plots accept matrices, populations or lists of agents. Use one-based objective i
 | Inspect distributions | HistogramPlot |
 | Plot a function or triangulated front | SurfacePlot, TradeOffPlot |
 
+In [the surface example](https://github.com/thieu1995/MetaMoo/blob/main/examples/visualizer/exam_surface.py), `n_z_point` sets the number of points per axis used to evaluate the height function and draw contours. To draw a coarser surface while keeping the contours detailed, pass `rcount=25, ccount=25` to `SurfacePlot.plot`. Alternatively, `rstride=4, cstride=4` selects every fourth row and column. Both settings retain the outer edges.
+
 For decision support, see [nine ranking examples](https://github.com/thieu1995/MetaMoo/blob/main/examples/utils/exam_mcdm.py). Each method returns `((index, row), details)`. Criteria are costs by default. Use original objectives for benefit criteria. Restore the sign only if you negated a reward manually.
 
 To view the search over time, use [the history example](https://github.com/thieu1995/MetaMoo/blob/main/examples/visualizer/exam_progress.py). The optional `plot_convergence` method computes inverted generational distance when you supply `reference=...` or a known front as `problem.tpf`. Plotting the returned solutions requires no reference data.
