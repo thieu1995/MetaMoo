@@ -36,10 +36,6 @@ jobs:
 
   macos:
     runs-on: macos-15
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.9", "3.10"]
     env:
       MPLBACKEND: Agg
     steps:
@@ -47,7 +43,9 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: false
-      # Use native Apple Silicon builds to exercise the Accelerate backend.
-      - run: uv venv --managed-python --python ${{ matrix.python }}
-      - run: uv pip install ".[test]"
-      - run: .venv/bin/python -m pytest -q -W error
+      # Exercise Accelerate on one Apple Silicon runner with isolated environments.
+      - name: Test Python 3.9
+        run: uv run --no-project --isolated --managed-python --python 3.9 --with ".[test]" python -m pytest -q -W error
+      - name: Test Python 3.10
+        if: ${{ !cancelled() }}
+        run: uv run --no-project --isolated --managed-python --python 3.10 --with ".[test]" python -m pytest -q -W error
